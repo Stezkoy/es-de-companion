@@ -32,7 +32,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.GameLeaderboardsSummary
 import com.esde.companion.domain.model.LeaderboardEntry
 import com.esde.companion.domain.model.LeaderboardSortOrder
@@ -43,6 +45,7 @@ import com.esde.companion.domain.model.sortedByLeaderboardOrder
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /**
  * Bundles everything [RetroAchievementsModeBody] needs to render the Achievements facet - same
@@ -171,13 +174,13 @@ private fun HashMatchIndicatorIcon(
         HashMatchIndicator.Matched ->
             Icon(
                 imageVector = Icons.Filled.CheckCircle,
-                contentDescription = "Matched by ROM hash - tap to view supported hashes",
+                contentDescription = stringResource(R.string.ra_hash_matched_content_description),
                 modifier = modifier.clickable(onClick = onTapped),
             )
         HashMatchIndicator.TitleOnly ->
             Icon(
                 imageVector = Icons.Filled.Info,
-                contentDescription = "Matched by title, not verified by ROM hash - tap to view supported hashes",
+                contentDescription = stringResource(R.string.ra_hash_title_only_content_description),
                 modifier = modifier.clickable(onClick = onTapped),
             )
     }
@@ -229,9 +232,15 @@ internal fun LeaderboardsFetchBody(
                 }
             }
         LeaderboardsFetchState.NotFound ->
-            RetroAchievementsMessage("This game's RetroAchievements entry couldn't be found.", modifier)
+            RetroAchievementsMessage(stringResource(R.string.ra_no_entry), modifier)
         is LeaderboardsFetchState.NetworkError ->
-            RetroAchievementsMessage("Couldn't load leaderboards: ${fetch.message}", modifier)
+            RetroAchievementsMessage(
+                stringResource(
+                    R.string.ra_load_leaderboards_failed,
+                    fetch.message.ifBlank { stringResource(R.string.common_error) },
+                ),
+                modifier,
+            )
     }
 }
 
@@ -243,7 +252,7 @@ internal fun LeaderboardSummaryList(
     modifier: Modifier,
 ) {
     if (summary.leaderboards.isEmpty()) {
-        RetroAchievementsMessage("This game has no leaderboards.", modifier)
+        RetroAchievementsMessage(stringResource(R.string.ra_no_leaderboards), modifier)
         return
     }
 
@@ -329,12 +338,15 @@ internal fun LeaderboardRow(
     }
 }
 
+@Composable
 private fun LeaderboardTopEntry?.toTopEntryText(): String {
-    return this?.let { "#1 ${it.user} · ${it.formattedScore}" } ?: "—"
+    return this?.let { stringResource(R.string.ra_leaderboard_top_entry, it.user, it.formattedScore) } ?: "—"
 }
 
+@Composable
 private fun LeaderboardUserEntry?.toMyEntryText(): String {
-    return this?.let { "You: #${it.rank} · ${it.formattedScore}" } ?: "Unranked"
+    return this?.let { stringResource(R.string.ra_leaderboard_my_entry, it.rank, it.formattedScore) }
+        ?: stringResource(R.string.ra_unranked)
 }
 
 @Composable
@@ -348,7 +360,7 @@ private fun LeaderboardEntriesSection(entries: LeaderboardEntriesFetchState) {
             is LeaderboardEntriesFetchState.Loaded ->
                 if (entries.entries.isEmpty()) {
                     Text(
-                        text = "No entries yet.",
+                        text = stringResource(R.string.ra_no_entries),
                         style = MaterialTheme.typography.labelSmall,
                         color = LocalContentColor.current.copy(alpha = UNLOCK_DATE_ALPHA),
                     )
@@ -359,7 +371,11 @@ private fun LeaderboardEntriesSection(entries: LeaderboardEntriesFetchState) {
                 }
             is LeaderboardEntriesFetchState.NetworkError ->
                 Text(
-                    text = "Couldn't load entries: ${entries.message}",
+                    text =
+                        stringResource(
+                            R.string.ra_load_entries_failed,
+                            entries.message.ifBlank { stringResource(R.string.common_error) },
+                        ),
                     style = MaterialTheme.typography.labelSmall,
                     color = LocalContentColor.current.copy(alpha = UNLOCK_DATE_ALPHA),
                 )
@@ -392,7 +408,7 @@ private fun formatEntryDate(submittedAtMillis: Long): String {
     return date.format(ENTRY_DATE_FORMAT)
 }
 
-private val ENTRY_DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy")
+private val ENTRY_DATE_FORMAT = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 private val REFRESH_INDICATOR_SIZE = 20.dp
 private val REFRESH_INDICATOR_STROKE_WIDTH = 2.dp
 private val LEADERBOARD_ICON_SIZE = 32.dp

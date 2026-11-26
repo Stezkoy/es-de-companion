@@ -31,7 +31,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.DockSize
 import com.esde.companion.ui.SegmentedButtonLabel
 import kotlin.math.roundToInt
@@ -63,23 +66,23 @@ internal fun AppDrawerSettingsContent(
         ManageAppsEntry(onClick = onManageAppsClick)
         ToggleSettingRow(
             icon = Icons.Filled.Search,
-            title = "Show Search Bar",
-            description = "Search bar and settings shortcuts at the top of the app drawer",
+            title = stringResource(R.string.app_drawer_show_search_bar),
+            description = stringResource(R.string.app_drawer_show_search_bar_description),
             enabled = showSearchBar,
             onEnabledChanged = onShowSearchBarChanged,
         )
         GridColumnsSetting(columns = gridColumns, onColumnsChanged = onGridColumnsChanged)
         ToggleSettingRow(
             icon = Icons.AutoMirrored.Filled.Sort,
-            title = "Sort folders on top of apps",
-            description = "Group folders ahead of ungrouped apps instead of sorting them in alphabetically",
+            title = stringResource(R.string.app_drawer_sort_folders_on_top),
+            description = stringResource(R.string.app_drawer_sort_folders_on_top_description),
             enabled = sortFoldersOnTop,
             onEnabledChanged = onSortFoldersOnTopChanged,
         )
         ToggleSettingRow(
             icon = Icons.Filled.Dock,
-            title = "Enable Dock",
-            description = "A row of pinned apps at the bottom of the main screen",
+            title = stringResource(R.string.app_drawer_enable_dock),
+            description = stringResource(R.string.app_drawer_enable_dock_description),
             enabled = dockEnabled,
             onEnabledChanged = onDockEnabledChanged,
         )
@@ -107,8 +110,14 @@ private fun DockMaxAppsSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.FormatListNumbered, text = "Maximum dock apps")
-            Text(text = "$maxApps apps", style = MaterialTheme.typography.bodyMedium)
+            SettingsLabel(
+                icon = Icons.Filled.FormatListNumbered,
+                text = stringResource(R.string.app_drawer_max_dock_apps),
+            )
+            Text(
+                text = pluralStringResource(R.plurals.app_drawer_max_dock_apps_value, maxApps, maxApps),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             Slider(
                 value = maxApps.toFloat(),
                 onValueChange = { onMaxAppsChanged(it.roundToInt()) },
@@ -135,14 +144,14 @@ private fun DockSizeSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.AspectRatio, text = "Dock size")
+            SettingsLabel(icon = Icons.Filled.AspectRatio, text = stringResource(R.string.app_drawer_dock_size))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 DockSize.entries.forEachIndexed { index, entry ->
                     SegmentedButton(
                         selected = entry == size,
                         onClick = { onSizeChanged(entry) },
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = DockSize.entries.size),
-                        label = { SegmentedButtonLabel(entry.label) },
+                        label = { SegmentedButtonLabel(stringResource(entry.labelRes())) },
                     )
                 }
             }
@@ -151,13 +160,12 @@ private fun DockSizeSetting(
 }
 
 // Presentation-only label, same reasoning as ThemePreference.label above.
-private val DockSize.label: String
-    get() =
-        when (this) {
-            DockSize.Small -> "Small"
-            DockSize.Medium -> "Medium"
-            DockSize.Large -> "Large"
-        }
+private fun DockSize.labelRes(): Int =
+    when (this) {
+        DockSize.Small -> R.string.dock_size_small
+        DockSize.Medium -> R.string.dock_size_medium
+        DockSize.Large -> R.string.dock_size_large
+    }
 
 @Composable
 private fun ManageAppsEntry(onClick: () -> Unit) {
@@ -176,9 +184,9 @@ private fun ManageAppsEntry(onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SettingsLabel(icon = Icons.Filled.Apps, text = "Manage Apps")
+                SettingsLabel(icon = Icons.Filled.Apps, text = stringResource(R.string.settings_title_manage_apps))
                 Text(
-                    text = "Choose which apps appear in the App Drawer",
+                    text = stringResource(R.string.app_drawer_manage_apps_description),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -202,8 +210,11 @@ private fun GridColumnsSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.GridView, text = "Grid columns")
-            Text(text = "$columns columns", style = MaterialTheme.typography.bodyMedium)
+            SettingsLabel(icon = Icons.Filled.GridView, text = stringResource(R.string.app_drawer_grid_columns))
+            Text(
+                text = pluralStringResource(R.plurals.app_drawer_grid_columns_value, columns, columns),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             Slider(
                 value = columns.toFloat(),
                 onValueChange = { onColumnsChanged(it.roundToInt()) },

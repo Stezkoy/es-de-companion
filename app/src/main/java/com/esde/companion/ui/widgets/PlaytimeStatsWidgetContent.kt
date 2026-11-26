@@ -10,9 +10,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.esde.companion.R
 import com.esde.companion.domain.model.GamePlaytimeStats
 import com.esde.companion.domain.model.PlaytimeStatsMode
 import com.esde.companion.domain.model.PlaytimeStatsWidgetState
@@ -69,11 +71,18 @@ private fun PlaytimeStatsMode.secondSecondsOf(stats: GamePlaytimeStats): Int? =
         PlaytimeStatsMode.Hardcore -> stats.masteredSeconds
     }
 
-private fun beatLine(seconds: Int?): String = "Beat the game - ${formatPlaytimeSeconds(seconds)}"
+@Composable
+private fun beatLine(seconds: Int?): String = stringResource(R.string.widget_beat_game, formatPlaytimeSeconds(seconds))
 
+@Composable
 private fun PlaytimeStatsMode.secondLine(seconds: Int?): String {
-    val label = if (this == PlaytimeStatsMode.Casual) "Completed" else "Mastered"
-    return "$label - ${formatPlaytimeSeconds(seconds)}"
+    val label =
+        if (this == PlaytimeStatsMode.Casual) {
+            stringResource(R.string.widget_completed)
+        } else {
+            stringResource(R.string.widget_mastered)
+        }
+    return stringResource(R.string.widget_playtime_line, label, formatPlaytimeSeconds(seconds))
 }
 
 private const val SECONDS_PER_HOUR = 3600
@@ -81,11 +90,12 @@ private const val SECONDS_PER_MINUTE = 60
 
 /** "none" for a milestone too few players have reached (or a game with none logged) - see
  * [GamePlaytimeStats]'s kdoc - otherwise "XhXXm", hours unpadded, minutes zero-padded. */
+@Composable
 private fun formatPlaytimeSeconds(seconds: Int?): String {
-    if (seconds == null) return "none"
+    if (seconds == null) return stringResource(R.string.widget_none)
     val hours = seconds / SECONDS_PER_HOUR
     val minutes = (seconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
-    return "${hours}h ${minutes.toString().padStart(2, '0')}m"
+    return stringResource(R.string.widget_duration_hours_minutes, hours, minutes)
 }
 
 @Composable

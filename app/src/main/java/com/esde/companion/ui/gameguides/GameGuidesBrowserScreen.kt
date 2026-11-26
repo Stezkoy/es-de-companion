@@ -40,9 +40,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.esde.companion.R
 import com.esde.companion.domain.gameguides.GuideDownloadProgress
 
 private const val GAMEFAQS_HOST = "gamefaqs.gamespot.com"
@@ -126,10 +128,13 @@ fun GameGuidesBrowserScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = { if (webView.canGoBack()) webView.goBack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                        )
                     }
                     IconButton(onClick = { webView.reload() }) {
-                        Icon(Icons.Filled.Refresh, contentDescription = "Reload")
+                        Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.guides_browser_reload))
                     }
                 }
                 DownloadButton(
@@ -142,7 +147,7 @@ fun GameGuidesBrowserScreen(
                     enabled = !state.isSaving,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = "Close")
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
                 }
             }
         }
@@ -175,7 +180,7 @@ private fun DownloadButton(
         TextButton(onClick = onSave) {
             Icon(Icons.Filled.Download, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Download")
+            Text(stringResource(R.string.guides_browser_download))
         }
     }
 }
@@ -201,8 +206,14 @@ private fun DownloadProgressDialog(
     AlertDialog(
         onDismissRequest = {},
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onCancel) { Text("Cancel") } },
-        title = { Text("Downloading guide", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) } },
+        title = {
+            Text(
+                stringResource(R.string.guides_browser_downloading_guide),
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+        },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -228,19 +239,24 @@ private fun GuideDownloadProgress.pageAndTotal(): Pair<Int, Int> =
         is GuideDownloadProgress.EmbeddingImages -> page to totalPages
     }
 
+@Composable
 private fun downloadProgressLabel(progress: GuideDownloadProgress): String =
     when (progress) {
         is GuideDownloadProgress.LoadingPage ->
             if (progress.totalPages > 1) {
-                "Downloading page ${progress.page} of ${progress.totalPages}"
+                stringResource(R.string.guides_browser_downloading_page, progress.page, progress.totalPages)
             } else {
-                "Downloading guide…"
+                stringResource(R.string.guides_browser_downloading_guide)
             }
         is GuideDownloadProgress.EmbeddingImages ->
             if (progress.totalPages > 1) {
-                "Processing images (page ${progress.page} of ${progress.totalPages})…"
+                stringResource(
+                    R.string.guides_browser_processing_images_page,
+                    progress.page,
+                    progress.totalPages,
+                )
             } else {
-                "Processing images…"
+                stringResource(R.string.guides_browser_processing_images)
             }
     }
 

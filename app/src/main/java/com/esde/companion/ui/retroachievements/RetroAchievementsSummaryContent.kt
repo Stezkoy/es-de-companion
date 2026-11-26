@@ -33,9 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.AchievementComment
 import com.esde.companion.domain.model.AchievementDisplayField
 import com.esde.companion.domain.model.AchievementFilterOption
@@ -49,6 +51,7 @@ import com.esde.companion.ui.main.CrossfadeAsyncImage
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlin.math.roundToInt
 
 // The data-driven achievement-summary body shared by RetroAchievementsScreen (the live game
@@ -127,12 +130,15 @@ internal fun RetroAchievementsFetchBody(
                     }
                 }
             RetroAchievementsFetchState.NotFound ->
+                RetroAchievementsMessage(stringResource(R.string.ra_no_entry), Modifier.fillMaxSize())
+            is RetroAchievementsFetchState.NetworkError ->
                 RetroAchievementsMessage(
-                    "This game's RetroAchievements entry couldn't be found.",
+                    stringResource(
+                        R.string.ra_load_achievements_failed,
+                        targetFetch.message.ifBlank { stringResource(R.string.common_error) },
+                    ),
                     Modifier.fillMaxSize(),
                 )
-            is RetroAchievementsFetchState.NetworkError ->
-                RetroAchievementsMessage("Couldn't load achievements: ${targetFetch.message}", Modifier.fillMaxSize())
         }
     }
 }
@@ -160,7 +166,7 @@ internal fun AchievementSummaryList(
     modifier: Modifier,
 ) {
     if (summary.achievements.isEmpty()) {
-        RetroAchievementsMessage("This game has no achievements.", modifier)
+        RetroAchievementsMessage(stringResource(R.string.ra_no_achievements), modifier)
         return
     }
 
@@ -191,7 +197,7 @@ internal fun AchievementSummaryList(
             modifier = Modifier.padding(horizontal = 16.dp),
         )
         if (displayedAchievements.isEmpty()) {
-            RetroAchievementsMessage("No achievements match this filter.", Modifier.fillMaxSize())
+            RetroAchievementsMessage(stringResource(R.string.ra_no_achievements_filter), Modifier.fillMaxSize())
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -224,10 +230,18 @@ internal fun AchievementStatsHeader(summary: GameAchievementSummary) {
     Column(modifier = columnModifier) {
         val unlockedCount = summary.achievements.count { it.unlocked }
         val completionPercent = summary.completionPercent.roundToInt()
-        val statsText =
-            "$unlockedCount / ${summary.achievements.size} Achievements  -  " +
-                "${summary.earnedPoints} / ${summary.totalPoints} points - $completionPercent%"
-        Text(text = statsText, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text =
+                stringResource(
+                    R.string.ra_achievements_stats,
+                    unlockedCount,
+                    summary.achievements.size,
+                    summary.earnedPoints,
+                    summary.totalPoints,
+                    completionPercent,
+                ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
     }
 }
 
@@ -282,7 +296,7 @@ internal fun AchievementRow(
                 Text(text = achievement.description, style = MaterialTheme.typography.bodySmall)
                 achievement.unlockedAt?.let { unlockedAt ->
                     Text(
-                        text = "Unlocked ${formatUnlockDate(unlockedAt)}",
+                        text = stringResource(R.string.ra_unlock_date, formatUnlockDate(unlockedAt)),
                         style = MaterialTheme.typography.labelSmall,
                         color = LocalContentColor.current.copy(alpha = UNLOCK_DATE_ALPHA),
                     )
@@ -310,7 +324,7 @@ private fun AchievementCommentsSection(comments: CommentsFetchState) {
                 is CommentsFetchState.Loaded ->
                     if (targetComments.comments.isEmpty()) {
                         Text(
-                            text = "No comments yet.",
+                            text = stringResource(R.string.ra_no_comments),
                             style = MaterialTheme.typography.labelSmall,
                             color = LocalContentColor.current.copy(alpha = UNLOCK_DATE_ALPHA),
                         )
@@ -321,7 +335,11 @@ private fun AchievementCommentsSection(comments: CommentsFetchState) {
                     }
                 is CommentsFetchState.NetworkError ->
                     Text(
-                        text = "Couldn't load comments: ${targetComments.message}",
+                        text =
+                            stringResource(
+                                R.string.ra_load_comments_failed,
+                                targetComments.message.ifBlank { stringResource(R.string.common_error) },
+                            ),
                         style = MaterialTheme.typography.labelSmall,
                         color = LocalContentColor.current.copy(alpha = UNLOCK_DATE_ALPHA),
                     )
@@ -361,7 +379,7 @@ private val REFRESH_INDICATOR_SIZE = 20.dp
 private val REFRESH_INDICATOR_STROKE_WIDTH = 2.dp
 private val ACHIEVEMENT_BADGE_SIZE = 48.dp
 private val COMMENTS_PROGRESS_SIZE = 20.dp
-private val UNLOCK_DATE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy")
+private val UNLOCK_DATE_FORMAT = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 private const val UNLOCK_DATE_ALPHA = 0.6f
 private val ACHIEVEMENT_TILE_SHAPE = RoundedCornerShape(16.dp)
 private const val UNEARNED_ALPHA = 0.5f

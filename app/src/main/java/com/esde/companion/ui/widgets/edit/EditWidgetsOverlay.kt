@@ -53,11 +53,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.data.retroachievements.retroAchievementsEnabled
 import com.esde.companion.data.storage.SafPathResolver
 import com.esde.companion.domain.model.GridDimensions
@@ -137,10 +139,11 @@ internal fun widgetCatalogFor(stateGroup: StateGroup): List<WidgetType> =
             }
     }
 
+@Composable
 private fun StateGroup.displayLabel(): String =
     when (this) {
-        StateGroup.System -> "System Canvas"
-        StateGroup.Playing -> "Game Canvas"
+        StateGroup.System -> stringResource(R.string.widget_canvas_system)
+        StateGroup.Playing -> stringResource(R.string.widget_canvas_game)
     }
 
 /**
@@ -257,7 +260,7 @@ fun EditWidgetsOverlay(
                 val gridLineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
 
                 AnimatedVisibility(visible = widgets.isEmpty(), enter = fadeIn(), exit = fadeOut()) {
-                    Text(text = "No widgets yet - open options to add one", modifier = Modifier.padding(24.dp))
+                    Text(text = stringResource(R.string.widget_canvas_empty), modifier = Modifier.padding(24.dp))
                 }
 
                 for (widget in widgets) {
@@ -437,7 +440,10 @@ fun EditWidgetsOverlay(
                         .alpha(optionsButtonAlpha),
             ) {
                 CornerFab(onClick = { menuExpanded = true }, opacityPercent = dockOpacityPercent) {
-                    Icon(imageVector = Icons.Filled.MoreVert, contentDescription = "Widget options")
+                    Icon(
+                        imageVector = Icons.Filled.MoreVert,
+                        contentDescription = stringResource(R.string.widget_options),
+                    )
                 }
                 DropdownMenu(
                     expanded = menuExpanded,
@@ -461,7 +467,7 @@ fun EditWidgetsOverlay(
                     }
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("Add Widget") },
+                        text = { Text(stringResource(R.string.widget_add_title)) },
                         leadingIcon = { Icon(imageVector = Icons.Filled.Add, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
@@ -471,7 +477,7 @@ fun EditWidgetsOverlay(
                     val selectedId = selectedWidgetId
                     if (selectedId != null) {
                         DropdownMenuItem(
-                            text = { Text("Configure Widget") },
+                            text = { Text(stringResource(R.string.widget_configure_title)) },
                             leadingIcon = { Icon(imageVector = Icons.Filled.Settings, contentDescription = null) },
                             onClick = {
                                 menuExpanded = false
@@ -479,7 +485,7 @@ fun EditWidgetsOverlay(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Move Forwards") },
+                            text = { Text(stringResource(R.string.widget_move_forwards)) },
                             leadingIcon = { Icon(imageVector = Icons.Filled.FlipToFront, contentDescription = null) },
                             onClick = {
                                 viewModel.moveUp(selectedId)
@@ -487,7 +493,7 @@ fun EditWidgetsOverlay(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Move Backwards") },
+                            text = { Text(stringResource(R.string.widget_move_backwards)) },
                             leadingIcon = { Icon(imageVector = Icons.Filled.FlipToBack, contentDescription = null) },
                             onClick = {
                                 viewModel.moveDown(selectedId)
@@ -495,7 +501,7 @@ fun EditWidgetsOverlay(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Remove Widget") },
+                            text = { Text(stringResource(R.string.widget_remove)) },
                             leadingIcon = { Icon(imageVector = Icons.Filled.Delete, contentDescription = null) },
                             onClick = {
                                 hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -506,7 +512,7 @@ fun EditWidgetsOverlay(
                     }
                     HorizontalDivider()
                     DropdownMenuItem(
-                        text = { Text("Done") },
+                        text = { Text(stringResource(R.string.common_done)) },
                         onClick = {
                             viewModel.selectWidget(null)
                             menuExpanded = false

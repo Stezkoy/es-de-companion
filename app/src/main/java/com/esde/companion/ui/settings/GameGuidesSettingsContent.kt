@@ -25,7 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 
 /** Bundles the "Load game manual..." fallback toggle - keeps [GameGuidesSettingsContent]
  * under detekt's LongParameterList threshold, same reasoning as RetroAchievementsScreensaverToggle. */
@@ -66,40 +68,37 @@ internal fun GameGuidesSettingsContent(
     ) {
         GameGuidesSettingsSection(
             icon = Icons.Filled.Add,
-            title = "Add Guide",
-            description = "Pick a system and game, then import a file or browse GameFAQs to find one.",
-            buttonLabel = "Add Guide",
+            title = stringResource(R.string.guides_settings_add_title),
+            description = stringResource(R.string.guides_settings_add_description),
+            buttonLabel = stringResource(R.string.guides_settings_add_title),
             onClick = onAddGuideClicked,
         )
-        val manualFallbackDescription =
-            "When Game Playing Behavior is set to Guide and the current game has no downloaded " +
-                "guide, show its manual instead."
         ToggleSettingRow(
             icon = Icons.AutoMirrored.Filled.MenuBook,
-            title = "Load game manual on game start when no guide is available",
-            description = manualFallbackDescription,
+            title = stringResource(R.string.guides_settings_manual_fallback_title),
+            description = stringResource(R.string.guides_settings_manual_fallback_description),
             enabled = manualFallbackToggle.enabled,
             onEnabledChanged = manualFallbackToggle.onEnabledChanged,
         )
         ToggleSettingRow(
             icon = Icons.Filled.Nightlight,
-            title = "Update on Screensaver",
-            description = "Switch the open Library to the screensaver's game while it's active.",
+            title = stringResource(R.string.guides_settings_screensaver_title),
+            description = stringResource(R.string.guides_settings_screensaver_description),
             enabled = screensaverToggle.enabled,
             onEnabledChanged = screensaverToggle.onEnabledChanged,
         )
         GameGuidesSettingsSection(
             icon = Icons.Filled.LibraryBooks,
-            title = "Downloaded Guides",
-            description = "Browse every guide saved for offline reading, organized by system and game.",
-            buttonLabel = "Browse Downloaded Guides",
+            title = stringResource(R.string.guides_settings_downloaded_title),
+            description = stringResource(R.string.guides_settings_downloaded_description),
+            buttonLabel = stringResource(R.string.guides_settings_browse_downloaded),
             onClick = onBrowseDownloadedGuidesClicked,
         )
         GameGuidesSettingsSection(
             icon = Icons.Filled.LibraryBooks,
-            title = "Clear Storage",
-            description = "Removes every guide saved for offline reading, across all games.",
-            buttonLabel = "Clear All Downloaded Guides",
+            title = stringResource(R.string.guides_settings_clear_title),
+            description = stringResource(R.string.guides_settings_clear_description),
+            buttonLabel = stringResource(R.string.guides_settings_clear_button),
             onClick = { showClearAllConfirmation = true },
         )
     }
@@ -122,12 +121,14 @@ private fun ClearAllGuidesConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear all downloaded guides?") },
+        title = { Text(stringResource(R.string.guides_settings_clear_confirm_title)) },
         text = {
-            Text("This removes every guide saved for offline reading, across all games. This can't be undone.")
+            Text(stringResource(R.string.guides_settings_clear_confirm_text))
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Clear All") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.guides_settings_clear_all)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }
 

@@ -33,7 +33,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.MusicDuckingMode
 import com.esde.companion.ui.SegmentedButtonLabel
 
@@ -64,21 +66,21 @@ internal fun SoundSettingsContent(
             Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
                 ToggleSettingRow(
                     icon = Icons.Filled.Devices,
-                    title = "Play while browsing systems",
+                    title = stringResource(R.string.sound_play_browsing_systems),
                     description = null,
                     enabled = musicPlayWhileBrowsingSystems,
                     onEnabledChanged = onMusicPlayWhileBrowsingSystemsChanged,
                 )
                 ToggleSettingRow(
                     icon = Icons.Filled.SportsEsports,
-                    title = "Play while browsing games",
+                    title = stringResource(R.string.sound_play_browsing_games),
                     description = null,
                     enabled = musicPlayWhileBrowsingGames,
                     onEnabledChanged = onMusicPlayWhileBrowsingGamesChanged,
                 )
                 ToggleSettingRow(
                     icon = Icons.Filled.Nightlight,
-                    title = "Play during screensaver",
+                    title = stringResource(R.string.sound_play_screensaver),
                     description = null,
                     enabled = musicPlayDuringScreensaver,
                     onEnabledChanged = onMusicPlayDuringScreensaverChanged,
@@ -104,14 +106,14 @@ private fun MusicEnabledSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.MusicNote, text = "Background Music")
+            SettingsLabel(icon = Icons.Filled.MusicNote, text = stringResource(R.string.settings_category_sound_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Enable background music",
+                    text = stringResource(R.string.sound_enable_music),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -142,7 +144,7 @@ private fun MusicDuckingModeSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.Movie, text = "Volume During Video Playback")
+            SettingsLabel(icon = Icons.Filled.Movie, text = stringResource(R.string.sound_volume_during_video))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 MusicDuckingMode.entries.forEachIndexed { index, mode ->
                     SegmentedButton(
@@ -162,7 +164,7 @@ private fun MusicDuckingModeSetting(
                                 )
                             }
                         },
-                        label = { SegmentedButtonLabel(mode.label) },
+                        label = { SegmentedButtonLabel(stringResource(mode.labelRes())) },
                     )
                 }
             }
@@ -179,10 +181,9 @@ private val MusicDuckingMode.icon: ImageVector
             MusicDuckingMode.Pause -> Icons.Filled.Pause
         }
 
-private val MusicDuckingMode.label: String
-    get() =
-        when (this) {
-            MusicDuckingMode.Unchanged -> "Unchanged"
-            MusicDuckingMode.LowerVolume -> "Lower"
-            MusicDuckingMode.Pause -> "Pause"
-        }
+private fun MusicDuckingMode.labelRes(): Int =
+    when (this) {
+        MusicDuckingMode.Unchanged -> R.string.sound_ducking_unchanged
+        MusicDuckingMode.LowerVolume -> R.string.sound_ducking_lower
+        MusicDuckingMode.Pause -> R.string.sound_ducking_pause
+    }

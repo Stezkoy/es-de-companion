@@ -21,7 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.ImageTransitionMode
 import com.esde.companion.domain.model.LogoTransitionMode
 import com.esde.companion.ui.SegmentedButtonLabel
@@ -32,7 +34,7 @@ internal fun ImageTransitionPicker(
     onSelected: (ImageTransitionMode) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Image Transitions", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_transition_image_title), style = MaterialTheme.typography.titleSmall)
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             ImageTransitionMode.entries.forEachIndexed { index, mode ->
                 SegmentedButton(
@@ -48,7 +50,7 @@ internal fun ImageTransitionPicker(
                             )
                         }
                     },
-                    label = { SegmentedButtonLabel(mode.displayLabel()) },
+                    label = { SegmentedButtonLabel(stringResource(mode.displayLabelRes())) },
                 )
             }
         }
@@ -61,10 +63,10 @@ private fun ImageTransitionMode.icon(): ImageVector =
         ImageTransitionMode.Fade -> Icons.Filled.BlurOn
     }
 
-private fun ImageTransitionMode.displayLabel(): String =
+private fun ImageTransitionMode.displayLabelRes(): Int =
     when (this) {
-        ImageTransitionMode.None -> "None"
-        ImageTransitionMode.Fade -> "Fade"
+        ImageTransitionMode.None -> R.string.widget_transition_none
+        ImageTransitionMode.Fade -> R.string.widget_transition_fade
     }
 
 /**
@@ -78,7 +80,7 @@ internal fun LogoTransitionPicker(
     onSelected: (LogoTransitionMode) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Logo Transitions", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_transition_logo_title), style = MaterialTheme.typography.titleSmall)
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             LogoTransitionMode.entries.forEachIndexed { index, mode ->
                 SegmentedButton(
@@ -94,7 +96,7 @@ internal fun LogoTransitionPicker(
                             )
                         }
                     },
-                    label = { SegmentedButtonLabel(mode.displayLabel()) },
+                    label = { SegmentedButtonLabel(stringResource(mode.displayLabelRes())) },
                 )
             }
         }
@@ -108,11 +110,11 @@ private fun LogoTransitionMode.icon(): ImageVector =
         LogoTransitionMode.Scale -> Icons.Filled.ZoomIn
     }
 
-private fun LogoTransitionMode.displayLabel(): String =
+private fun LogoTransitionMode.displayLabelRes(): Int =
     when (this) {
-        LogoTransitionMode.None -> "None"
-        LogoTransitionMode.Slide -> "Slide"
-        LogoTransitionMode.Scale -> "Scale"
+        LogoTransitionMode.None -> R.string.widget_transition_none
+        LogoTransitionMode.Slide -> R.string.widget_transition_slide
+        LogoTransitionMode.Scale -> R.string.widget_transition_scale
     }
 
 /**
@@ -131,9 +133,9 @@ internal fun GlintConfig(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = "Logo Glint", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_glint_title), style = MaterialTheme.typography.titleSmall)
             Text(
-                text = "A periodic light sweep across this widget",
+                text = stringResource(R.string.widget_glint_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -18,12 +18,12 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-private const val GITHUB_OWNER = "RobZombie9043"
+private const val GITHUB_OWNER = "Stezkoy"
 private const val GITHUB_REPO = "es-de-companion"
 private const val API_BASE = "https://api.github.com/repos/$GITHUB_OWNER/$GITHUB_REPO"
 
 // GitHub's API 403s anonymous requests with no User-Agent header.
-private const val USER_AGENT = "ES-DE-Companion-UpdateChecker"
+private const val USER_AGENT = "ES-DE-Companion-RUS-UpdateChecker"
 
 private const val CONNECT_TIMEOUT_MS = 10_000
 private const val READ_TIMEOUT_MS = 15_000

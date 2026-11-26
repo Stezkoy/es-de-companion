@@ -26,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.data.storage.SafPathResolver
 import com.esde.companion.domain.model.ImageEffects
 import com.esde.companion.domain.model.MediaType
@@ -35,6 +37,8 @@ import com.esde.companion.domain.model.WidgetType
 import com.esde.companion.domain.model.fallbackMediaTypeOptions
 import com.esde.companion.ui.SegmentedButtonLabel
 import kotlin.math.roundToInt
+
+private const val PERCENT_MULTIPLIER = 100
 
 /** Shows the currently-picked file's name (or a prompt if none picked yet, e.g. this
  * widget was just added and the picker was cancelled) and a button to (re)launch the
@@ -50,22 +54,33 @@ internal fun CustomImageConfig(
         }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Image", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_config_image), style = MaterialTheme.typography.titleSmall)
         Text(
-            text = if (current.path.isNotBlank()) current.path.substringAfterLast('/') else "No image chosen",
+            text =
+                if (current.path.isNotBlank()) {
+                    current.path.substringAfterLast('/')
+                } else {
+                    stringResource(R.string.widget_config_no_image)
+                },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         TextButton(onClick = { launcher.launch(arrayOf("image/*")) }) {
-            Text(if (current.path.isNotBlank()) "Change Image" else "Choose Image")
+            Text(
+                if (current.path.isNotBlank()) {
+                    stringResource(R.string.widget_config_change_image)
+                } else {
+                    stringResource(R.string.widget_config_choose_image)
+                },
+            )
         }
     }
 }
 
-private fun ScaleMode.displayLabel(): String =
+private fun ScaleMode.displayLabelRes(): Int =
     when (this) {
-        ScaleMode.Fit -> "Contain"
-        ScaleMode.Fill -> "Cover"
+        ScaleMode.Fit -> R.string.widget_config_scale_contain
+        ScaleMode.Fill -> R.string.widget_config_scale_cover
     }
 
 private fun ScaleMode.icon(): ImageVector =
@@ -81,7 +96,7 @@ internal fun ScaleModeConfig(
     onSelect: (ScaleMode) -> Unit,
 ) {
     Column {
-        Text(text = "Image Scaling", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_config_image_scaling), style = MaterialTheme.typography.titleSmall)
         Spacer(modifier = Modifier.height(8.dp))
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             ScaleMode.entries.forEachIndexed { index, mode ->
@@ -98,7 +113,7 @@ internal fun ScaleModeConfig(
                             )
                         }
                     },
-                    label = { SegmentedButtonLabel(mode.displayLabel()) },
+                    label = { SegmentedButtonLabel(stringResource(mode.displayLabelRes())) },
                 )
             }
         }
@@ -120,7 +135,11 @@ internal fun ImageEffectsConfig(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Blur: ${(current.blurAmount * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_blur,
+                        (current.blurAmount * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -131,7 +150,11 @@ internal fun ImageEffectsConfig(
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Darken: ${(current.darkenAmount * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_darken,
+                        (current.darkenAmount * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -159,9 +182,9 @@ internal fun PanZoomConfig(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = "Pan & Zoom", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_config_pan_zoom), style = MaterialTheme.typography.titleSmall)
             Text(
-                text = "Slowly zooms and pans across the image while it's displayed",
+                text = stringResource(R.string.widget_config_pan_zoom_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -185,7 +208,10 @@ internal fun FallbackArtworkConfig(
 ) {
     val options = mediaType.fallbackMediaTypeOptions()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Fallback Artwork", style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = stringResource(R.string.widget_config_fallback_artwork),
+            style = MaterialTheme.typography.titleSmall,
+        )
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             options.forEachIndexed { index, option ->
                 SegmentedButton(
@@ -203,11 +229,12 @@ internal fun FallbackArtworkConfig(
  * MediaType.gameWidgetLabel()/systemWidgetLabel() (those describe what a whole widget
  * shows, e.g. "Random Game Fanart"; this describes a fallback target on its own, e.g.
  * just "Fan Art"). `null` is the explicit "None" choice. */
+@Composable
 private fun MediaType?.fallbackArtworkDisplayLabel(): String =
     when (this) {
-        null -> "None"
-        MediaType.FanArt -> "Fan Art"
-        MediaType.Screenshots -> "Screenshot"
-        MediaType.Covers -> "Box Cover"
+        null -> stringResource(R.string.widget_fallback_none)
+        MediaType.FanArt -> stringResource(R.string.widget_fallback_fan_art)
+        MediaType.Screenshots -> stringResource(R.string.widget_fallback_screenshot)
+        MediaType.Covers -> stringResource(R.string.widget_fallback_box_cover)
         else -> name
     }

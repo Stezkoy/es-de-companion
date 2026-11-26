@@ -30,9 +30,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.esde.companion.R
 import com.esde.companion.data.storage.ApkInstaller
 import com.esde.companion.data.storage.InstallUnknownAppsPermission
 import com.esde.companion.domain.model.DownloadState
@@ -82,10 +84,10 @@ fun UpdateAvailableDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Update available - v${release.versionName}") },
+        title = { Text(stringResource(R.string.update_available_title, release.versionName)) },
         text = {
             Column(modifier = releaseNotesModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(release.releaseNotes.ifBlank { "No release notes provided." })
+                Text(release.releaseNotes.ifBlank { stringResource(R.string.update_no_release_notes) })
             }
         },
         confirmButton = {
@@ -103,7 +105,7 @@ fun UpdateAvailableDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Later")
+                Text(stringResource(R.string.update_later))
             }
         },
     )
@@ -149,14 +151,14 @@ private fun DownloadAndInstallButton(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("$percent%")
+                    Text(stringResource(R.string.ui_settings_percent, percent))
                 }
             } else {
                 Text(
                     when {
-                        !permissionGranted -> "Grant permission"
-                        downloadState is DownloadState.Failed -> "Retry"
-                        else -> "Download & Install"
+                        !permissionGranted -> stringResource(R.string.ui_settings_grant_permission)
+                        downloadState is DownloadState.Failed -> stringResource(R.string.common_retry)
+                        else -> stringResource(R.string.update_download_install)
                     },
                 )
             }

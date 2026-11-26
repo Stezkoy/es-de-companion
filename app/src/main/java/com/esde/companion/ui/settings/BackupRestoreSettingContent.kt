@@ -26,7 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.data.storage.ConfigBackupFileIo
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -69,7 +71,15 @@ internal fun BackupRestoreSetting(
                 try {
                     val json = onExportBackup()
                     val result = ConfigBackupFileIo.writeText(context, uri, json)
-                    onMessage(if (result.isSuccess) "Backup exported" else "Failed to write backup file")
+                    onMessage(
+                        context.getString(
+                            if (result.isSuccess) {
+                                R.string.backup_exported
+                            } else {
+                                R.string.backup_export_failed
+                            },
+                        ),
+                    )
                 } finally {
                     activeOperation = null
                 }
@@ -128,14 +138,14 @@ private fun BackupRestoreCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.SettingsBackupRestore, text = "Backup & Restore")
+            SettingsLabel(icon = Icons.Filled.SettingsBackupRestore, text = stringResource(R.string.backup_card_title))
             Text(
-                text = "Export every setting on this device to a file, or restore from a previously exported file.",
+                text = stringResource(R.string.backup_card_description),
                 style = MaterialTheme.typography.bodySmall,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TextButton(onClick = onExportClick) { Text("Export Backup") }
-                TextButton(onClick = onRestoreClick) { Text("Restore Backup") }
+                TextButton(onClick = onExportClick) { Text(stringResource(R.string.backup_export)) }
+                TextButton(onClick = onRestoreClick) { Text(stringResource(R.string.backup_restore)) }
             }
         }
     }
@@ -149,11 +159,13 @@ private suspend fun restoreBackupAndDescribeResult(
     ConfigBackupFileIo.readText(context, uri).fold(
         onSuccess = { text ->
             onRestoreBackup(text).fold(
-                onSuccess = { "Settings restored" },
-                onFailure = { error -> "Failed to restore backup: ${error.message}" },
+                onSuccess = { context.getString(R.string.backup_restored) },
+                onFailure = { error ->
+                    context.getString(R.string.backup_restore_failed, error.message.orEmpty())
+                },
             )
         },
-        onFailure = { "Failed to read backup file" },
+        onFailure = { context.getString(R.string.backup_read_failed) },
     )
 
 private sealed interface BackupOperation {
@@ -172,8 +184,8 @@ private fun BackupOperationProgressDialog(operation: BackupOperation) {
         title = {
             Text(
                 when (operation) {
-                    BackupOperation.Exporting -> "Exporting backup"
-                    BackupOperation.Restoring -> "Restoring backup"
+                    BackupOperation.Exporting -> stringResource(R.string.backup_exporting)
+                    BackupOperation.Restoring -> stringResource(R.string.backup_restoring)
                 },
             )
         },
@@ -197,13 +209,13 @@ private fun RestoreBackupConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Restore Backup?") },
-        text = { Text("This overwrites every current setting with the contents of the selected file.") },
+        title = { Text(stringResource(R.string.backup_restore_confirm_title)) },
+        text = { Text(stringResource(R.string.backup_restore_confirm_text)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text("Restore") }
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.backup_restore_confirm)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

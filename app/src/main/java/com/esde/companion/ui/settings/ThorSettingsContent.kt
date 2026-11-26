@@ -10,6 +10,7 @@ import android.content.Context
 import android.hardware.SensorManager
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,7 +59,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.data.thor.ThorAccessibilityPermission
 import com.esde.companion.data.thor.sensor.HallSensorReader
 import com.esde.companion.data.thor.sensor.autoPickHallSensor
@@ -170,14 +173,14 @@ private fun LidWakeGuardSetting(state: LidWakeGuardSettingsState) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.ShieldMoon, text = "Lid Wake Guard")
+            SettingsLabel(icon = Icons.Filled.ShieldMoon, text = stringResource(R.string.thor_lid_wake_guard_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Re-lock the screen if a stray button press wakes it while the lid is closed",
+                    text = stringResource(R.string.thor_lid_wake_guard_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -199,7 +202,7 @@ private fun LidWakeGuardSetting(state: LidWakeGuardSettingsState) {
             Text(text = statusText, style = MaterialTheme.typography.bodySmall)
             SettingsRowVisibility(visible = !state.accessibilityGranted) {
                 AccessibilityGrantRow(
-                    text = "Accessibility service not granted - required to lock the screen",
+                    textRes = R.string.thor_accessibility_not_granted_lock,
                     onClick = { context.startActivity(ThorAccessibilityPermission.requestIntent(context)) },
                 )
             }
@@ -207,14 +210,15 @@ private fun LidWakeGuardSetting(state: LidWakeGuardSettingsState) {
     }
 }
 
+@Composable
 private fun calibrationStatusText(
     calibration: HallSensorCalibration,
     autoCalibrating: Boolean,
 ): String =
     when {
-        calibration.isCalibrated -> "Sensor calibrated (${calibration.sensorName})"
-        autoCalibrating -> "Checking sensor…"
-        else -> "No Hall sensor found on this device"
+        calibration.isCalibrated -> stringResource(R.string.thor_sensor_calibrated, calibration.sensorName)
+        autoCalibrating -> stringResource(R.string.thor_sensor_checking)
+        else -> stringResource(R.string.thor_sensor_not_found)
     }
 
 /**
@@ -264,14 +268,14 @@ private fun AutoFpsSetting(state: AutoFpsSettingsState) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.Speed, text = "Auto FPS Mode")
+            SettingsLabel(icon = Icons.Filled.Speed, text = stringResource(R.string.thor_auto_fps_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Boost the top screen to 120Hz automatically for selected apps",
+                    text = stringResource(R.string.thor_auto_fps_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -289,17 +293,20 @@ private fun AutoFpsSetting(state: AutoFpsSettingsState) {
             }
             SettingsRowVisibility(visible = !state.accessibilityGranted) {
                 AccessibilityGrantRow(
-                    text = "Accessibility service not granted - required to detect the foreground app",
+                    textRes = R.string.thor_accessibility_not_granted_foreground,
                     onClick = { context.startActivity(ThorAccessibilityPermission.requestIntent(context)) },
                 )
             }
             SettingsRowVisibility(visible = !state.privilegedServiceAvailable) {
                 Text(
-                    text = "Privileged settings service not found on this firmware - Auto FPS Mode is unavailable",
+                    text = stringResource(R.string.thor_privileged_missing_auto_fps),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            ThorAppPickerNavigationRow(label = "Choose Trigger Apps", onClick = state.onManageTriggerAppsClick)
+            ThorAppPickerNavigationRow(
+                labelRes = R.string.thor_choose_trigger_apps,
+                onClick = state.onManageTriggerAppsClick,
+            )
         }
     }
 }
@@ -317,14 +324,14 @@ private fun TaskKillerSetting(state: TaskKillerSettingsState) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.PowerSettingsNew, text = "Task Killer")
+            SettingsLabel(icon = Icons.Filled.PowerSettingsNew, text = stringResource(R.string.thor_task_killer_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Hold BACK to force-quit",
+                    text = stringResource(R.string.thor_task_killer_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -340,21 +347,27 @@ private fun TaskKillerSetting(state: TaskKillerSettingsState) {
             }
             SettingsRowVisibility(visible = !state.accessibilityGranted) {
                 AccessibilityGrantRow(
-                    text = "Accessibility service not granted - required to detect the BACK button",
+                    textRes = R.string.thor_accessibility_not_granted_back,
                     onClick = { context.startActivity(ThorAccessibilityPermission.requestIntent(context)) },
                 )
             }
             SettingsRowVisibility(visible = !state.privilegedServiceAvailable) {
                 Text(
-                    text = "Privileged settings service not found on this firmware - Task Killer is unavailable",
+                    text = stringResource(R.string.thor_privileged_missing_task_killer),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(text = "Force-Quit Target", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text = stringResource(R.string.thor_force_quit_target),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 TaskKillerTargetDropdown(selected = state.target, onSelected = state.onTargetChanged)
             }
-            ThorAppPickerNavigationRow(label = "Choose Excluded Apps", onClick = state.onManageExcludedAppsClick)
+            ThorAppPickerNavigationRow(
+                labelRes = R.string.thor_choose_excluded_apps,
+                onClick = state.onManageExcludedAppsClick,
+            )
         }
     }
 }
@@ -373,14 +386,14 @@ private fun TaskKillerTargetDropdown(
         FabRowSurface(onClick = { expanded = true }) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(imageVector = selected.icon, contentDescription = null, modifier = Modifier.size(20.dp))
-                Text(text = selected.label, style = MaterialTheme.typography.bodyMedium)
+                Text(text = stringResource(selected.labelRes()), style = MaterialTheme.typography.bodyMedium)
             }
             Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             TaskKillerTarget.entries.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.label) },
+                    text = { Text(stringResource(option.labelRes())) },
                     leadingIcon = { Icon(imageVector = option.icon, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -404,14 +417,13 @@ private val TaskKillerTarget.icon: ImageVector
             TaskKillerTarget.Both -> Icons.Filled.DevicesOther
         }
 
-private val TaskKillerTarget.label: String
-    get() =
-        when (this) {
-            TaskKillerTarget.FocusApp -> "Focus App"
-            TaskKillerTarget.ThisScreen -> "This Screen"
-            TaskKillerTarget.OtherScreen -> "Other Screen"
-            TaskKillerTarget.Both -> "Both Screens"
-        }
+private fun TaskKillerTarget.labelRes(): Int =
+    when (this) {
+        TaskKillerTarget.FocusApp -> R.string.common_focus_app
+        TaskKillerTarget.ThisScreen -> R.string.common_this_screen
+        TaskKillerTarget.OtherScreen -> R.string.common_other_screen
+        TaskKillerTarget.Both -> R.string.common_both_screens
+    }
 
 @Composable
 private fun VolumeSyncSetting(state: VolumeSyncSettingsState) {
@@ -425,9 +437,12 @@ private fun VolumeSyncSetting(state: VolumeSyncSettingsState) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.AutoMirrored.Filled.VolumeUp, text = "Volume Control")
+            SettingsLabel(
+                icon = Icons.AutoMirrored.Filled.VolumeUp,
+                text = stringResource(R.string.thor_volume_control_title),
+            )
             Text(
-                text = "Customize the volume button behavior",
+                text = stringResource(R.string.thor_volume_control_description),
                 style = MaterialTheme.typography.bodyMedium,
             )
             VolumeControlModePicker(
@@ -446,7 +461,7 @@ private fun VolumeSyncSetting(state: VolumeSyncSettingsState) {
             )
             SettingsRowVisibility(visible = !state.accessibilityGranted) {
                 AccessibilityGrantRow(
-                    text = "Accessibility service not granted - required to intercept the volume buttons",
+                    textRes = R.string.thor_accessibility_not_granted_volume,
                     onClick = { context.startActivity(ThorAccessibilityPermission.requestIntent(context)) },
                 )
             }
@@ -457,14 +472,14 @@ private fun VolumeSyncSetting(state: VolumeSyncSettingsState) {
             // content while fading out).
             SettingsRowVisibility(visible = !state.privilegedServiceAvailable) {
                 Text(
-                    text = "Privileged settings service not found on this firmware - Volume Control is unavailable",
+                    text = stringResource(R.string.thor_privileged_missing_volume),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
             val secondarySettingMissing = state.privilegedServiceAvailable && !state.secondarySettingPresent
             SettingsRowVisibility(visible = secondarySettingMissing) {
                 Text(
-                    text = "This firmware doesn't expose a bottom-screen volume setting",
+                    text = stringResource(R.string.thor_secondary_volume_missing),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -503,16 +518,16 @@ private fun VolumeControlModePicker(
                             )
                         }
                     },
-                    label = { SegmentedButtonLabel(option.label) },
+                    label = { SegmentedButtonLabel(stringResource(option.labelRes())) },
                 )
             }
         }
         Text(
             text =
                 when (selection) {
-                    null -> "Volume buttons use standard system behavior."
-                    VolumeSyncMode.Linked -> "Volume buttons control both screens together."
-                    VolumeSyncMode.FollowFocus -> "Volume buttons control the screen currently in focus."
+                    null -> stringResource(R.string.thor_volume_mode_standard)
+                    VolumeSyncMode.Linked -> stringResource(R.string.thor_volume_mode_linked)
+                    VolumeSyncMode.FollowFocus -> stringResource(R.string.thor_volume_mode_focus)
                 },
             style = MaterialTheme.typography.bodySmall,
         )
@@ -528,19 +543,18 @@ private val VolumeSyncMode?.icon: ImageVector
             VolumeSyncMode.FollowFocus -> Icons.Filled.CenterFocusStrong
         }
 
-private val VolumeSyncMode?.label: String
-    get() =
-        when (this) {
-            null -> "Default"
-            VolumeSyncMode.Linked -> "Synced"
-            VolumeSyncMode.FollowFocus -> "Focus"
-        }
+private fun VolumeSyncMode?.labelRes(): Int =
+    when (this) {
+        null -> R.string.thor_volume_mode_default
+        VolumeSyncMode.Linked -> R.string.thor_volume_mode_synced
+        VolumeSyncMode.FollowFocus -> R.string.thor_volume_mode_focus_short
+    }
 
 /** Shared "navigate to the app picker" row for Auto FPS's trigger-apps picker and Task
  * Killer's excluded-apps picker - identical shape, different destination/label. */
 @Composable
 private fun ThorAppPickerNavigationRow(
-    label: String,
+    @StringRes labelRes: Int,
     onClick: () -> Unit,
 ) {
     val rowModifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
@@ -555,7 +569,7 @@ private fun ThorAppPickerNavigationRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = label, style = MaterialTheme.typography.bodyMedium)
+            Text(text = stringResource(labelRes), style = MaterialTheme.typography.bodyMedium)
             Icon(imageVector = Icons.Filled.ChevronRight, contentDescription = null)
         }
     }
@@ -563,7 +577,7 @@ private fun ThorAppPickerNavigationRow(
 
 @Composable
 private fun AccessibilityGrantRow(
-    text: String,
+    @StringRes textRes: Int,
     onClick: () -> Unit,
 ) {
     Row(
@@ -572,11 +586,11 @@ private fun AccessibilityGrantRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = text,
+            text = stringResource(textRes),
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onClick) { Text("Grant") }
+        TextButton(onClick = onClick) { Text(stringResource(R.string.thor_grant)) }
     }
 }
 

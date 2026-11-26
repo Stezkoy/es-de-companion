@@ -35,9 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.RetroAchievementsCredentials
 
 /**
@@ -90,8 +92,8 @@ internal fun RetroAchievementsSettingsContent(
         )
         ToggleSettingRow(
             icon = Icons.Filled.Nightlight,
-            title = "Update on Screensaver",
-            description = "Switch the achievement page to the screensaver's game while it's active.",
+            title = stringResource(R.string.ra_settings_screensaver_title),
+            description = stringResource(R.string.ra_settings_screensaver_description),
             enabled = screensaverToggle.enabled,
             onEnabledChanged = screensaverToggle.onEnabledChanged,
         )
@@ -116,10 +118,15 @@ private fun RetroAchievementsConnectionStatus(
         ) {
             SettingsLabel(
                 icon = Icons.Filled.EmojiEvents,
-                text = if (credentials != null) "Signed in as ${credentials.username}" else "Not signed in",
+                text =
+                    if (credentials != null) {
+                        stringResource(R.string.ra_signed_in_as, credentials.username)
+                    } else {
+                        stringResource(R.string.ra_not_signed_in)
+                    },
             )
             if (credentials != null) {
-                TextButton(onClick = onSignOutClicked) { Text("Sign Out") }
+                TextButton(onClick = onSignOutClicked) { Text(stringResource(R.string.ra_sign_out)) }
             }
         }
     }
@@ -140,11 +147,11 @@ private fun RetroAchievementsCredentialsForm(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.EmojiEvents, text = "RetroAchievements Account")
+            SettingsLabel(icon = Icons.Filled.EmojiEvents, text = stringResource(R.string.ra_account_title))
             OutlinedTextField(
                 value = input.username,
                 onValueChange = input.onUsernameChanged,
-                label = { Text("Username") },
+                label = { Text(stringResource(R.string.ra_username)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -153,7 +160,7 @@ private fun RetroAchievementsCredentialsForm(
             OutlinedTextField(
                 value = input.webApiKey,
                 onValueChange = input.onWebApiKeyChanged,
-                label = { Text("Web API Key") },
+                label = { Text(stringResource(R.string.ra_web_api_key)) },
                 singleLine = true,
                 visualTransformation = webApiKeyTransformation,
                 trailingIcon = {
@@ -166,7 +173,7 @@ private fun RetroAchievementsCredentialsForm(
             )
             SettingsRowVisibility(visible = connectStatus.connectError != null) {
                 Text(
-                    text = connectStatus.connectError.orEmpty(),
+                    text = connectStatus.connectError?.ifBlank { stringResource(R.string.common_error) }.orEmpty(),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -200,7 +207,7 @@ private fun ConnectButton(
             if (connecting) {
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
             } else {
-                Text("Connect")
+                Text(stringResource(R.string.ra_connect))
             }
         }
     }
@@ -215,7 +222,7 @@ private fun GetWebApiKeyRow() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Get your Web API Key from RetroAchievements → Settings → Applications → Web API Key",
+            text = stringResource(R.string.ra_get_api_key_instructions),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
@@ -227,7 +234,7 @@ private fun GetWebApiKeyRow() {
                 modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Get API Key")
+            Text(stringResource(R.string.ra_get_api_key))
         }
     }
 }
@@ -240,7 +247,12 @@ private fun WebApiKeyVisibilityToggle(
     IconButton(onClick = onToggle) {
         Icon(
             imageVector = if (visible) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-            contentDescription = if (visible) "Hide Web API Key" else "Show Web API Key",
+            contentDescription =
+                if (visible) {
+                    stringResource(R.string.ra_hide_api_key)
+                } else {
+                    stringResource(R.string.ra_show_api_key)
+                },
         )
     }
 }

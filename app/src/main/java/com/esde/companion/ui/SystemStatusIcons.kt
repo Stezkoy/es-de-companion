@@ -17,7 +17,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.BatteryStatus
 import com.esde.companion.domain.model.BatteryTier
 import com.esde.companion.domain.model.SystemStatus
@@ -32,11 +34,15 @@ private val STATUS_ICON_SIZE = 20.dp
  */
 @Composable
 internal fun RowScope.SystemStatusIcons(systemStatus: SystemStatus) {
-    StatusIcon(visible = systemStatus.wifiConnected, icon = Icons.Filled.Wifi, contentDescription = "Wifi connected")
+    StatusIcon(
+        visible = systemStatus.wifiConnected,
+        icon = Icons.Filled.Wifi,
+        contentDescription = stringResource(R.string.system_status_wifi_connected),
+    )
     StatusIcon(
         visible = systemStatus.bluetoothConnected,
         icon = Icons.Filled.Bluetooth,
-        contentDescription = "Bluetooth connected",
+        contentDescription = stringResource(R.string.system_status_bluetooth_connected),
     )
     Icon(
         imageVector = batteryIconFor(systemStatus.battery),
@@ -83,5 +89,18 @@ private fun batteryIconFor(battery: BatteryStatus): ImageVector =
         }
     }
 
+@Composable
 private fun batteryContentDescription(battery: BatteryStatus): String =
-    if (battery.isCharging) "Battery charging" else "Battery: ${battery.tier}"
+    if (battery.isCharging) {
+        stringResource(R.string.system_status_battery_charging)
+    } else {
+        stringResource(R.string.system_status_battery_level, stringResource(battery.tier.labelRes()))
+    }
+
+private fun BatteryTier.labelRes(): Int =
+    when (this) {
+        BatteryTier.Low -> R.string.battery_tier_low
+        BatteryTier.Medium -> R.string.battery_tier_medium
+        BatteryTier.High -> R.string.battery_tier_high
+        BatteryTier.Full -> R.string.battery_tier_full
+    }

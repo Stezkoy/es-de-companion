@@ -15,6 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import com.esde.companion.R
 
 private const val UNFOCUSED_ALPHA = 0.6f
 
@@ -63,11 +65,11 @@ internal fun AppDrawerHeader(
             value = searchQuery,
             onValueChange = onSearchQueryChange,
             modifier = fieldModifier,
-            placeholder = { Text("Search apps...") },
+            placeholder = { Text(stringResource(R.string.drawer_search_placeholder)) },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(onClick = { onSearchQueryChange("") }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Clear Search")
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.drawer_clear_search))
                     }
                 }
             },
@@ -75,10 +77,18 @@ internal fun AppDrawerHeader(
             colors = fieldColors,
         )
         IconButton(onClick = onOpenAndroidSettings) {
-            Icon(Icons.Filled.Settings, contentDescription = "Android Settings", tint = contentColor)
+            Icon(
+                Icons.Filled.Settings,
+                contentDescription = stringResource(R.string.drawer_android_settings),
+                tint = contentColor,
+            )
         }
         IconButton(onClick = onOpenAppSettings) {
-            Icon(Icons.Filled.Menu, contentDescription = "App Settings", tint = contentColor)
+            Icon(
+                Icons.Filled.Menu,
+                contentDescription = stringResource(R.string.drawer_app_settings),
+                tint = contentColor,
+            )
         }
     }
 }

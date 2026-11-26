@@ -1,31 +1,31 @@
-# ES-DE Companion
+# ES-DE Companion RUS
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.esde.companion%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FRobZombie9043%2Fes-de-companion%22%2C%22author%22%3A%22RobZombie9043%22%2C%22name%22%3A%22ES-DE%20Companion%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D">
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.esde.companion%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FStezkoy%2Fes-de-companion%22%2C%22author%22%3A%22Stezkoy%22%2C%22name%22%3A%22ES-DE%20Companion%20RUS%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D">
   <img
     src="https://github.com/ImranR98/Obtainium/blob/main/assets/graphics/badge_obtainium.png?raw=true"
-    alt="Add ES-DE Companion to Obtainium"
+    alt="Add ES-DE Companion RUS to Obtainium"
     width="182"
   >
 </a>
 
-![Version](https://img.shields.io/badge/version-1.1.2-blue)
+![Version](https://img.shields.io/badge/version-1.1.3-blue)
 ![Android](https://img.shields.io/badge/Android-10%2B-green)
 
-ES-DE Companion is a companion application for [ES-DE](https://es-de.org) that enhances your gaming experience by transforming dual-screen Android devices into immersive retro gaming setups. The app displays beautiful game artwork, videos, and customizable overlay widgets on a secondary screen while you browse and play games in ES-DE.
+ES-DE Companion RUS is a companion application for [ES-DE](https://es-de.org) that enhances your gaming experience by transforming dual-screen Android devices into immersive retro gaming setups. The app displays beautiful game artwork, videos, and customizable overlay widgets on a secondary screen while you browse and play games in ES-DE.
 
 > **Note**: v1.0.0 is the first stable release of the ground-up rebuild that replaced the old script-writing integration with direct `es_log.txt` reading (see [How It Works](#how-it-works)).
 
 The goal of this companion app is to provide a high-quality second-screen experience that seamlessly integrates with ES-DE, requires minimal setup, and offers extensive customization options for your gaming display.
 
-ES-DE Companion is designed for dual-screen Android devices and external display setups, automatically displaying game artwork, marquees, videos, and system information as you browse your collection in ES-DE on the primary screen.
+ES-DE Companion RUS is designed for dual-screen Android devices and external display setups, automatically displaying game artwork, marquees, videos, and system information as you browse your collection in ES-DE on the primary screen.
 
-> **Note**: This is a semi-official companion app for ES-DE. While not part of the core ES-DE project, it's designed by one of the ES-DE team members as a side project to seamlessly integrate with ES-DE.
+> **Note**: This is a Russian-localized fork of [ES-DE Companion](https://github.com/RobZombie9043/es-de-companion), originally created by RobZombie9043. It is not part of the core ES-DE project.
 
 > **Note**: This app was developed with AI assistance. The full source code is available for transparency.
 
 ## Download
 
-Visit the [Releases page](https://github.com/RobZombie9043/es-de-companion/releases) to download the latest APK.
+Visit the [Releases page](https://github.com/Stezkoy/es-de-companion/releases) to download the latest APK.
 
 The app requires ES-DE to be installed on your device.
 
@@ -37,7 +37,7 @@ The app requires ES-DE to be installed on your device.
 
 ## Some Feature Highlights
 
-Here are some highlights of what ES-DE Companion can do for your gaming setup.
+Here are some highlights of what ES-DE Companion RUS can do for your gaming setup.
 
 ### Dynamic Display
 
@@ -150,9 +150,17 @@ _Extensive customization options let you tailor the companion display to your pr
 - Screen behavior control during gameplay and the screensaver (on, dimmed, off, or the game's manual) — plus a manual double-tap-anywhere gesture to blank/unblank the screen at any time
 - Adjustable overlay opacity shared across the App Drawer, App Dock, and other overlay surfaces
 
+### Localization
+
+_The interface is available in English and Russian, following your device's language._
+
+**Language Features:**
+- English and Russian UI, using the device's system language
+- On Android 13+, you can override the app's language independently in system Settings → Apps → ES-DE Companion RUS → Language
+
 ### Automatic Updates
 
-_ES-DE Companion checks GitHub for newer releases itself — no need to watch the Releases page._
+_ES-DE Companion RUS checks GitHub for newer releases itself — no need to watch the Releases page._
 
 **Update Features:**
 - Silent check on every app start, auto-showing a dialog when a newer version is found
@@ -185,11 +193,11 @@ _Export your entire configuration to a file, and bring it back with one restore 
 ## Quick Start
 
 1. **Download and Install**
-   - Get the latest APK from the [Releases page](https://github.com/RobZombie9043/es-de-companion/releases)
+   - Get the latest APK from the [Releases page](https://github.com/Stezkoy/es-de-companion/releases)
    - Install on your Android device
 
 2. **Initial Setup**
-   - Launch ES-DE Companion
+   - Launch ES-DE Companion RUS
    - Follow the onboarding wizard — it walks you through storage permission and folder confirmation, and skips any step it can auto-detect
 
 3. **Enable Settings in ES-DE**
@@ -219,7 +227,7 @@ Your ES-DE folder, media folder, and other Setup paths are unaffected — you sh
 
 ## How It Works
 
-ES-DE Companion reads ES-DE's own activity log — it does not write anything into ES-DE's configuration:
+ES-DE Companion RUS reads ES-DE's own activity log — it does not write anything into ES-DE's configuration:
 
 1. **ES-DE writes its own log**: ES-DE already logs every browsing/launch/screensaver event via its built-in `Scripting::fireEvent()` calls, to `es_log.txt` in its own log folder — as long as the three settings above are enabled.
 2. **File tailing**: The companion app tails that file in real time and parses the events it cares about.
@@ -291,7 +299,7 @@ This project is open source. See the LICENSE file for details.
 ## Support
 
 **Issues and Bug Reports:**\
-https://github.com/RobZombie9043/es-de-companion/issues
+https://github.com/Stezkoy/es-de-companion/issues
 
 **Documentation:**\
 See [USERGUIDE.md](USERGUIDE.md) for comprehensive documentation

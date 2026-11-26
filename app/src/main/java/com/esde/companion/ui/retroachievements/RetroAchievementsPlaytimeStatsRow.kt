@@ -7,7 +7,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.GamePlaytimeStats
 
 /**
@@ -31,12 +33,27 @@ internal fun GamePlaytimeStatsRow(
     if (stats == null) return
     val isHardcore = hardcoreMode.value
     val beatSeconds = if (isHardcore) stats.beatHardcoreSeconds else stats.beatSeconds
-    val secondMilestoneLabel = if (isHardcore) "Mastered" else "Completed"
+    val secondMilestoneLabel =
+        if (isHardcore) {
+            stringResource(R.string.ra_playtime_second_mastered)
+        } else {
+            stringResource(R.string.ra_playtime_second_completed)
+        }
     val secondMilestoneSeconds = if (isHardcore) stats.masteredSeconds else stats.completedSeconds
-    val modeLabel = if (isHardcore) "Hardcore" else "Casual"
+    val modeLabel =
+        if (isHardcore) {
+            stringResource(R.string.ra_playtime_mode_hardcore)
+        } else {
+            stringResource(R.string.ra_playtime_mode_casual)
+        }
     val statsText =
-        "Beat the game ${formatMedianDuration(beatSeconds)}  -  " +
-            "$secondMilestoneLabel ${formatMedianDuration(secondMilestoneSeconds)} - $modeLabel"
+        stringResource(
+            R.string.ra_playtime_stats_line,
+            formatMedianDuration(beatSeconds),
+            secondMilestoneLabel,
+            formatMedianDuration(secondMilestoneSeconds),
+            modeLabel,
+        )
     val rowModifier =
         Modifier
             .fillMaxWidth()
@@ -45,11 +62,12 @@ internal fun GamePlaytimeStatsRow(
     Text(text = statsText, style = MaterialTheme.typography.bodySmall, modifier = rowModifier)
 }
 
+@Composable
 private fun formatMedianDuration(totalSeconds: Int?): String {
     if (totalSeconds == null) return "-"
     val hours = totalSeconds / SECONDS_PER_HOUR
     val minutes = (totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
-    return "${hours}h ${minutes}m"
+    return stringResource(R.string.ra_duration_hours_minutes, hours, minutes)
 }
 
 private const val SECONDS_PER_HOUR = 3600

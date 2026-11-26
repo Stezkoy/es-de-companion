@@ -21,7 +21,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.GameHashSupport
 
 /**
@@ -39,7 +41,7 @@ internal fun HashSupportDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Supported Game Hashes") },
+        title = { Text(stringResource(R.string.ra_hashes_title)) },
         text = {
             when (state) {
                 HashSupportState.Hidden -> Unit
@@ -51,7 +53,7 @@ internal fun HashSupportDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
         },
     )
 }
@@ -63,16 +65,16 @@ private fun HashSupportContent(support: GameHashSupport) {
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = "This game's hash: ${currentHash ?: "Unknown"}",
+            text = stringResource(R.string.ra_current_hash, currentHash ?: stringResource(R.string.ra_hash_unknown)),
             style = MaterialTheme.typography.bodyMedium,
         )
         Text(
-            text = "Hashes RetroAchievements supports for this game:",
+            text = stringResource(R.string.ra_hashes_supported_for_game),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
         )
         if (support.supportedHashes.isEmpty()) {
-            Text(text = "None on file.", style = MaterialTheme.typography.bodySmall)
+            Text(text = stringResource(R.string.ra_none_on_file), style = MaterialTheme.typography.bodySmall)
         } else {
             LazyColumn(modifier = Modifier.heightIn(max = HASH_LIST_HEIGHT)) {
                 items(support.supportedHashes) { hash ->
@@ -97,7 +99,7 @@ private fun HashRow(
         if (isMatch) {
             Icon(
                 imageVector = Icons.Filled.Check,
-                contentDescription = "Matches this game's hash",
+                contentDescription = stringResource(R.string.ra_matches_hash),
                 tint = MATCH_TINT_GREEN,
                 modifier = Modifier.size(20.dp),
             )

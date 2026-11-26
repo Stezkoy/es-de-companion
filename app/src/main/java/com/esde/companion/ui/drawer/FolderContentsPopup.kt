@@ -30,9 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.data.apps.AppLauncher
 import com.esde.companion.data.apps.SecondaryDisplayResolver
 import com.esde.companion.domain.model.AppFolder
@@ -101,7 +103,7 @@ fun FolderContentsPopup(
                         ),
             )
             IconButton(onClick = onDismiss) {
-                Icon(Icons.Filled.Close, contentDescription = "Close folder")
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.drawer_close_folder))
             }
         }
         HorizontalDivider()
@@ -173,9 +175,9 @@ fun FolderContentsPopup(
 
     if (showRenameDialog) {
         FolderNameDialog(
-            title = "Rename folder",
+            title = stringResource(R.string.drawer_rename_folder),
             initialName = folder.name,
-            confirmLabel = "Rename",
+            confirmLabel = stringResource(R.string.common_rename),
             onConfirm = { newName ->
                 viewModel.renameFolder(folder.id, newName)
                 showRenameDialog = false

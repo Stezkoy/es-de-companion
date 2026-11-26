@@ -36,9 +36,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.esde.companion.R
 import com.esde.companion.data.apps.AppIconLoader
 import com.esde.companion.domain.model.InstalledApp
 import com.esde.companion.ui.theme.LocalIsDarkTheme
@@ -153,8 +155,8 @@ internal fun SettingsCategoryRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SettingsLabel(icon = category.icon, text = category.title)
-                Text(text = category.description, style = MaterialTheme.typography.bodySmall)
+                SettingsLabel(icon = category.icon, text = stringResource(category.titleRes))
+                Text(text = stringResource(category.descriptionRes), style = MaterialTheme.typography.bodySmall)
             }
             Icon(imageVector = Icons.Filled.ChevronRight, contentDescription = null)
         }
@@ -189,7 +191,7 @@ internal fun SettingsQuitRow(onClick: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onErrorContainer,
             )
             Text(
-                text = "Quit Companion App",
+                text = stringResource(R.string.settings_quit_companion_app),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onErrorContainer,
             )
@@ -272,7 +274,7 @@ internal fun SelectAppDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Select app") },
+        title = { Text(stringResource(R.string.settings_select_app)) },
         text = {
             // Same fillMaxWidth-on-every-row reasoning as AppDock's AddAppDialog - without
             // it, varying label widths make the dialog visibly wobble side to side while
@@ -288,7 +290,7 @@ internal fun SelectAppDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

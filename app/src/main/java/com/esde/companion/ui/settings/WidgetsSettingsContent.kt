@@ -18,7 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 
 /**
  * Widgets category content - just hands off to the full-screen widget editor, same
@@ -56,9 +58,12 @@ private fun EditWidgetsEntry(onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SettingsLabel(icon = Icons.Filled.Widgets, text = "Edit Widgets")
+                SettingsLabel(
+                    icon = Icons.Filled.Widgets,
+                    text = stringResource(R.string.settings_category_widgets_title),
+                )
                 Text(
-                    text = "Add, move, and resize widgets on the main screen",
+                    text = stringResource(R.string.settings_category_widgets_description),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

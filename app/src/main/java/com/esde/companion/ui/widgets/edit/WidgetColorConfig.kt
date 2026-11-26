@@ -26,10 +26,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.WidgetType
 import java.util.Locale
 import kotlin.math.roundToInt
+
+private const val PERCENT_MULTIPLIER = 100
 
 private const val PRESET_BLACK = 0xFF000000L
 private const val PRESET_WHITE = 0xFFFFFFFFL
@@ -63,7 +67,7 @@ internal fun ColorBackgroundConfig(
     val hapticFeedback = LocalHapticFeedback.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Color", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_config_color), style = MaterialTheme.typography.titleSmall)
             Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 COLOR_PRESETS.forEach { colorArgb ->
                     Box(
@@ -90,7 +94,11 @@ internal fun ColorBackgroundConfig(
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Transparency: ${(current.alpha * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_transparency,
+                        (current.alpha * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -167,10 +175,10 @@ internal fun HexColorInput(
             text = newText
             parseHexColor(newText)?.let(onValidHex)
         },
-        label = { Text("Hex code") },
+        label = { Text(stringResource(R.string.widget_config_hex_code)) },
         leadingIcon = { Text(text = "#", style = MaterialTheme.typography.bodyLarge) },
         isError = !isValid,
-        supportingText = { if (!isValid) Text("Enter a 6-digit hex code, e.g. 3A7BD5") },
+        supportingText = { if (!isValid) Text(stringResource(R.string.widget_config_hex_hint)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )

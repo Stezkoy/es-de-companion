@@ -7,7 +7,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 
 private data class AddGuideMethodOption(
     val title: String,
@@ -28,13 +30,13 @@ fun AddGuideMethodScreen(
     val options =
         listOf(
             AddGuideMethodOption(
-                title = "Import a File",
-                subtitle = "Pick a .txt, single-page .html, .pdf, or image file already on this device.",
+                title = stringResource(R.string.guides_add_import_title),
+                subtitle = stringResource(R.string.guides_add_import_subtitle),
                 onClick = onImportSelected,
             ),
             AddGuideMethodOption(
-                title = "Search GameFAQs",
-                subtitle = "Browse GameFAQs to find and download a guide for this game.",
+                title = stringResource(R.string.guides_add_gamefaqs_title),
+                subtitle = stringResource(R.string.guides_add_gamefaqs_subtitle),
                 onClick = onGameFaqsSelected,
             ),
         )

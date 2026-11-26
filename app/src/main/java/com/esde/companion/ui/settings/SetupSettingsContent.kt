@@ -29,7 +29,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.data.storage.SafPathResolver
 import com.esde.companion.domain.model.LogFolderValidation
 import com.esde.companion.domain.model.MediaFolderValidation
@@ -58,21 +60,20 @@ internal fun SetupSettingsContent(
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         if (!uiState.permissionGranted) {
-            Text(
-                "All files access isn't currently granted - folder changes below " +
-                    "may not take effect until it's re-enabled in system Settings.",
-            )
+            Text(stringResource(R.string.setup_permission_warning))
         }
 
         FolderSetting(
-            label = { SettingsLabel(icon = Icons.Filled.Folder, text = "ES-DE folder") },
+            label = { SettingsLabel(icon = Icons.Filled.Folder, text = stringResource(R.string.setup_esde_folder)) },
             path = uiState.logFolderPath,
             statusText = uiState.logFolderValidation.toStatusText().unlessValidating(uiState.isValidatingLogFolder),
             onPick = { uri -> SafPathResolver.resolvePath(uri)?.let(onLogFolderPicked) },
         )
 
         FolderSetting(
-            label = { SettingsLabel(icon = Icons.Filled.PermMedia, text = "Media folder") },
+            label = {
+                SettingsLabel(icon = Icons.Filled.PermMedia, text = stringResource(R.string.setup_media_folder))
+            },
             path = uiState.mediaFolderPath,
             statusText = uiState.mediaFolderValidation.toStatusText().unlessValidating(uiState.isValidatingMediaFolder),
             onPick = { uri -> SafPathResolver.resolvePath(uri)?.let(onMediaFolderPicked) },
@@ -109,7 +110,9 @@ private fun CustomFolderSettings(
     onCustomMusicFolderCleared: () -> Unit,
 ) {
     OptionalFolderSetting(
-        label = { SettingsLabel(icon = Icons.Filled.Image, text = "Custom System Images Folder") },
+        label = {
+            SettingsLabel(icon = Icons.Filled.Image, text = stringResource(R.string.setup_custom_system_images_folder))
+        },
         path = uiState.customSystemImagesFolderPath,
         statusText =
             uiState.customSystemImagesFolderValidation.toStatusText()
@@ -119,7 +122,12 @@ private fun CustomFolderSettings(
     )
 
     OptionalFolderSetting(
-        label = { SettingsLabel(icon = Icons.AutoMirrored.Filled.BrandingWatermark, text = "Custom Logos Folder") },
+        label = {
+            SettingsLabel(
+                icon = Icons.AutoMirrored.Filled.BrandingWatermark,
+                text = stringResource(R.string.setup_custom_logos_folder),
+            )
+        },
         path = uiState.customLogosFolderPath,
         statusText =
             uiState.customLogosFolderValidation.toStatusText()
@@ -129,7 +137,9 @@ private fun CustomFolderSettings(
     )
 
     OptionalFolderSetting(
-        label = { SettingsLabel(icon = Icons.Filled.MusicNote, text = "Custom Music Folder") },
+        label = {
+            SettingsLabel(icon = Icons.Filled.MusicNote, text = stringResource(R.string.setup_custom_music_folder))
+        },
         path = uiState.customMusicFolderPath,
         statusText =
             uiState.customMusicFolderValidation.toStatusText()
@@ -181,7 +191,7 @@ private fun FolderSetting(
                 IconButton(onClick = { launcher.launch(null) }) {
                     Icon(
                         imageVector = Icons.Filled.Folder,
-                        contentDescription = "Change folder",
+                        contentDescription = stringResource(R.string.setup_change_folder),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -236,7 +246,7 @@ private fun OptionalFolderSetting(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = path ?: "Not set",
+                    text = path ?: stringResource(R.string.setup_not_set),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -244,7 +254,7 @@ private fun OptionalFolderSetting(
                     IconButton(onClick = onClear) {
                         Icon(
                             imageVector = Icons.Filled.Clear,
-                            contentDescription = "Clear folder",
+                            contentDescription = stringResource(R.string.setup_clear_folder),
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     }
@@ -252,7 +262,7 @@ private fun OptionalFolderSetting(
                 IconButton(onClick = { launcher.launch(null) }) {
                     Icon(
                         imageVector = Icons.Filled.Folder,
-                        contentDescription = "Choose folder",
+                        contentDescription = stringResource(R.string.setup_choose_folder),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -270,21 +280,23 @@ private fun OptionalFolderSetting(
  */
 private fun String.unlessValidating(isValidating: Boolean): String? = if (isValidating) null else this
 
+@Composable
 private fun LogFolderValidation?.toStatusText(): String =
     when (this) {
         null -> ""
-        is LogFolderValidation.FolderNotFound -> "Folder not found"
+        is LogFolderValidation.FolderNotFound -> stringResource(R.string.setup_folder_not_found)
         is LogFolderValidation.FolderFound ->
             if (settingsFileFound) {
-                "settings/es_settings.xml found"
+                stringResource(R.string.setup_settings_file_found)
             } else {
-                "Folder found, but appears to be the incorrect folder"
+                stringResource(R.string.setup_folder_wrong)
             }
     }
 
+@Composable
 private fun MediaFolderValidation?.toStatusText(): String =
     when (this) {
         null -> ""
-        is MediaFolderValidation.FolderNotFound -> "Folder not found"
-        is MediaFolderValidation.FolderFound -> "Folder found"
+        is MediaFolderValidation.FolderNotFound -> stringResource(R.string.setup_folder_not_found)
+        is MediaFolderValidation.FolderFound -> stringResource(R.string.setup_folder_found)
     }

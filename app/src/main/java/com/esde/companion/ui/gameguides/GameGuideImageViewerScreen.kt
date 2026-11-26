@@ -25,7 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.ui.PinchZoomBounds
 import com.esde.companion.ui.detectPinchZoomWithSnapBack
 import com.esde.companion.ui.main.CrossfadeAsyncImage
@@ -94,7 +96,7 @@ fun GameGuideImageViewerScreen(
             IconButton(onClick = onClose) {
                 Icon(
                     imageVector = Icons.Filled.Close,
-                    contentDescription = "Exit",
+                    contentDescription = stringResource(R.string.common_exit),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

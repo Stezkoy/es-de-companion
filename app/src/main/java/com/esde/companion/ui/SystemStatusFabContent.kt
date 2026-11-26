@@ -24,8 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.esde.companion.R
 import com.esde.companion.data.systemstatus.BluetoothConnectPermission
 import com.esde.companion.domain.model.FabPosition
 import com.esde.companion.domain.model.SystemStatus
@@ -209,17 +211,17 @@ private fun rememberBluetoothPermissionPrompt(state: BluetoothPermissionState) {
                     showRationale = false
                     state.onRequested()
                     launcher.launch(BluetoothConnectPermission.PERMISSION)
-                }) { Text("Allow") }
+                }) { Text(stringResource(R.string.bluetooth_allow)) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showRationale = false
                     state.onRequested()
-                }) { Text("Not Now") }
+                }) { Text(stringResource(R.string.bluetooth_not_now)) }
             },
-            title = { Text("Allow Bluetooth access?") },
+            title = { Text(stringResource(R.string.bluetooth_permission_title)) },
             text = {
-                Text("Bluetooth access is required to check whether Bluetooth is enabled and show its current status.")
+                Text(stringResource(R.string.bluetooth_permission_rationale))
             },
         )
     }

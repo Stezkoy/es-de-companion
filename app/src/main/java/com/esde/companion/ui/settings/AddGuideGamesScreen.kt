@@ -14,8 +14,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.domain.parser.GamelistGameEntry
 
 /**
@@ -60,7 +62,7 @@ fun AddGuideGamesScreen(
                 }
             }
             AddGuideGamesScreenState.Empty -> {
-                EmptyMessage("No games found for this system.", Modifier.fillMaxSize())
+                EmptyMessage(stringResource(R.string.game_launch_no_games), Modifier.fillMaxSize())
             }
             is AddGuideGamesScreenState.Loaded -> {
                 LazyColumn(

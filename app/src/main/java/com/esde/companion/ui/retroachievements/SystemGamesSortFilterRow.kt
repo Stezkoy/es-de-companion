@@ -27,7 +27,9 @@ import androidx.compose.material.icons.filled.Timelapse
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.HasAchievementsFilter
 import com.esde.companion.domain.model.ProgressFilter
 import com.esde.companion.domain.model.RetroGameType
@@ -77,38 +79,47 @@ internal fun SystemGamesSortFilterRow(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SingleSelectDropdownChip(
-            title = "Sort Order",
-            options = SystemGameSortOrder.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_sort_order),
+            options =
+                SystemGameSortOrder.entries.map { order ->
+                    DropdownOption(order, stringResource(order.displayLabelRes()), order.icon())
+                },
             selection = controls.sort,
         )
         MultiSelectDropdownChip(
-            title = "Game Type",
-            options = RetroGameType.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_game_type),
+            options = RetroGameType.entries.map { DropdownOption(it, stringResource(it.displayLabelRes()), it.icon()) },
             selection = controls.gameTypes,
         )
         SingleSelectDropdownChip(
-            title = "Has Achievements",
-            options = HasAchievementsFilter.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_has_achievements),
+            options =
+                HasAchievementsFilter.entries.map { filterOption ->
+                    DropdownOption(filterOption, stringResource(filterOption.displayLabelRes()), filterOption.icon())
+                },
             selection = controls.hasAchievements,
         )
         SingleSelectDropdownChip(
-            title = "Progress",
-            options = ProgressFilter.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_progress),
+            options =
+                ProgressFilter.entries.map { filterOption ->
+                    DropdownOption(filterOption, stringResource(filterOption.displayLabelRes()), filterOption.icon())
+                },
             selection = controls.progress,
         )
     }
 }
 
-private fun SystemGameSortOrder.displayLabel(): String =
+private fun SystemGameSortOrder.displayLabelRes(): Int =
     when (this) {
-        SystemGameSortOrder.AchievementsMost -> "Achievements (Most)"
-        SystemGameSortOrder.AchievementsLeast -> "Achievements (Least)"
-        SystemGameSortOrder.PointsMost -> "Points (Most)"
-        SystemGameSortOrder.PointsLeast -> "Points (Least)"
-        SystemGameSortOrder.ProgressMost -> "Progress (Most)"
-        SystemGameSortOrder.ProgressLeast -> "Progress (Least)"
-        SystemGameSortOrder.TitleAToZ -> "Title (A - Z)"
-        SystemGameSortOrder.TitleZToA -> "Title (Z - A)"
+        SystemGameSortOrder.AchievementsMost -> R.string.ra_sort_achievements_most
+        SystemGameSortOrder.AchievementsLeast -> R.string.ra_sort_achievements_least
+        SystemGameSortOrder.PointsMost -> R.string.ra_sort_points_most
+        SystemGameSortOrder.PointsLeast -> R.string.ra_sort_points_least
+        SystemGameSortOrder.ProgressMost -> R.string.ra_sort_progress_most
+        SystemGameSortOrder.ProgressLeast -> R.string.ra_sort_progress_least
+        SystemGameSortOrder.TitleAToZ -> R.string.ra_sort_title_az
+        SystemGameSortOrder.TitleZToA -> R.string.ra_sort_title_za
     }
 
 private fun SystemGameSortOrder.icon(): ImageVector =
@@ -123,14 +134,14 @@ private fun SystemGameSortOrder.icon(): ImageVector =
         SystemGameSortOrder.TitleZToA -> Icons.Filled.SortByAlpha
     }
 
-private fun RetroGameType.displayLabel(): String =
+private fun RetroGameType.displayLabelRes(): Int =
     when (this) {
-        RetroGameType.Retail -> "Retail"
-        RetroGameType.Hack -> "Hack"
-        RetroGameType.Homebrew -> "Homebrew"
-        RetroGameType.Prototype -> "Prototype"
-        RetroGameType.Unlicensed -> "Unlicensed"
-        RetroGameType.Demo -> "Demo"
+        RetroGameType.Retail -> R.string.ra_game_type_retail
+        RetroGameType.Hack -> R.string.ra_game_type_hack
+        RetroGameType.Homebrew -> R.string.ra_game_type_homebrew
+        RetroGameType.Prototype -> R.string.ra_game_type_prototype
+        RetroGameType.Unlicensed -> R.string.ra_game_type_unlicensed
+        RetroGameType.Demo -> R.string.ra_game_type_demo
     }
 
 private fun RetroGameType.icon(): ImageVector =
@@ -143,11 +154,11 @@ private fun RetroGameType.icon(): ImageVector =
         RetroGameType.Demo -> Icons.Filled.PlayCircleOutline
     }
 
-private fun HasAchievementsFilter.displayLabel(): String =
+private fun HasAchievementsFilter.displayLabelRes(): Int =
     when (this) {
-        HasAchievementsFilter.Yes -> "Yes"
-        HasAchievementsFilter.No -> "No"
-        HasAchievementsFilter.Both -> "Both"
+        HasAchievementsFilter.Yes -> R.string.common_yes
+        HasAchievementsFilter.No -> R.string.common_no
+        HasAchievementsFilter.Both -> R.string.ra_both
     }
 
 private fun HasAchievementsFilter.icon(): ImageVector =
@@ -157,13 +168,13 @@ private fun HasAchievementsFilter.icon(): ImageVector =
         HasAchievementsFilter.Both -> Icons.Filled.AllInclusive
     }
 
-private fun ProgressFilter.displayLabel(): String =
+private fun ProgressFilter.displayLabelRes(): Int =
     when (this) {
-        ProgressFilter.AllGames -> "All Games"
-        ProgressFilter.None -> "None"
-        ProgressFilter.Some -> "Some"
-        ProgressFilter.Beaten -> "Completed"
-        ProgressFilter.Mastered -> "Mastered"
+        ProgressFilter.AllGames -> R.string.ra_progress_all_games
+        ProgressFilter.None -> R.string.ra_progress_none
+        ProgressFilter.Some -> R.string.ra_progress_some
+        ProgressFilter.Beaten -> R.string.ra_progress_completed
+        ProgressFilter.Mastered -> R.string.ra_progress_mastered
     }
 
 private fun ProgressFilter.icon(): ImageVector =

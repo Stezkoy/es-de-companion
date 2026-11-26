@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.imageLoader
+import com.esde.companion.R
 import com.esde.companion.domain.model.PlacedWidget
 import com.esde.companion.domain.model.WidgetContent
 import com.esde.companion.domain.model.WidgetType
@@ -81,7 +83,7 @@ fun WidgetOverlay(
                         modifier = Modifier.fillMaxSize(),
                     )
                     Text(
-                        text = "Waiting for ES-DE",
+                        text = stringResource(R.string.widget_waiting_for_esde),
                         color = if (LocalIsDarkTheme.current) Color.White else Color.Black,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,

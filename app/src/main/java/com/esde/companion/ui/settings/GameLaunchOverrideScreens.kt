@@ -26,9 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.domain.model.GameLaunchOverride
 import com.esde.companion.domain.model.GamelistSystemSummary
 import com.esde.companion.domain.model.InstalledApp
@@ -56,7 +59,7 @@ fun GameLaunchOverrideSystemsScreen(
         when {
             uiState.isLoadingSystems -> LoadingIndicator(Modifier.weight(1f))
             uiState.systems.isEmpty() ->
-                EmptyMessage("No systems with a gamelist.xml were found.", Modifier.weight(1f))
+                EmptyMessage(stringResource(R.string.game_launch_no_systems), Modifier.weight(1f))
             else ->
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -74,7 +77,7 @@ fun GameLaunchOverrideSystemsScreen(
 @Composable
 private fun SourceNote() {
     Text(
-        text = "Systems and games are populated from gamelist.xml files.",
+        text = stringResource(R.string.game_launch_source_note),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -99,8 +102,10 @@ private fun SystemRow(
         ) {
             Column {
                 Text(text = system.shortName, style = MaterialTheme.typography.bodyLarge)
-                val gameCountText = if (system.gameCount == 1) "1 game" else "${system.gameCount} games"
-                Text(text = gameCountText, style = MaterialTheme.typography.bodySmall)
+                Text(
+                    text = pluralStringResource(R.plurals.game_launch_game_count, system.gameCount, system.gameCount),
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
             Icon(imageVector = Icons.Filled.ChevronRight, contentDescription = null)
         }
@@ -149,7 +154,7 @@ fun GameLaunchOverrideGamesScreen(
         if (games.isEmpty()) {
             item {
                 Text(
-                    text = "No games found for this system.",
+                    text = stringResource(R.string.game_launch_no_games),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(32.dp),
@@ -192,7 +197,9 @@ private fun SystemDefaultRow(
     onChanged: (String?) -> Unit,
 ) {
     var showPicker by remember { mutableStateOf(false) }
-    val currentLabel = currentPackageName?.let { pkg -> installedApps.labelFor(pkg) } ?: "None"
+    val currentLabel =
+        currentPackageName?.let { pkg -> installedApps.labelFor(pkg) }
+            ?: stringResource(R.string.game_launch_none)
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -200,7 +207,7 @@ private fun SystemDefaultRow(
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = SETTINGS_PANEL_ALPHA),
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            SettingsLabel(icon = Icons.Filled.SportsEsports, text = "System Default")
+            SettingsLabel(icon = Icons.Filled.SportsEsports, text = stringResource(R.string.game_launch_system_default))
             Surface(
                 onClick = { showPicker = true },
                 modifier = Modifier.fillMaxWidth(),
@@ -222,7 +229,7 @@ private fun SystemDefaultRow(
     if (showPicker) {
         val pinnedEntries =
             listOf(
-                PinnedAppEntry("None") {
+                PinnedAppEntry(stringResource(R.string.game_launch_none)) {
                     onChanged(null)
                     showPicker = false
                 },
@@ -259,8 +266,13 @@ private fun GameRow(
     var showPicker by remember { mutableStateOf(false) }
     val effectiveLabel =
         when {
-            override == null -> "Default: ${systemDefaultPackageName?.let { installedApps.labelFor(it) } ?: "None"}"
-            override.packageName == null -> "None"
+            override == null ->
+                stringResource(
+                    R.string.game_launch_default_format,
+                    systemDefaultPackageName?.let { installedApps.labelFor(it) }
+                        ?: stringResource(R.string.game_launch_none),
+                )
+            override.packageName == null -> stringResource(R.string.game_launch_none)
             else -> installedApps.labelFor(override.packageName)
         }
 
@@ -291,11 +303,11 @@ private fun GameRow(
     if (showPicker) {
         val pinnedEntries =
             listOf(
-                PinnedAppEntry("Use System Default") {
+                PinnedAppEntry(stringResource(R.string.game_launch_use_system_default)) {
                     actions.onUseDefaultSelected()
                     showPicker = false
                 },
-                PinnedAppEntry("None") {
+                PinnedAppEntry(stringResource(R.string.game_launch_none)) {
                     actions.onNoneSelected()
                     showPicker = false
                 },

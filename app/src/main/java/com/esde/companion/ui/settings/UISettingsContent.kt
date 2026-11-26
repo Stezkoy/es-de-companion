@@ -2,6 +2,7 @@ package com.esde.companion.ui.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,9 +70,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.esde.companion.R
 import com.esde.companion.data.retroachievements.retroAchievementsEnabled
 import com.esde.companion.data.systemstatus.BluetoothConnectPermission
 import com.esde.companion.domain.model.FabAssignments
@@ -130,7 +133,7 @@ internal fun UISettingsContent(
             onBluetoothPermissionRequested = onBluetoothPermissionRequested,
         )
         ScreenBehaviorPicker(
-            title = "Screensaver Screen Behavior",
+            title = stringResource(R.string.ui_settings_screensaver_behavior_title),
             icon = Icons.Filled.Nightlight,
             options = listOf(ScreenBehavior.Nothing, ScreenBehavior.Dim, ScreenBehavior.Black),
             selected = screensaverBehavior,
@@ -139,7 +142,7 @@ internal fun UISettingsContent(
             forceDropdown = true,
         )
         ScreenBehaviorPicker(
-            title = "Game Playing Screen Behavior",
+            title = stringResource(R.string.ui_settings_game_playing_behavior_title),
             icon = Icons.Filled.SportsEsports,
             options =
                 listOf(
@@ -220,7 +223,10 @@ private fun GameLaunchOverrideSetting(
             SettingsRowVisibility(visible = state.enabled) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     FabRowSurface(onClick = actions.onManageClick) {
-                        Text(text = "Manage Systems & Games", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = stringResource(R.string.ui_settings_manage_systems_games),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
                         Icon(imageVector = Icons.Filled.ChevronRight, contentDescription = null)
                     }
                     LaunchDisplayTargetPicker(
@@ -229,8 +235,8 @@ private fun GameLaunchOverrideSetting(
                     )
                     ToggleSettingRow(
                         icon = Icons.Filled.Close,
-                        title = "Close App on Game End",
-                        description = "Force-stop the launched app once the game ends (Thor devices only)",
+                        title = stringResource(R.string.ui_settings_close_app_on_game_end),
+                        description = stringResource(R.string.ui_settings_close_app_on_game_end_description),
                         enabled = state.closeAppOnGameEndEnabled,
                         onEnabledChanged = actions.onCloseAppOnGameEndEnabledChanged,
                     )
@@ -251,14 +257,17 @@ private fun GameLaunchOverrideHeader(
     onEnabledChanged: (Boolean) -> Unit,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
-    SettingsLabel(icon = Icons.AutoMirrored.Filled.Launch, text = "Launch App on Game Start")
+    SettingsLabel(
+        icon = Icons.AutoMirrored.Filled.Launch,
+        text = stringResource(R.string.ui_settings_launch_app_on_game_start),
+    )
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Launch an app automatically when a game starts",
+            text = stringResource(R.string.ui_settings_launch_app_on_game_start_description),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
         )
@@ -282,7 +291,7 @@ private fun LaunchDisplayTargetPicker(
     onSelected: (GameLaunchDisplayTarget) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Launch App On", style = MaterialTheme.typography.labelLarge)
+        Text(text = stringResource(R.string.ui_settings_launch_app_on), style = MaterialTheme.typography.labelLarge)
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             GameLaunchDisplayTarget.entries.forEachIndexed { index, target ->
                 SegmentedButton(
@@ -302,7 +311,7 @@ private fun LaunchDisplayTargetPicker(
                             )
                         }
                     },
-                    label = { SegmentedButtonLabel(target.label) },
+                    label = { SegmentedButtonLabel(stringResource(target.labelRes())) },
                 )
             }
         }
@@ -317,12 +326,11 @@ private val GameLaunchDisplayTarget.icon: ImageVector
             GameLaunchDisplayTarget.OtherScreen -> Icons.Filled.Devices
         }
 
-private val GameLaunchDisplayTarget.label: String
-    get() =
-        when (this) {
-            GameLaunchDisplayTarget.ThisScreen -> "This Screen"
-            GameLaunchDisplayTarget.OtherScreen -> "Other Screen"
-        }
+private fun GameLaunchDisplayTarget.labelRes(): Int =
+    when (this) {
+        GameLaunchDisplayTarget.ThisScreen -> R.string.common_this_screen
+        GameLaunchDisplayTarget.OtherScreen -> R.string.common_other_screen
+    }
 
 // Bottom corners never offer Music - it can only occupy one of the two top corners (see
 // FabAssignments.with) - so the picker itself simply never presents the option there
@@ -375,8 +383,11 @@ private fun OverlayOpacitySetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.Opacity, text = "Overlay Opacity")
-            Text(text = "$percent%", style = MaterialTheme.typography.bodyMedium)
+            SettingsLabel(icon = Icons.Filled.Opacity, text = stringResource(R.string.ui_settings_overlay_opacity))
+            Text(
+                text = stringResource(R.string.ui_settings_percent, percent),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             Slider(
                 value = percent.toFloat(),
                 onValueChange = { onPercentChanged(it.roundToInt()) },
@@ -430,7 +441,7 @@ private fun ScreenBehaviorPicker(
                                     )
                                 }
                             },
-                            label = { SegmentedButtonLabel(behavior.label) },
+                            label = { SegmentedButtonLabel(stringResource(behavior.labelRes())) },
                         )
                     }
                 }
@@ -465,14 +476,14 @@ private fun ScreenBehaviorDropdown(
         FabRowSurface(onClick = { expanded = true }) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(imageVector = selected.icon, contentDescription = null, modifier = Modifier.size(20.dp))
-                Text(text = selected.label, style = MaterialTheme.typography.bodyMedium)
+                Text(text = stringResource(selected.labelRes()), style = MaterialTheme.typography.bodyMedium)
             }
             Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.label) },
+                    text = { Text(stringResource(option.labelRes())) },
                     leadingIcon = { Icon(imageVector = option.icon, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -504,7 +515,10 @@ private fun DimAmountSlider(
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(text = "Dimming Amount: $percent%", style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = stringResource(R.string.ui_settings_dim_amount, percent),
+            style = MaterialTheme.typography.bodyMedium,
+        )
         Slider(
             value = percent.toFloat(),
             onValueChange = { onPercentChanged(it.roundToInt()) },
@@ -525,15 +539,14 @@ private val ScreenBehavior.icon: ImageVector
             ScreenBehavior.GameGuide -> Icons.Filled.LibraryBooks
         }
 
-private val ScreenBehavior.label: String
-    get() =
-        when (this) {
-            ScreenBehavior.Nothing -> "On"
-            ScreenBehavior.Dim -> "Dim"
-            ScreenBehavior.Black -> "Off"
-            ScreenBehavior.GameManual -> "Manual"
-            ScreenBehavior.GameGuide -> "Guide"
-        }
+private fun ScreenBehavior.labelRes(): Int =
+    when (this) {
+        ScreenBehavior.Nothing -> R.string.screen_behavior_on
+        ScreenBehavior.Dim -> R.string.screen_behavior_dim
+        ScreenBehavior.Black -> R.string.screen_behavior_off
+        ScreenBehavior.GameManual -> R.string.screen_behavior_manual
+        ScreenBehavior.GameGuide -> R.string.screen_behavior_guide
+    }
 
 /**
  * Settings > UI Settings > Floating Action Buttons - one panel covering all four corners
@@ -560,74 +573,72 @@ private fun FabControlSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.Apps, text = "Floating Action Buttons")
-            FabPositionRow(
-                title = "Top Left",
-                options = TOP_FAB_OPTIONS,
-                slot = fabAssignments[FabPosition.TopStart],
-                installedApps = installedApps,
-                onTypeSelected = { onFabTypeChanged(FabPosition.TopStart, it) },
-                onAppSelected = { onFabCustomAppChanged(FabPosition.TopStart, it) },
-                onBluetoothPermissionRequested = onBluetoothPermissionRequested,
-            )
-            FabPositionRow(
-                title = "Top Right",
-                options = TOP_FAB_OPTIONS,
-                slot = fabAssignments[FabPosition.TopEnd],
-                installedApps = installedApps,
-                onTypeSelected = { onFabTypeChanged(FabPosition.TopEnd, it) },
-                onAppSelected = { onFabCustomAppChanged(FabPosition.TopEnd, it) },
-                onBluetoothPermissionRequested = onBluetoothPermissionRequested,
-            )
-            FabPositionRow(
-                title = "Bottom Left",
-                options = BOTTOM_FAB_OPTIONS,
-                slot = fabAssignments[FabPosition.BottomStart],
-                installedApps = installedApps,
-                onTypeSelected = { onFabTypeChanged(FabPosition.BottomStart, it) },
-                onAppSelected = { onFabCustomAppChanged(FabPosition.BottomStart, it) },
-                onBluetoothPermissionRequested = onBluetoothPermissionRequested,
-            )
-            FabPositionRow(
-                title = "Bottom Right",
-                options = BOTTOM_FAB_OPTIONS,
-                slot = fabAssignments[FabPosition.BottomEnd],
-                installedApps = installedApps,
-                onTypeSelected = { onFabTypeChanged(FabPosition.BottomEnd, it) },
-                onAppSelected = { onFabCustomAppChanged(FabPosition.BottomEnd, it) },
-                onBluetoothPermissionRequested = onBluetoothPermissionRequested,
-            )
+            SettingsLabel(icon = Icons.Filled.Apps, text = stringResource(R.string.ui_settings_fab_title))
+            val corners =
+                listOf(
+                    FabCornerConfig(R.string.ui_settings_fab_top_left, FabPosition.TopStart, TOP_FAB_OPTIONS),
+                    FabCornerConfig(R.string.ui_settings_fab_top_right, FabPosition.TopEnd, TOP_FAB_OPTIONS),
+                    FabCornerConfig(R.string.ui_settings_fab_bottom_left, FabPosition.BottomStart, BOTTOM_FAB_OPTIONS),
+                    FabCornerConfig(R.string.ui_settings_fab_bottom_right, FabPosition.BottomEnd, BOTTOM_FAB_OPTIONS),
+                )
+            corners.forEach { corner ->
+                FabPositionRow(
+                    titleRes = corner.titleRes,
+                    options = corner.options,
+                    slot = fabAssignments[corner.position],
+                    installedApps = installedApps,
+                    actions =
+                        FabPositionActions(
+                            onTypeSelected = { onFabTypeChanged(corner.position, it) },
+                            onAppSelected = { onFabCustomAppChanged(corner.position, it) },
+                            onBluetoothPermissionRequested = onBluetoothPermissionRequested,
+                        ),
+                )
+            }
         }
     }
 }
+
+private data class FabPositionActions(
+    val onTypeSelected: (FabType) -> Unit,
+    val onAppSelected: (String) -> Unit,
+    val onBluetoothPermissionRequested: () -> Unit,
+)
+
+private data class FabCornerConfig(
+    @StringRes val titleRes: Int,
+    val position: FabPosition,
+    val options: List<FabType>,
+)
 
 /** One corner's worth of controls: its type dropdown, plus an app-picker row that only
  * appears once [FabType.CustomApp] is selected. */
 @Composable
 private fun FabPositionRow(
-    title: String,
+    @StringRes titleRes: Int,
     options: List<FabType>,
     slot: FabSlot,
     installedApps: List<InstalledApp>,
-    onTypeSelected: (FabType) -> Unit,
-    onAppSelected: (String) -> Unit,
-    onBluetoothPermissionRequested: () -> Unit,
+    actions: FabPositionActions,
 ) {
     var showAppPicker by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text = title, style = MaterialTheme.typography.labelLarge)
-        FabTypeDropdown(options = options, selected = slot.type, onSelected = onTypeSelected)
+        Text(text = stringResource(titleRes), style = MaterialTheme.typography.labelLarge)
+        FabTypeDropdown(options = options, selected = slot.type, onSelected = actions.onTypeSelected)
         SettingsRowVisibility(visible = slot.type == FabType.CustomApp) {
             val selectedApp = installedApps.firstOrNull { it.packageName == slot.customAppPackageName }
             FabRowSurface(onClick = { showAppPicker = true }) {
-                Text(text = selectedApp?.label ?: "Select App", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = selectedApp?.label ?: stringResource(R.string.ui_settings_select_app),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 Icon(imageVector = Icons.Filled.ChevronRight, contentDescription = null)
             }
         }
         val isSystemStatusFab = slot.type == FabType.SystemStatus || slot.type == FabType.ClockAndSystemStatus
         SettingsRowVisibility(visible = isSystemStatusFab) {
-            BluetoothPermissionRow(onRequested = onBluetoothPermissionRequested)
+            BluetoothPermissionRow(onRequested = actions.onBluetoothPermissionRequested)
         }
     }
 
@@ -635,7 +646,7 @@ private fun FabPositionRow(
         SelectAppDialog(
             installedApps = installedApps,
             onAppPicked = {
-                onAppSelected(it)
+                actions.onAppSelected(it)
                 showAppPicker = false
             },
             onDismiss = { showAppPicker = false },
@@ -678,11 +689,11 @@ private fun BluetoothPermissionRow(onRequested: () -> Unit) {
     if (hasHardware && !granted) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = "Bluetooth permission needed to show Bluetooth status.",
+                text = stringResource(R.string.ui_settings_bluetooth_permission_needed),
                 style = MaterialTheme.typography.bodySmall,
             )
             TextButton(onClick = { launcher.launch(BluetoothConnectPermission.PERMISSION) }) {
-                Text("Grant Permission")
+                Text(stringResource(R.string.ui_settings_grant_permission))
             }
         }
     }
@@ -700,14 +711,14 @@ private fun FabTypeDropdown(
         FabRowSurface(onClick = { expanded = true }) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(imageVector = selected.icon, contentDescription = null, modifier = Modifier.size(20.dp))
-                Text(text = selected.label, style = MaterialTheme.typography.bodyMedium)
+                Text(text = stringResource(selected.labelRes()), style = MaterialTheme.typography.bodyMedium)
             }
             Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option.label) },
+                    text = { Text(stringResource(option.labelRes())) },
                     leadingIcon = { Icon(imageVector = option.icon, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -759,21 +770,20 @@ private val FabType.icon: ImageVector
             FabType.None -> Icons.Filled.Clear
         }
 
-private val FabType.label: String
-    get() =
-        when (this) {
-            FabType.Music -> "Music"
-            FabType.Settings -> "Main Menu"
-            FabType.GameManual -> "Manual"
-            FabType.AppDrawer -> "App Drawer"
-            FabType.CustomApp -> "App"
-            FabType.RetroAchievements -> "Achievements"
-            FabType.Clock -> "Clock"
-            FabType.SystemStatus -> "System Status"
-            FabType.ClockAndSystemStatus -> "Clock & Status"
-            FabType.GameGuides -> "Game Guides"
-            FabType.None -> "None"
-        }
+private fun FabType.labelRes(): Int =
+    when (this) {
+        FabType.Music -> R.string.fab_type_music
+        FabType.Settings -> R.string.fab_type_main_menu
+        FabType.GameManual -> R.string.fab_type_manual
+        FabType.AppDrawer -> R.string.fab_type_app_drawer
+        FabType.CustomApp -> R.string.fab_type_app
+        FabType.RetroAchievements -> R.string.fab_type_achievements
+        FabType.Clock -> R.string.fab_type_clock
+        FabType.SystemStatus -> R.string.fab_type_system_status
+        FabType.ClockAndSystemStatus -> R.string.fab_type_clock_and_status
+        FabType.GameGuides -> R.string.fab_type_game_guides
+        FabType.None -> R.string.fab_type_none
+    }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -790,7 +800,7 @@ private fun ThemePicker(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.Palette, text = "Theme")
+            SettingsLabel(icon = Icons.Filled.Palette, text = stringResource(R.string.ui_settings_theme))
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 ThemePreference.entries.forEachIndexed { index, theme ->
                     SegmentedButton(
@@ -810,7 +820,7 @@ private fun ThemePicker(
                                 )
                             }
                         },
-                        label = { SegmentedButtonLabel(theme.label) },
+                        label = { SegmentedButtonLabel(stringResource(theme.labelRes())) },
                     )
                 }
             }
@@ -828,10 +838,9 @@ private val ThemePreference.icon: ImageVector
             ThemePreference.Dark -> Icons.Filled.DarkMode
         }
 
-private val ThemePreference.label: String
-    get() =
-        when (this) {
-            ThemePreference.Auto -> "Auto"
-            ThemePreference.Light -> "Light"
-            ThemePreference.Dark -> "Dark"
-        }
+private fun ThemePreference.labelRes(): Int =
+    when (this) {
+        ThemePreference.Auto -> R.string.theme_auto
+        ThemePreference.Light -> R.string.theme_light
+        ThemePreference.Dark -> R.string.theme_dark
+    }

@@ -25,7 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.UpdateCheckResult
 
 @Composable
@@ -89,7 +91,7 @@ internal fun CheckForUpdatesRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SettingsLabel(icon = Icons.Filled.SystemUpdate, text = "Check for Updates")
+            SettingsLabel(icon = Icons.Filled.SystemUpdate, text = stringResource(R.string.other_check_updates))
             CheckForUpdatesStatus(checkResult = checkResult, isChecking = isChecking)
         }
     }
@@ -114,11 +116,12 @@ private fun CheckForUpdatesStatus(
     }
 }
 
+@Composable
 private fun UpdateCheckResult.statusText(): String =
     when (this) {
-        is UpdateCheckResult.UpdateAvailable -> "Update available"
-        UpdateCheckResult.UpToDate -> "Up to date"
-        is UpdateCheckResult.Failed -> "Check failed"
+        is UpdateCheckResult.UpdateAvailable -> stringResource(R.string.other_update_available)
+        UpdateCheckResult.UpToDate -> stringResource(R.string.other_up_to_date)
+        is UpdateCheckResult.Failed -> stringResource(R.string.other_check_failed)
     }
 
 @Composable
@@ -136,14 +139,17 @@ private fun CloseCompanionOnQuitSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.AutoMirrored.Filled.ExitToApp, text = "Close Companion App on ES-DE Quit")
+            SettingsLabel(
+                icon = Icons.AutoMirrored.Filled.ExitToApp,
+                text = stringResource(R.string.other_close_on_quit_title),
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Close ES-DE Companion when ES-DE quits",
+                    text = stringResource(R.string.other_close_on_quit_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -174,14 +180,14 @@ private fun LaunchEsdeOnStartSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.RocketLaunch, text = "Launch ES-DE on Companion App Start")
+            SettingsLabel(icon = Icons.Filled.RocketLaunch, text = stringResource(R.string.other_launch_esde_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Launch ES-DE on the other display when Companion App starts",
+                    text = stringResource(R.string.other_launch_esde_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
@@ -212,14 +218,14 @@ private fun DebugLoggingSetting(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            SettingsLabel(icon = Icons.Filled.BugReport, text = "Debug Logging")
+            SettingsLabel(icon = Icons.Filled.BugReport, text = stringResource(R.string.other_debug_logging_title))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Write a debug log to help diagnose reported issues",
+                    text = stringResource(R.string.other_debug_logging_description),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )

@@ -51,6 +51,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -62,6 +63,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
 import com.esde.companion.CompanionApplication
+import com.esde.companion.R
 import com.esde.companion.data.apps.AppIconLoader
 import com.esde.companion.data.apps.AppLauncher
 import com.esde.companion.data.apps.SecondaryDisplayResolver
@@ -1295,7 +1297,7 @@ private fun MusicFabIcon(controlsRevealed: Boolean) {
         )
     Icon(
         imageVector = Icons.Filled.MusicNote,
-        contentDescription = "Music controls",
+        contentDescription = stringResource(R.string.music_controls_content_description),
         tint = tint,
         modifier = Modifier.scale(scale),
     )
@@ -1319,7 +1321,10 @@ private fun BoxScope.GameManualFabContent(
             opacityPercent = overlayOpacityPercent,
             modifier = Modifier.padding(CORNER_BUTTON_EDGE_PADDING),
         ) {
-            Icon(imageVector = Icons.AutoMirrored.Filled.MenuBook, contentDescription = "Game Manual")
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                contentDescription = stringResource(R.string.game_manual_title),
+            )
         }
     }
 }
@@ -1346,7 +1351,10 @@ private fun BoxScope.GameGuidesFabContent(context: GameGuidesFabContext) {
             opacityPercent = context.overlayOpacityPercent,
             modifier = Modifier.padding(CORNER_BUTTON_EDGE_PADDING),
         ) {
-            Icon(imageVector = Icons.Filled.LibraryBooks, contentDescription = "Game Guides")
+            Icon(
+                imageVector = Icons.Filled.LibraryBooks,
+                contentDescription = stringResource(R.string.settings_category_game_guides_title),
+            )
         }
     }
 }

@@ -15,7 +15,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.PillarboxMode
 import com.esde.companion.ui.SegmentedButtonLabel
 import kotlin.math.roundToInt
@@ -35,7 +37,11 @@ internal fun VideoAudioConfig(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Audio", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(R.string.widget_video_audio),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f),
+        )
         Switch(checked = enabled, onCheckedChange = onChange)
     }
 }
@@ -53,7 +59,11 @@ internal fun VideoLoopConfig(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Loop", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(R.string.widget_video_loop),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f),
+        )
         Switch(checked = enabled, onCheckedChange = onChange)
     }
 }
@@ -68,7 +78,12 @@ internal fun VideoDelayConfig(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Start Delay: ${if (delaySeconds == 0) "Off" else "${delaySeconds}s"}",
+            text =
+                if (delaySeconds == 0) {
+                    stringResource(R.string.widget_video_start_delay_off)
+                } else {
+                    stringResource(R.string.widget_video_start_delay_seconds, delaySeconds)
+                },
             style = MaterialTheme.typography.titleSmall,
         )
         Slider(
@@ -90,24 +105,24 @@ internal fun PillarboxConfig(
     onSelect: (PillarboxMode) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Letterbox Bars", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_video_letterbox), style = MaterialTheme.typography.titleSmall)
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             PillarboxMode.entries.forEachIndexed { index, mode ->
                 SegmentedButton(
                     selected = mode == current,
                     onClick = { onSelect(mode) },
                     shape = SegmentedButtonDefaults.itemShape(index = index, count = PillarboxMode.entries.size),
-                    label = { SegmentedButtonLabel(mode.displayLabel()) },
+                    label = { SegmentedButtonLabel(stringResource(mode.displayLabelRes())) },
                 )
             }
         }
     }
 }
 
-private fun PillarboxMode.displayLabel(): String =
+private fun PillarboxMode.displayLabelRes(): Int =
     when (this) {
-        PillarboxMode.Black -> "Black"
-        PillarboxMode.Transparent -> "Transparent"
+        PillarboxMode.Black -> R.string.widget_video_pillarbox_black
+        PillarboxMode.Transparent -> R.string.widget_video_pillarbox_transparent
     }
 
 /** Per-widget "Render Above UI" toggle - opts this Video widget out of the ordinary
@@ -126,9 +141,12 @@ internal fun RenderAboveUiConfig(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = "Render Above UI", style = MaterialTheme.typography.titleSmall)
             Text(
-                text = "Draws over FABs, the App Dock, and App Drawer instead of behind them",
+                text = stringResource(R.string.widget_video_render_above_ui),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = stringResource(R.string.widget_video_render_above_ui_description),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

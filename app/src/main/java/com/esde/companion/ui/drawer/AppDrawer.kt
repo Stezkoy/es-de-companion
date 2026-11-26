@@ -69,12 +69,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.data.apps.AppIconLoader
 import com.esde.companion.data.apps.AppLauncher
 import com.esde.companion.data.apps.SecondaryDisplayResolver
@@ -476,9 +478,9 @@ fun AppDrawer(
         }
         is FolderPickerState.NamingNewFolder -> {
             FolderNameDialog(
-                title = "New folder",
+                title = stringResource(R.string.drawer_new_folder),
                 initialName = "",
-                confirmLabel = "Create",
+                confirmLabel = stringResource(R.string.drawer_create),
                 onConfirm = { name ->
                     viewModel.createFolderAndAddApp(name, picker.packageName)
                     folderPickerState = null
@@ -491,9 +493,9 @@ fun AppDrawer(
 
     renamingFolder?.let { folder ->
         FolderNameDialog(
-            title = "Rename folder",
+            title = stringResource(R.string.drawer_rename_folder),
             initialName = folder.name,
-            confirmLabel = "Rename",
+            confirmLabel = stringResource(R.string.common_rename),
             onConfirm = { newName ->
                 viewModel.renameFolder(folder.id, newName)
                 renamingFolder = null
@@ -677,7 +679,7 @@ internal fun AppLongPressMenu(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         DropdownMenuItem(
-            text = { Text("Launch on this screen") },
+            text = { Text(stringResource(R.string.drawer_launch_this_screen)) },
             leadingIcon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
             trailingIcon = {
                 if (!isOtherScreenPreferred) {
@@ -690,7 +692,7 @@ internal fun AppLongPressMenu(
             },
         )
         DropdownMenuItem(
-            text = { Text("Launch on other screen") },
+            text = { Text(stringResource(R.string.drawer_launch_other_screen)) },
             leadingIcon = { Icon(Icons.Filled.OpenInNew, contentDescription = null) },
             trailingIcon = {
                 if (isOtherScreenPreferred) {
@@ -704,7 +706,7 @@ internal fun AppLongPressMenu(
         )
         HorizontalDivider()
         DropdownMenuItem(
-            text = { Text("App Info") },
+            text = { Text(stringResource(R.string.drawer_app_info)) },
             leadingIcon = { Icon(Icons.Filled.Info, contentDescription = null) },
             onClick = {
                 onDismiss()
@@ -713,7 +715,7 @@ internal fun AppLongPressMenu(
         )
         if (isInsideFolder) {
             DropdownMenuItem(
-                text = { Text("Remove from Folder") },
+                text = { Text(stringResource(R.string.drawer_remove_from_folder)) },
                 leadingIcon = { Icon(Icons.Filled.FolderOff, contentDescription = null) },
                 onClick = {
                     onDismiss()
@@ -722,7 +724,7 @@ internal fun AppLongPressMenu(
             )
         } else if (!isHidden) {
             DropdownMenuItem(
-                text = { Text("Add to Folder") },
+                text = { Text(stringResource(R.string.drawer_add_to_folder)) },
                 leadingIcon = { Icon(Icons.Filled.Folder, contentDescription = null) },
                 onClick = {
                     onDismiss()
@@ -731,7 +733,15 @@ internal fun AppLongPressMenu(
             )
         }
         DropdownMenuItem(
-            text = { Text(if (isHidden) "Unhide App" else "Hide App") },
+            text = {
+                Text(
+                    if (isHidden) {
+                        stringResource(R.string.drawer_unhide_app)
+                    } else {
+                        stringResource(R.string.drawer_hide_app)
+                    },
+                )
+            },
             leadingIcon = {
                 Icon(
                     if (isHidden) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
@@ -866,7 +876,7 @@ private fun FolderPickerDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add to folder") },
+        title = { Text(stringResource(R.string.drawer_add_to_folder)) },
         text = {
             // fillMaxWidth on both the list and each row - same "wobble" note as
             // AppDock's AddAppDialog: without it, a fast fling visibly resizes the
@@ -882,7 +892,7 @@ private fun FolderPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }
@@ -899,7 +909,7 @@ private fun NewFolderRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = Icons.Filled.CreateNewFolder, contentDescription = null, modifier = Modifier.size(40.dp))
-        Text(text = "New Folder", style = MaterialTheme.typography.bodyLarge)
+        Text(text = stringResource(R.string.drawer_new_folder), style = MaterialTheme.typography.bodyLarge)
     }
 }
 
@@ -949,7 +959,7 @@ internal fun FolderNameDialog(
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Folder name") },
+                label = { Text(stringResource(R.string.drawer_folder_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -958,7 +968,7 @@ internal fun FolderNameDialog(
             TextButton(onClick = { onConfirm(name.trim()) }, enabled = name.isNotBlank()) { Text(confirmLabel) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

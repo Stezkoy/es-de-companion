@@ -23,7 +23,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.CornerRadius
 
 /**
@@ -45,7 +47,7 @@ internal fun CornerRadiusConfig(
     var expanded by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "Rounded Corners", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.widget_config_rounded_corners), style = MaterialTheme.typography.titleSmall)
         Box {
             Surface(
                 modifier = Modifier.fillMaxWidth().clickable { expanded = true },
@@ -57,14 +59,14 @@ internal fun CornerRadiusConfig(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(text = current.displayLabel(), style = MaterialTheme.typography.bodyMedium)
+                    Text(text = stringResource(current.displayLabelRes()), style = MaterialTheme.typography.bodyMedium)
                     Icon(imageVector = Icons.Filled.ArrowDropDown, contentDescription = null)
                 }
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 CornerRadius.entries.forEach { radius ->
                     DropdownMenuItem(
-                        text = { Text(radius.displayLabel()) },
+                        text = { Text(stringResource(radius.displayLabelRes())) },
                         onClick = {
                             expanded = false
                             onSelect(radius)
@@ -76,10 +78,10 @@ internal fun CornerRadiusConfig(
     }
 }
 
-private fun CornerRadius.displayLabel(): String =
+private fun CornerRadius.displayLabelRes(): Int =
     when (this) {
-        CornerRadius.None -> "None"
-        CornerRadius.Small -> "Small"
-        CornerRadius.Medium -> "Medium"
-        CornerRadius.Large -> "Large"
+        CornerRadius.None -> R.string.widget_corner_none
+        CornerRadius.Small -> R.string.widget_corner_small
+        CornerRadius.Medium -> R.string.widget_corner_medium
+        CornerRadius.Large -> R.string.widget_corner_large
     }

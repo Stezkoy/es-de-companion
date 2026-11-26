@@ -30,7 +30,7 @@ internal fun <S, T> NetworkResponse<S, ErrorResponse>.toApiResult(map: (S) -> T)
         is NetworkResponse.Success -> RetroAchievementsApiResult.Success(map(body))
         is NetworkResponse.Error ->
             RetroAchievementsApiResult.Error(
-                body?.message ?: error?.message ?: "RetroAchievements request failed",
+                body?.message ?: error?.message.orEmpty(),
             )
     }
 

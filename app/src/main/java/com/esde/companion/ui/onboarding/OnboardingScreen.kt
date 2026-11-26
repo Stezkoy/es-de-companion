@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -34,11 +35,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.esde.companion.R
 import com.esde.companion.data.storage.AllFilesAccessPermission
 import com.esde.companion.data.storage.SafPathResolver
 import com.esde.companion.domain.model.EsdeConnectionState
@@ -123,7 +127,7 @@ fun OnboardingScreen(
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Text(
-                    text = "ES-DE Companion Setup",
+                    text = stringResource(R.string.onboarding_title),
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
                 )
@@ -238,19 +242,20 @@ private fun PermissionStep(
         }
 
     StepScaffold(
-        title = "Storage access",
-        description =
-            "ES-DE Companion reads ES-DE's log file and media folder directly " +
-                "from storage. Grant \"All files access\" to continue.",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_permission_title),
+                description = stringResource(R.string.onboarding_permission_description),
+            ),
+        next = StepScaffoldNext(enabled = granted),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = granted,
     ) {
         if (granted) {
-            Text("Access granted.")
+            Text(stringResource(R.string.onboarding_permission_granted))
         } else {
             Button(onClick = { launcher.launch(AllFilesAccessPermission.requestIntent(context)) }) {
-                Text("Grant access")
+                Text(stringResource(R.string.onboarding_permission_grant))
             }
         }
     }
@@ -275,33 +280,30 @@ private fun EsdeFolderStep(
     val folderExistsButLooksWrong = validation is LogFolderValidation.FolderFound && !settingsFileFound
 
     StepScaffold(
-        title = "ES-DE folder",
-        description = "Select the ES-DE folder ES-DE itself is configured to use.\nCurrently: $path",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_esde_folder_title),
+                description = stringResource(R.string.onboarding_esde_folder_description, path),
+            ),
+        next = StepScaffoldNext(enabled = settingsFileFound && !isValidating && !isCheckingInstallation),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = settingsFileFound && !isValidating && !isCheckingInstallation,
     ) {
         when {
             isValidating -> CircularProgressIndicator()
-            settingsFileFound -> Text("Found settings/es_settings.xml - this looks right.")
-            folderExistsButLooksWrong ->
-                Text(
-                    "This folder exists, but settings/es_settings.xml wasn't found inside it - " +
-                        "it appears to be the incorrect folder. Choose the correct one to continue.",
-                )
+            settingsFileFound -> Text(stringResource(R.string.onboarding_esde_folder_looks_right))
+            folderExistsButLooksWrong -> Text(stringResource(R.string.onboarding_esde_folder_wrong))
             validation is LogFolderValidation.FolderNotFound ->
-                Text(
-                    "This folder doesn't exist. Choose the correct folder.",
-                )
+                Text(stringResource(R.string.onboarding_folder_not_exist))
         }
 
         if (isCheckingInstallation) {
             CircularProgressIndicator()
-            Text("Checking ES-DE's installation...")
+            Text(stringResource(R.string.onboarding_checking_installation))
         }
 
         OutlinedButton(onClick = { launcher.launch(null) }) {
-            Text("Choose different folder")
+            Text(stringResource(R.string.onboarding_choose_different_folder))
         }
     }
 }
@@ -322,27 +324,27 @@ private fun MediaFolderStep(
         }
 
     StepScaffold(
-        title = "Media folder",
-        description = "ES-DE's downloaded_media folder, used to show game artwork.\nCurrently: $path",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_media_folder_title),
+                description = stringResource(R.string.onboarding_media_folder_description, path),
+            ),
+        next = StepScaffoldNext(enabled = !isValidating),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = !isValidating,
     ) {
         when {
             isValidating -> CircularProgressIndicator()
-            validation is MediaFolderValidation.FolderFound -> Text("Folder found.")
+            validation is MediaFolderValidation.FolderFound ->
+                Text(stringResource(R.string.onboarding_media_folder_found))
             validation is MediaFolderValidation.FolderNotFound && autoDetected ->
-                Text(
-                    "ES-DE's settings point at this path, but it doesn't exist - choose the correct folder.",
-                )
+                Text(stringResource(R.string.onboarding_media_folder_auto_missing))
             validation is MediaFolderValidation.FolderNotFound ->
-                Text(
-                    "This folder doesn't exist. Choose the correct folder.",
-                )
+                Text(stringResource(R.string.onboarding_folder_not_exist))
         }
 
         OutlinedButton(onClick = { launcher.launch(null) }) {
-            Text("Choose different folder")
+            Text(stringResource(R.string.onboarding_choose_different_folder))
         }
     }
 }
@@ -356,23 +358,28 @@ private fun LegacyScriptsStep(
     onNext: () -> Unit,
 ) {
     StepScaffold(
-        title = "Leftover script files",
-        description =
-            "Found ${scriptFiles.size} leftover script file(s) from an older " +
-                "version of ES-DE Companion. These are no longer required - removing them " +
-                "will lead to improved performance.",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_legacy_scripts_title),
+                description =
+                    pluralStringResource(
+                        R.plurals.onboarding_legacy_scripts_description,
+                        scriptFiles.size,
+                        scriptFiles.size,
+                    ),
+            ),
+        next = StepScaffoldNext(enabled = !isDeleting),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = !isDeleting,
     ) {
         if (isDeleting) {
             CircularProgressIndicator()
         } else if (scriptFiles.isNotEmpty()) {
             Button(onClick = onDelete) {
-                Text("Delete these files")
+                Text(stringResource(R.string.onboarding_legacy_delete))
             }
         } else {
-            Text("Deleted.")
+            Text(stringResource(R.string.onboarding_legacy_deleted))
         }
     }
 }
@@ -386,41 +393,33 @@ private fun EventScriptSettingsStep(
     val allEnabled = settings?.allEnabled == true
 
     StepScaffold(
-        title = "ES-DE settings",
-        description =
-            "ES-DE Companion needs a few settings enabled in ES-DE itself: " +
-                "Main Menu > Other Settings >",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_esde_settings_title),
+                description = stringResource(R.string.onboarding_esde_settings_description),
+            ),
+        next = StepScaffoldNext(enabled = allEnabled),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = allEnabled,
     ) {
         if (settings?.customEventScripts != true) {
-            Text("- \"Enable Custom Event Scripts\"")
+            Text(stringResource(R.string.onboarding_esde_setting_custom_scripts))
         }
         if (settings?.customEventScriptsBrowsing != true) {
-            Text("- \"Browsing Custom Event Scripts\"")
+            Text(stringResource(R.string.onboarding_esde_setting_browsing_custom_scripts))
         }
         if (settings?.debugMode != true) {
-            Text("- \"Debug Mode\"")
+            Text(stringResource(R.string.onboarding_esde_setting_debug_mode))
         }
 
         if (allEnabled) {
-            Text("Confirmed - these settings are enabled correctly.")
+            Text(stringResource(R.string.onboarding_esde_settings_confirmed))
         } else {
-            Text(
-                "Make these changes in ES-DE, then navigate back out of the settings menu - " +
-                    "this will be detected automatically.",
-            )
+            Text(stringResource(R.string.onboarding_esde_settings_pending))
         }
 
         if (settings?.debugSkipInputLogging == true) {
-            Text(
-                "Warning: \"DebugSkipInputLogging\" is enabled in es_settings.xml. ES-DE " +
-                    "Companion won't be able to detect which direction you're navigating, so " +
-                    "slide animations won't work correctly. This isn't required to fix - if " +
-                    "you'd like to, this option isn't in ES-DE's settings menu, so edit " +
-                    "es_settings.xml directly and set it back to false.",
-            )
+            Text(stringResource(R.string.onboarding_debug_skip_warning))
         }
     }
 }
@@ -434,33 +433,50 @@ private fun LiveLogCheckStep(
     onNext: () -> Unit,
 ) {
     StepScaffold(
-        title = "Confirm it's working",
-        description =
-            "Browse to a system or game in ES-DE now, to confirm the log is " +
-                "found and generating activity.",
+        text =
+            StepScaffoldText(
+                title = stringResource(R.string.onboarding_live_check_title),
+                description = stringResource(R.string.onboarding_live_check_description),
+            ),
+        next =
+            StepScaffoldNext(
+                enabled = passed && !isCompleting,
+                labelRes =
+                    if (isCompleting) {
+                        R.string.onboarding_live_check_finishing
+                    } else {
+                        R.string.onboarding_live_check_finish
+                    },
+            ),
         onBack = onBack,
         onNext = onNext,
-        nextEnabled = passed && !isCompleting,
-        nextLabel = if (isCompleting) "Finishing..." else "Finish setup",
     ) {
         when {
             connectionState == null -> CircularProgressIndicator()
             connectionState is EsdeConnectionState.LogFileNotFound ->
-                Text("es_log.txt not found - check the folder you selected, then go back and fix it.")
-            passed -> Text("Working! ES-DE activity detected.")
-            else -> Text("Waiting for activity - browse a system or game in ES-DE now.")
+                Text(stringResource(R.string.onboarding_log_not_found))
+            passed -> Text(stringResource(R.string.onboarding_live_check_working))
+            else -> Text(stringResource(R.string.onboarding_live_check_waiting))
         }
     }
 }
 
+private data class StepScaffoldText(
+    val title: String,
+    val description: String,
+)
+
+private data class StepScaffoldNext(
+    val enabled: Boolean,
+    @StringRes val labelRes: Int = R.string.common_next,
+)
+
 @Composable
 private fun StepScaffold(
-    title: String,
-    description: String,
+    text: StepScaffoldText,
+    next: StepScaffoldNext,
     onBack: (() -> Unit)?,
     onNext: () -> Unit,
-    nextEnabled: Boolean,
-    nextLabel: String = "Next",
     content: @Composable () -> Unit,
 ) {
     Column(
@@ -470,8 +486,8 @@ private fun StepScaffold(
                 .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(text = title, style = MaterialTheme.typography.headlineSmall)
-        Text(text = description, style = MaterialTheme.typography.bodyMedium)
+        Text(text = text.title, style = MaterialTheme.typography.headlineSmall)
+        Text(text = text.description, style = MaterialTheme.typography.bodyMedium)
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -483,10 +499,10 @@ private fun StepScaffold(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             OutlinedButton(onClick = { onBack?.invoke() }, enabled = onBack != null) {
-                Text("Back")
+                Text(stringResource(R.string.common_back))
             }
-            Button(onClick = onNext, enabled = nextEnabled) {
-                Text(nextLabel)
+            Button(onClick = onNext, enabled = next.enabled) {
+                Text(stringResource(next.labelRes))
             }
         }
     }

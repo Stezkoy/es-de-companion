@@ -30,9 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.domain.model.DownloadedGameGuide
 import com.esde.companion.domain.model.GameGuideFormat
 import com.esde.companion.domain.model.GameReference
@@ -69,7 +72,7 @@ fun DownloadedGuidesSystemsScreen(
         }
 
     if (systems.isEmpty()) {
-        EmptyMessage("No guides downloaded yet.", modifier.fillMaxSize())
+        EmptyMessage(stringResource(R.string.guides_downloaded_none), modifier.fillMaxSize())
         return
     }
 
@@ -110,7 +113,7 @@ fun DownloadedGuidesGamesScreen(
         }
 
     if (games.isEmpty()) {
-        EmptyMessage("No guides downloaded for this system.", modifier.fillMaxSize())
+        EmptyMessage(stringResource(R.string.guides_downloaded_none_system), modifier.fillMaxSize())
         return
     }
 
@@ -152,7 +155,7 @@ fun DownloadedGuidesListScreen(
         }
 
     if (guides.isEmpty()) {
-        EmptyMessage("No guides remain for this game.", modifier.fillMaxSize())
+        EmptyMessage(stringResource(R.string.guides_downloaded_none_game), modifier.fillMaxSize())
         return
     }
 
@@ -234,7 +237,7 @@ private fun DownloadedGuideRow(
                     showDeleteConfirmation = true
                 },
             ) {
-                Icon(Icons.Filled.Delete, contentDescription = "Delete")
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.common_delete))
             }
         }
     }
@@ -262,10 +265,10 @@ private fun DeleteGuideConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete this guide?") },
-        text = { Text("\"$guideTitle\" will be removed from offline storage. This can't be undone.") },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        title = { Text(stringResource(R.string.guides_delete_confirm_title)) },
+        text = { Text(stringResource(R.string.guides_delete_confirm_text, guideTitle)) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.common_delete)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }
 
@@ -288,7 +291,8 @@ private fun groupGuidesByGame(guides: List<DownloadedGameGuide>): List<List<Down
     return groups
 }
 
-private fun guideCountLabel(count: Int): String = if (count == 1) "1 guide" else "$count guides"
+@Composable
+private fun guideCountLabel(count: Int): String = pluralStringResource(R.plurals.guides_count, count, count)
 
 internal fun displayNameForRomPath(romPath: String): String {
     return romPath.substringAfterLast('/').substringBeforeLast('.').ifBlank { romPath }

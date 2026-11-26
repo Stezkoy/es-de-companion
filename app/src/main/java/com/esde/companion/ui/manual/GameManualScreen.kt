@@ -3,12 +3,12 @@ package com.esde.companion.ui.manual
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.ui.pdf.PdfPageViewer
 import com.esde.companion.ui.pdf.PdfPageViewerActions
 import com.esde.companion.ui.pdf.PdfPageViewerState
-
-private const val MANUAL_CONTENT_DESCRIPTION_LABEL = "Game manual"
 
 /**
  * Opaque full-screen manual PDF viewer, drawn as a sibling of WidgetOverlay in
@@ -39,7 +39,7 @@ fun GameManualScreen(
                 currentBitmap = currentBitmap,
                 currentPage = currentPage,
                 pageCount = pageCount,
-                contentDescriptionLabel = MANUAL_CONTENT_DESCRIPTION_LABEL,
+                contentDescriptionLabel = stringResource(R.string.game_manual_title),
             ),
         actions =
             PdfPageViewerActions(

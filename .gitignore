@@ -6,6 +6,9 @@ build/
 # Local configuration
 local.properties
 
+# Internal agent notes / release signing credentials
+AGENTS.md
+
 # Keystore files - NEVER commit these!
 *.jks
 *.keystore

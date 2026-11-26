@@ -21,11 +21,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.domain.model.MusicPlaybackState
 import com.esde.companion.ui.theme.isDarkSurface
 
@@ -135,12 +137,21 @@ fun MusicControlsOverlay(
                 IconButton(onClick = viewModel::togglePlayPause) {
                     Icon(
                         imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        contentDescription =
+                            if (isPlaying) {
+                                stringResource(R.string.music_pause)
+                            } else {
+                                stringResource(R.string.music_play)
+                            },
                         tint = contentColor,
                     )
                 }
                 IconButton(onClick = viewModel::next) {
-                    Icon(imageVector = Icons.Filled.SkipNext, contentDescription = "Next track", tint = contentColor)
+                    Icon(
+                        imageVector = Icons.Filled.SkipNext,
+                        contentDescription = stringResource(R.string.music_next_track),
+                        tint = contentColor,
+                    )
                 }
             }
         }

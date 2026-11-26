@@ -1,0 +1,620 @@
+<resources>
+    <string name="thor_accessibility_service_description">Позволяет ES-DE Companion RUS блокировать экран, когда «Защита от пробуждения» определяет, что крышка Thor закрыта; определять приложение на переднем плане для автоматического переключения частоты обновления в «Авто-режиме FPS»; распознавать удержание кнопки «Назад» для «Завершения приложений» и перехватывать кнопки громкости для «Управления громкостью». Не просматривает, не записывает и не изменяет содержимое экрана.</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Отмена</string>
+    <string name="common_done">Готово</string>
+    <string name="common_delete">Удалить</string>
+    <string name="common_retry">Повторить</string>
+    <string name="common_search">Поиск</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_back">Назад</string>
+    <string name="common_next">Далее</string>
+    <string name="common_rename">Переименовать</string>
+    <string name="common_refresh">Обновить</string>
+    <string name="common_error">Ошибка</string>
+    <string name="common_yes">Да</string>
+    <string name="common_no">Нет</string>
+    <string name="common_this_screen">Этот экран</string>
+    <string name="common_other_screen">Другой экран</string>
+    <string name="common_both_screens">Оба экрана</string>
+    <string name="common_focus_app">Приложение в фокусе</string>
+
+    <!-- Long-press menu -->
+    <string name="settings_title_main_menu">Главное меню</string>
+    <string name="settings_title_manage_apps">Управление приложениями</string>
+    <string name="settings_title_trigger_apps">Приложения-триггеры</string>
+    <string name="settings_title_excluded_apps">Исключённые приложения</string>
+    <string name="settings_title_launch_app_on_game_start">Запуск приложения при старте игры</string>
+    <string name="settings_title_downloaded_guides">Скачанные руководства</string>
+    <string name="settings_title_add_guide">Добавить руководство</string>
+    <string name="settings_quit_confirmation_title">Действительно закрыть?</string>
+    <string name="settings_version_label">ES-DE Companion RUS v%1$s%2$s</string>
+    <string name="settings_version_debug_suffix">(отладка)</string>
+
+    <string-array name="easter_egg_messages">
+        <item>Опасно идти одному! Возьми это.</item>
+        <item>Эй! Послушай!</item>
+        <item>Сделай бочку!</item>
+        <item>Снейк? Снейк?! СНЕЙК!</item>
+        <item>Торт — ложь.</item>
+        <item>Побудь ещё, послушай.</item>
+        <item>Славься, Солнце!</item>
+        <item>Война. Война никогда не меняется.</item>
+        <item>Будь так добр…</item>
+        <item>Заверши бой.</item>
+        <item>Рви и уничтожай!</item>
+        <item>Нужно построить дополнительные пилоны.</item>
+        <item>Нужно бежать быстрее!</item>
+        <item>Победитель — ты!</item>
+        <item>Просыпайся, нам нужно сжечь город.</item>
+        <item>Принцесса в другом замке.</item>
+        <item>Иди сюда!</item>
+        <item>Коровьего уровня не существует.</item>
+        <item>Разбуди меня. Когда я понадоблюсь.</item>
+    </string-array>
+
+    <!-- Settings hub -->
+    <string name="settings_category_widgets_title">Редактировать виджеты</string>
+    <string name="settings_category_widgets_description">Добавляйте, перемещайте и меняйте размер виджетов на главном экране</string>
+    <string name="settings_category_ui_title">Настройки интерфейса</string>
+    <string name="settings_category_ui_description">Внешний вид и поведение экрана</string>
+    <string name="settings_category_app_drawer_title">Панель приложений и док</string>
+    <string name="settings_category_app_drawer_description">Видимые приложения, столбцы сетки, док</string>
+    <string name="settings_category_game_guides_title">Руководства по играм</string>
+    <string name="settings_category_game_guides_description">Хранилище скачанных руководств</string>
+    <string name="settings_category_retro_achievements_title">RetroAchievements</string>
+    <string name="settings_category_retro_achievements_description">Вход и управление подключением к RetroAchievements</string>
+    <string name="settings_category_sound_title">Фоновая музыка</string>
+    <string name="settings_category_sound_description">Фоновая музыка и приглушение при воспроизведении видео</string>
+    <string name="settings_category_other_title">Прочие настройки</string>
+    <string name="settings_category_other_description">Различные параметры работы приложения</string>
+    <string name="settings_category_setup_title">Настройка</string>
+    <string name="settings_category_setup_description">Пути к ES-DE и папке с медиа</string>
+    <string name="settings_category_thor_title">Настройки Thor</string>
+    <string name="settings_category_thor_description">Дополнительные утилиты для Thor</string>
+
+    <string name="settings_quit_companion_app">Закрыть приложение</string>
+    <string name="settings_select_app">Выберите приложение</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Настройка ES-DE Companion RUS</string>
+    <string name="onboarding_permission_title">Доступ к хранилищу</string>
+    <string name="onboarding_permission_description">ES-DE Companion RUS читает журнал ES-DE и папку с медиа напрямую из хранилища. Чтобы продолжить, предоставьте доступ ко всем файлам.</string>
+    <string name="onboarding_permission_granted">Доступ предоставлен.</string>
+    <string name="onboarding_permission_grant">Предоставить доступ</string>
+    <string name="onboarding_esde_folder_title">Папка ES-DE</string>
+    <string name="onboarding_esde_folder_description">Выберите папку ES-DE, которую использует сам ES-DE.\nТекущий путь: %1$s</string>
+    <string name="onboarding_esde_folder_looks_right">Найден settings/es_settings.xml — всё верно.</string>
+    <string name="onboarding_esde_folder_wrong">Папка существует, но файл settings/es_settings.xml в ней не найден — похоже, это не та папка. Выберите правильную, чтобы продолжить.</string>
+    <string name="onboarding_folder_not_exist">Этой папки не существует. Выберите правильную папку.</string>
+    <string name="onboarding_checking_installation">Проверка установки ES-DE…</string>
+    <string name="onboarding_choose_different_folder">Выбрать другую папку</string>
+    <string name="onboarding_media_folder_title">Папка с медиа</string>
+    <string name="onboarding_media_folder_description">Папка downloaded_media ES-DE, откуда берутся обложки и арты игр.\nТекущий путь: %1$s</string>
+    <string name="onboarding_media_folder_found">Папка найдена.</string>
+    <string name="onboarding_media_folder_auto_missing">Настройки ES-DE указывают на этот путь, но папки не существует — выберите правильную папку.</string>
+    <string name="onboarding_legacy_scripts_title">Оставшиеся файлы скриптов</string>
+    <plurals name="onboarding_legacy_scripts_description">
+        <item quantity="one">Найден %1$d оставшийся файл скрипта от старой версии ES-DE Companion RUS. Он больше не нужен — его удаление повысит производительность.</item>
+        <item quantity="few">Найдено %1$d оставшихся файла скриптов от старой версии ES-DE Companion RUS. Они больше не нужны — их удаление повысит производительность.</item>
+        <item quantity="many">Найдено %1$d оставшихся файлов скриптов от старой версии ES-DE Companion RUS. Они больше не нужны — их удаление повысит производительность.</item>
+        <item quantity="other">Найдено %1$d оставшихся файлов скриптов от старой версии ES-DE Companion RUS. Они больше не нужны — их удаление повысит производительность.</item>
+    </plurals>
+    <string name="onboarding_legacy_delete">Удалить эти файлы</string>
+    <string name="onboarding_legacy_deleted">Удалено.</string>
+    <string name="onboarding_esde_settings_title">Настройки ES-DE</string>
+    <string name="onboarding_esde_settings_description">В самом ES-DE нужно включить несколько параметров: Main Menu > Other Settings ></string>
+    <string name="onboarding_esde_setting_custom_scripts">- \"Enable Custom Event Scripts\"</string>
+    <string name="onboarding_esde_setting_browsing_custom_scripts">- \"Browsing Custom Event Scripts\"</string>
+    <string name="onboarding_esde_setting_debug_mode">- \"Debug Mode\"</string>
+    <string name="onboarding_esde_settings_confirmed">Подтверждено — эти параметры включены правильно.</string>
+    <string name="onboarding_esde_settings_pending">Внесите изменения в ES-DE и выйдите из меню настроек — приложение обнаружит это автоматически.</string>
+    <string name="onboarding_debug_skip_warning">Предупреждение: в es_settings.xml включён параметр \"DebugSkipInputLogging\". ES-DE Companion RUS не сможет определять направление навигации, поэтому анимации слайдов будут работать неправильно. Это не обязательно исправлять. Если хотите, откройте es_settings.xml напрямую (в меню настроек ES-DE этого параметра нет) и установите его обратно в false.</string>
+    <string name="onboarding_live_check_title">Проверьте, что всё работает</string>
+    <string name="onboarding_live_check_description">Откройте систему или игру в ES-DE, чтобы убедиться, что журнал найден и в него поступают события.</string>
+    <string name="onboarding_live_check_finishing">Завершение…</string>
+    <string name="onboarding_live_check_finish">Завершить настройку</string>
+    <string name="onboarding_log_not_found">Файл es_log.txt не найден — проверьте выбранную папку и вернитесь назад, чтобы исправить.</string>
+    <string name="onboarding_live_check_working">Работает! Активность ES-DE обнаружена.</string>
+    <string name="onboarding_live_check_waiting">Ожидание активности — откройте систему или игру в ES-DE.</string>
+
+    <!-- Thor Settings -->
+    <string name="thor_lid_wake_guard_title">Защита от пробуждения</string>
+    <string name="thor_lid_wake_guard_description">Снова блокировать экран, если случайное нажатие кнопки разбудило его при закрытой крышке</string>
+    <string name="thor_accessibility_not_granted_lock">Служба специальных возможностей не включена — она нужна для блокировки экрана</string>
+    <string name="thor_sensor_calibrated">Датчик откалиброван (%1$s)</string>
+    <string name="thor_sensor_checking">Проверка датчика…</string>
+    <string name="thor_sensor_not_found">Датчик Холла на этом устройстве не найден</string>
+    <string name="thor_auto_fps_title">Авто-режим FPS</string>
+    <string name="thor_auto_fps_description">Автоматически повышать частоту верхнего экрана до 120 Гц для выбранных приложений</string>
+    <string name="thor_accessibility_not_granted_foreground">Служба специальных возможностей не включена — она нужна для определения приложения на переднем плане</string>
+    <string name="thor_privileged_missing_auto_fps">На этой прошивке не найдена привилегированная служба настроек — авто-режим FPS недоступен</string>
+    <string name="thor_choose_trigger_apps">Выбрать приложения-триггеры</string>
+    <string name="thor_task_killer_title">Завершение приложений</string>
+    <string name="thor_task_killer_description">Удерживайте «Назад», чтобы принудительно закрыть приложение</string>
+    <string name="thor_accessibility_not_granted_back">Служба специальных возможностей не включена — она нужна для распознавания кнопки «Назад»</string>
+    <string name="thor_privileged_missing_task_killer">На этой прошивке не найдена привилегированная служба настроек — завершение приложений недоступно</string>
+    <string name="thor_force_quit_target">Цель принудительного закрытия</string>
+    <string name="thor_choose_excluded_apps">Выбрать исключённые приложения</string>
+    <string name="thor_volume_control_title">Управление громкостью</string>
+    <string name="thor_volume_control_description">Настройте поведение кнопок громкости</string>
+    <string name="thor_accessibility_not_granted_volume">Служба специальных возможностей не включена — она нужна для перехвата кнопок громкости</string>
+    <string name="thor_privileged_missing_volume">На этой прошивке не найдена привилегированная служба настроек — управление громкостью недоступно</string>
+    <string name="thor_secondary_volume_missing">Эта прошивка не предоставляет отдельную настройку громкости нижнего экрана</string>
+    <string name="thor_volume_mode_standard">Кнопки громкости работают как в системе по умолчанию.</string>
+    <string name="thor_volume_mode_linked">Кнопки громкости управляют обоими экранами одновременно.</string>
+    <string name="thor_volume_mode_focus">Кнопки громкости управляют экраном, находящимся в фокусе.</string>
+    <string name="thor_volume_mode_default">По умолчанию</string>
+    <string name="thor_volume_mode_synced">Синхронно</string>
+    <string name="thor_volume_mode_focus_short">Фокус</string>
+    <string name="thor_grant">Предоставить</string>
+
+    <!-- UI Settings -->
+    <string name="ui_settings_screensaver_behavior_title">Поведение экрана в режиме заставки</string>
+    <string name="ui_settings_game_playing_behavior_title">Поведение экрана во время игры</string>
+    <string name="ui_settings_manage_systems_games">Управление системами и играми</string>
+    <string name="ui_settings_close_app_on_game_end">Закрывать приложение после завершения игры</string>
+    <string name="ui_settings_close_app_on_game_end_description">Принудительно закрывать запущенное приложение после завершения игры (только на Thor)</string>
+    <string name="ui_settings_launch_app_on_game_start">Запуск приложения при старте игры</string>
+    <string name="ui_settings_launch_app_on_game_start_description">Автоматически запускать приложение при старте игры</string>
+    <string name="ui_settings_launch_app_on">Экран запуска приложения</string>
+    <string name="ui_settings_overlay_opacity">Непрозрачность оверлея</string>
+    <string name="ui_settings_percent">%1$d%%</string>
+    <string name="ui_settings_dim_amount">Затемнение: %1$d%%</string>
+    <string name="screen_behavior_on">Вкл.</string>
+    <string name="screen_behavior_dim">Затемнить</string>
+    <string name="screen_behavior_off">Выкл.</string>
+    <string name="screen_behavior_manual">Инструкция</string>
+    <string name="screen_behavior_guide">Руководство</string>
+    <string name="ui_settings_fab_title">Плавающие кнопки</string>
+    <string name="ui_settings_fab_top_left">Сверху слева</string>
+    <string name="ui_settings_fab_top_right">Сверху справа</string>
+    <string name="ui_settings_fab_bottom_left">Снизу слева</string>
+    <string name="ui_settings_fab_bottom_right">Снизу справа</string>
+    <string name="ui_settings_select_app">Выбрать приложение</string>
+    <string name="ui_settings_bluetooth_permission_needed">Для отображения состояния Bluetooth нужно разрешение.</string>
+    <string name="ui_settings_grant_permission">Предоставить разрешение</string>
+    <string name="fab_type_music">Музыка</string>
+    <string name="fab_type_main_menu">Главное меню</string>
+    <string name="fab_type_manual">Инструкция</string>
+    <string name="fab_type_app_drawer">Панель приложений</string>
+    <string name="fab_type_app">Приложение</string>
+    <string name="fab_type_achievements">Достижения</string>
+    <string name="fab_type_clock">Часы</string>
+    <string name="fab_type_system_status">Состояние системы</string>
+    <string name="fab_type_clock_and_status">Часы и состояние</string>
+    <string name="fab_type_game_guides">Руководства</string>
+    <string name="fab_type_none">Нет</string>
+    <string name="ui_settings_theme">Тема</string>
+    <string name="theme_auto">Авто</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+
+    <!-- Game Guides settings -->
+    <string name="guides_settings_add_title">Добавить руководство</string>
+    <string name="guides_settings_add_description">Выберите систему и игру, затем импортируйте файл или найдите руководство на GameFAQs.</string>
+    <string name="guides_settings_manual_fallback_title">Открывать инструкцию к игре при запуске, если руководство не скачано</string>
+    <string name="guides_settings_manual_fallback_description">Если для текущей игры нет скачанного руководства, а в настройках поведения экрана выбрано «Руководство», показывать вместо него инструкцию.</string>
+    <string name="guides_settings_screensaver_title">Обновлять в режиме заставки</string>
+    <string name="guides_settings_screensaver_description">Переключать открытую библиотеку на игру из заставки, пока она активна.</string>
+    <string name="guides_settings_downloaded_title">Скачанные руководства</string>
+    <string name="guides_settings_downloaded_description">Просматривайте все руководства, сохранённые для офлайн-чтения, по системам и играм.</string>
+    <string name="guides_settings_browse_downloaded">Открыть скачанные руководства</string>
+    <string name="guides_settings_clear_title">Очистить хранилище</string>
+    <string name="guides_settings_clear_description">Удаляет все руководства, сохранённые для офлайн-чтения, для всех игр.</string>
+    <string name="guides_settings_clear_button">Удалить все скачанные руководства</string>
+    <string name="guides_settings_clear_confirm_title">Удалить все скачанные руководства?</string>
+    <string name="guides_settings_clear_confirm_text">Будут удалены все руководства, сохранённые для офлайн-чтения, для всех игр. Это действие нельзя отменить.</string>
+    <string name="guides_settings_clear_all">Удалить все</string>
+
+    <!-- Setup settings -->
+    <string name="setup_permission_warning">Доступ ко всем файлам не предоставлен — изменения папок ниже могут не применяться, пока доступ не будет снова включён в настройках системы.</string>
+    <string name="setup_esde_folder">Папка ES-DE</string>
+    <string name="setup_media_folder">Папка с медиа</string>
+    <string name="setup_custom_system_images_folder">Папка пользовательских изображений систем</string>
+    <string name="setup_custom_logos_folder">Папка пользовательских логотипов</string>
+    <string name="setup_custom_music_folder">Папка пользовательской музыки</string>
+    <string name="setup_change_folder">Сменить папку</string>
+    <string name="setup_not_set">Не задано</string>
+    <string name="setup_clear_folder">Очистить папку</string>
+    <string name="setup_choose_folder">Выбрать папку</string>
+    <string name="setup_folder_not_found">Папка не найдена</string>
+    <string name="setup_settings_file_found">Найден settings/es_settings.xml</string>
+    <string name="setup_folder_wrong">Папка найдена, но, похоже, это не та папка</string>
+    <string name="setup_folder_found">Папка найдена</string>
+
+    <!-- App Drawer settings -->
+    <string name="app_drawer_show_search_bar">Показывать строку поиска</string>
+    <string name="app_drawer_show_search_bar_description">Строка поиска и ярлыки настроек в верхней части панели приложений</string>
+    <string name="app_drawer_sort_folders_on_top">Размещать папки над приложениями</string>
+    <string name="app_drawer_sort_folders_on_top_description">Показывать папки перед отдельными приложениями, а не смешивать их по алфавиту</string>
+    <string name="app_drawer_enable_dock">Включить док</string>
+    <string name="app_drawer_enable_dock_description">Ряд закреплённых приложений внизу главного экрана</string>
+    <string name="app_drawer_max_dock_apps">Максимум приложений в доке</string>
+    <plurals name="app_drawer_max_dock_apps_value">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <string name="app_drawer_dock_size">Размер дока</string>
+    <string name="dock_size_small">Маленький</string>
+    <string name="dock_size_medium">Средний</string>
+    <string name="dock_size_large">Большой</string>
+    <string name="app_drawer_manage_apps_description">Выберите, какие приложения отображаются в панели приложений</string>
+    <string name="app_drawer_grid_columns">Столбцы сетки</string>
+    <plurals name="app_drawer_grid_columns_value">
+        <item quantity="one">%1$d столбец</item>
+        <item quantity="few">%1$d столбца</item>
+        <item quantity="many">%1$d столбцов</item>
+        <item quantity="other">%1$d столбца</item>
+    </plurals>
+
+    <!-- Background Music settings -->
+    <string name="sound_enable_music">Включить фоновую музыку</string>
+    <string name="sound_play_browsing_systems">Играть при просмотре систем</string>
+    <string name="sound_play_browsing_games">Играть при просмотре игр</string>
+    <string name="sound_play_screensaver">Играть во время заставки</string>
+    <string name="sound_volume_during_video">Громкость при воспроизведении видео</string>
+    <string name="sound_ducking_unchanged">Без изменений</string>
+    <string name="sound_ducking_lower">Приглушать</string>
+    <string name="sound_ducking_pause">Пауза</string>
+
+    <!-- Other settings -->
+    <string name="other_check_updates">Проверить обновления</string>
+    <string name="other_update_available">Доступно обновление</string>
+    <string name="other_up_to_date">Обновлений нет</string>
+    <string name="other_check_failed">Не удалось проверить</string>
+    <string name="other_close_on_quit_title">Закрывать приложение при выходе из ES-DE</string>
+    <string name="other_close_on_quit_description">Закрывать ES-DE Companion RUS при выходе из ES-DE</string>
+    <string name="other_launch_esde_title">Запускать ES-DE при старте приложения</string>
+    <string name="other_launch_esde_description">Запускать ES-DE на другом экране при запуске приложения</string>
+    <string name="other_debug_logging_title">Отладочный журнал</string>
+    <string name="other_debug_logging_description">Записывать отладочный журнал для диагностики проблем</string>
+
+    <!-- RetroAchievements settings -->
+    <string name="ra_settings_screensaver_title">Обновлять в режиме заставки</string>
+    <string name="ra_settings_screensaver_description">Переключать страницу достижений на игру из заставки, пока она активна.</string>
+    <string name="ra_signed_in_as">Вы вошли как %1$s</string>
+    <string name="ra_not_signed_in">Вы не вошли</string>
+    <string name="ra_sign_out">Выйти</string>
+    <string name="ra_account_title">Аккаунт RetroAchievements</string>
+    <string name="ra_username">Имя пользователя</string>
+    <string name="ra_web_api_key">Ключ Web API</string>
+    <string name="ra_connect">Подключить</string>
+    <string name="ra_get_api_key_instructions">Получите ключ Web API в RetroAchievements → Settings → Applications → Web API Key</string>
+    <string name="ra_get_api_key">Получить ключ API</string>
+    <string name="ra_hide_api_key">Скрыть ключ Web API</string>
+    <string name="ra_show_api_key">Показать ключ Web API</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_card_title">Резервное копирование и восстановление</string>
+    <string name="backup_card_description">Сохраните все настройки этого устройства в файл или восстановите их из ранее сохранённого файла.</string>
+    <string name="backup_export">Сохранить резервную копию</string>
+    <string name="backup_restore">Восстановить из копии</string>
+    <string name="backup_exported">Резервная копия сохранена</string>
+    <string name="backup_export_failed">Не удалось записать файл резервной копии</string>
+    <string name="backup_restored">Настройки восстановлены</string>
+    <string name="backup_restore_failed">Не удалось восстановить резервную копию: %1$s</string>
+    <string name="backup_read_failed">Не удалось прочитать файл резервной копии</string>
+    <string name="backup_exporting">Сохранение резервной копии</string>
+    <string name="backup_restoring">Восстановление резервной копии</string>
+    <string name="backup_restore_confirm_title">Восстановить резервную копию?</string>
+    <string name="backup_restore_confirm_text">Все текущие настройки будут заменены содержимым выбранного файла.</string>
+    <string name="backup_restore_confirm">Восстановить</string>
+
+    <!-- Game Launch Override -->
+    <string name="game_launch_no_systems">Системы с файлом gamelist.xml не найдены.</string>
+    <string name="game_launch_source_note">Список систем и игр формируется из файлов gamelist.xml.</string>
+    <plurals name="game_launch_game_count">
+        <item quantity="one">%1$d игра</item>
+        <item quantity="few">%1$d игры</item>
+        <item quantity="many">%1$d игр</item>
+        <item quantity="other">%1$d игры</item>
+    </plurals>
+    <string name="game_launch_no_games">Для этой системы игры не найдены.</string>
+    <string name="game_launch_none">Нет</string>
+    <string name="game_launch_system_default">По умолчанию в системе</string>
+    <string name="game_launch_default_format">По умолчанию: %1$s</string>
+    <string name="game_launch_use_system_default">Использовать значение системы</string>
+
+    <!-- Downloaded guides / Add Guide -->
+    <string name="guides_add_import_title">Импортировать файл</string>
+    <string name="guides_add_import_subtitle">Выберите файл .txt, одностраничный .html, .pdf или изображение на этом устройстве.</string>
+    <string name="guides_add_gamefaqs_title">Искать на GameFAQs</string>
+    <string name="guides_add_gamefaqs_subtitle">Откройте GameFAQs, чтобы найти и скачать руководство для этой игры.</string>
+    <string name="guides_downloaded_none">Руководства ещё не скачаны.</string>
+    <string name="guides_downloaded_none_system">Для этой системы руководства не скачаны.</string>
+    <string name="guides_downloaded_none_game">Для этой игры не осталось руководств.</string>
+    <string name="guides_delete_confirm_title">Удалить это руководство?</string>
+    <string name="guides_delete_confirm_text">Руководство «%1$s» будет удалено из офлайн-хранилища. Это действие нельзя отменить.</string>
+    <plurals name="guides_count">
+        <item quantity="one">%1$d руководство</item>
+        <item quantity="few">%1$d руководства</item>
+        <item quantity="many">%1$d руководств</item>
+        <item quantity="other">%1$d руководства</item>
+    </plurals>
+
+    <!-- RetroAchievements sorting/filtering -->
+    <string name="ra_sort_order">Сортировка</string>
+    <string name="ra_filter">Фильтр</string>
+    <string name="ra_display">Отображение</string>
+    <string name="ra_sort_unlocked_first">Сначала полученные</string>
+    <string name="ra_sort_display_first">Порядок отображения (прямой)</string>
+    <string name="ra_sort_display_last">Порядок отображения (обратный)</string>
+    <string name="ra_sort_won_by_most">Получили (больше всего)</string>
+    <string name="ra_sort_won_by_least">Получили (меньше всего)</string>
+    <string name="ra_sort_points_most">Очки (больше)</string>
+    <string name="ra_sort_points_least">Очки (меньше)</string>
+    <string name="ra_sort_title_az">Название (А - Я)</string>
+    <string name="ra_sort_title_za">Название (Я - А)</string>
+    <string name="ra_sort_type_asc">Тип (по возрастанию)</string>
+    <string name="ra_sort_type_desc">Тип (по убыванию)</string>
+    <string name="ra_sort_my_rank_best">Мой ранг (лучший)</string>
+    <string name="ra_sort_my_rank_worst">Мой ранг (худший)</string>
+    <string name="ra_sort_achievements_most">Достижения (больше)</string>
+    <string name="ra_sort_achievements_least">Достижения (меньше)</string>
+    <string name="ra_sort_progress_most">Прогресс (больше)</string>
+    <string name="ra_sort_progress_least">Прогресс (меньше)</string>
+    <string name="ra_filter_missable_only">Только пропускаемые</string>
+    <string name="ra_filter_locked_only">Только заблокированные</string>
+    <string name="ra_display_unlock_rate">Процент получения</string>
+    <string name="ra_display_points">Очки</string>
+    <string name="ra_display_total_unlocks">Всего получений</string>
+    <string name="ra_display_hardcore_unlocks">Получения в хардкоре</string>
+    <string name="ra_game_type">Тип игры</string>
+    <string name="ra_has_achievements">Есть достижения</string>
+    <string name="ra_progress">Прогресс</string>
+    <string name="ra_game_type_retail">Ретейл</string>
+    <string name="ra_game_type_hack">Хак</string>
+    <string name="ra_game_type_homebrew">Хоумбрю</string>
+    <string name="ra_game_type_prototype">Прототип</string>
+    <string name="ra_game_type_unlicensed">Неофициальная</string>
+    <string name="ra_game_type_demo">Демо</string>
+    <string name="ra_both">Оба</string>
+    <string name="ra_progress_all_games">Все игры</string>
+    <string name="ra_progress_none">Нет</string>
+    <string name="ra_progress_some">Некоторые</string>
+    <string name="ra_progress_completed">Пройдено</string>
+    <string name="ra_progress_mastered">Освоено</string>
+
+    <!-- RetroAchievements screens -->
+    <string name="ra_title_achievements">Достижения</string>
+    <string name="ra_options_content_description">Параметры достижений</string>
+    <string name="ra_change_game">Сменить игру</string>
+    <string name="ra_supported_hashes">Поддерживаемые хэши</string>
+    <string name="ra_sign_in_prompt">Войдите в RetroAchievements (Настройки > RetroAchievements), чтобы видеть достижения.</string>
+    <string name="ra_no_game_selected">Игра не выбрана.</string>
+    <string name="ra_system_unsupported">RetroAchievements не поддерживает эту систему.</string>
+    <string name="ra_no_entry">Запись RetroAchievements для этой игры не найдена.</string>
+    <string name="ra_select_correct_game">Выберите правильную игру</string>
+    <string name="ra_hashes_title">Поддерживаемые хэши игры</string>
+    <string name="ra_current_hash">Хэш этой игры: %1$s</string>
+    <string name="ra_hash_unknown">Неизвестно</string>
+    <string name="ra_hashes_supported_for_game">Хэши, которые RetroAchievements поддерживает для этой игры:</string>
+    <string name="ra_none_on_file">Нет в базе.</string>
+    <string name="ra_matches_hash">Совпадает с хэшем этой игры</string>
+    <string name="ra_load_achievements_failed">Не удалось загрузить достижения: %1$s</string>
+    <string name="ra_no_achievements">У этой игры нет достижений.</string>
+    <string name="ra_no_achievements_filter">Нет достижений, подходящих под фильтр.</string>
+    <string name="ra_achievements_stats">%1$d из %2$d достижений · %3$d из %4$d очков · %5$d%%</string>
+    <string name="ra_unlock_date">Получено %1$s</string>
+    <string name="ra_no_comments">Комментариев пока нет.</string>
+    <string name="ra_load_comments_failed">Не удалось загрузить комментарии: %1$s</string>
+    <string name="ra_hash_matched_content_description">Совпадение по хэшу ROM — нажмите, чтобы посмотреть поддерживаемые хэши</string>
+    <string name="ra_hash_title_only_content_description">Совпадение по названию, не проверено по хэшу ROM — нажмите, чтобы посмотреть поддерживаемые хэши</string>
+    <string name="ra_no_leaderboards">У этой игры нет таблиц лидеров.</string>
+    <string name="ra_load_leaderboards_failed">Не удалось загрузить таблицы лидеров: %1$s</string>
+    <string name="ra_leaderboard_top_entry">#1 %1$s · %2$s</string>
+    <string name="ra_leaderboard_my_entry">Вы: #%1$d · %2$s</string>
+    <string name="ra_unranked">Без ранга</string>
+    <string name="ra_no_entries">Записей пока нет.</string>
+    <string name="ra_load_entries_failed">Не удалось загрузить записи: %1$s</string>
+    <string name="ra_playtime_second_mastered">Освоено</string>
+    <string name="ra_playtime_second_completed">Пройдено</string>
+    <string name="ra_playtime_mode_hardcore">Хардкор</string>
+    <string name="ra_playtime_mode_casual">Обычный</string>
+    <string name="ra_playtime_stats_line">Пройти игру: %1$s  -  %2$s: %3$s - %4$s</string>
+    <string name="ra_duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="ra_system_achievements_title">Достижения системы</string>
+    <string name="ra_system_title_format">Достижения: %1$s</string>
+    <string name="ra_search_games">Поиск игр</string>
+    <string name="ra_clear_search">Очистить поиск</string>
+    <string name="ra_sign_in_prompt_browse">Войдите в RetroAchievements (Настройки > RetroAchievements), чтобы просматривать игры.</string>
+    <string name="ra_browse_system_prompt">Откройте систему в ES-DE, чтобы увидеть её игры.</string>
+    <string name="ra_no_games_found">Игры не найдены.</string>
+    <string name="ra_system_no_achievements">У этой системы нет достижений.</string>
+    <plurals name="ra_achievements_count">
+        <item quantity="one">%1$d достижение</item>
+        <item quantity="few">%1$d достижения</item>
+        <item quantity="many">%1$d достижений</item>
+        <item quantity="other">%1$d достижения</item>
+    </plurals>
+    <plurals name="ra_points_count">
+        <item quantity="one">%1$d очко</item>
+        <item quantity="few">%1$d очка</item>
+        <item quantity="many">%1$d очков</item>
+        <item quantity="other">%1$d очка</item>
+    </plurals>
+    <string name="ra_game_stats">%1$s · %2$s</string>
+
+    <!-- Widgets -->
+    <string name="widget_type_system_logo">Логотип системы</string>
+    <string name="widget_type_system_image">Изображение системы</string>
+    <string name="widget_type_custom_image">Своё изображение</string>
+    <string name="widget_type_color_background">Цветной фон</string>
+    <string name="widget_type_description">Описание</string>
+    <string name="widget_type_rating">Рейтинг</string>
+    <string name="widget_type_video">Видео</string>
+    <string name="widget_type_achievements">Достижения</string>
+    <string name="widget_type_time_to_beat">Время прохождения</string>
+    <string name="widget_type_random_game_fanart">Случайный фан-арт игры</string>
+    <string name="widget_type_random_game_screenshot">Случайный скриншот игры</string>
+    <string name="widget_type_system_fallback">Система: %1$s</string>
+    <string name="widget_type_marquee">Маркиза</string>
+    <string name="widget_type_box_cover">Обложка</string>
+    <string name="widget_type_3d_box">3D-коробка</string>
+    <string name="widget_type_mix_image">Комбинированное изображение</string>
+    <string name="widget_type_screenshot">Скриншот</string>
+    <string name="widget_type_fan_art">Фан-арт</string>
+    <string name="widget_type_title_screen">Экран заголовка</string>
+    <string name="widget_type_back_cover">Задняя обложка</string>
+    <string name="widget_type_physical_media">Физический носитель</string>
+    <string name="widget_type_game_fallback">Игра: %1$s</string>
+    <string name="widget_add_title">Добавить виджет</string>
+    <string name="widget_configure_title">Настроить виджет</string>
+    <string name="widget_transition_image_title">Переходы изображений</string>
+    <string name="widget_transition_logo_title">Переходы логотипов</string>
+    <string name="widget_transition_none">Нет</string>
+    <string name="widget_transition_fade">Затухание</string>
+    <string name="widget_transition_slide">Сдвиг</string>
+    <string name="widget_transition_scale">Масштабирование</string>
+    <string name="widget_glint_title">Блик логотипа</string>
+    <string name="widget_glint_description">Периодический световой блик по виджету</string>
+    <string name="widget_video_audio">Звук</string>
+    <string name="widget_video_loop">Повтор</string>
+    <string name="widget_video_start_delay_off">Задержка запуска: выкл.</string>
+    <string name="widget_video_start_delay_seconds">Задержка запуска: %1$d с</string>
+    <string name="widget_video_letterbox">Чёрные полосы</string>
+    <string name="widget_video_pillarbox_black">Чёрные</string>
+    <string name="widget_video_pillarbox_transparent">Прозрачные</string>
+    <string name="widget_video_render_above_ui">Поверх интерфейса</string>
+    <string name="widget_video_render_above_ui_description">Рисуется поверх плавающих кнопок, дока и панели приложений, а не под ними</string>
+    <string name="widget_config_color">Цвет</string>
+    <string name="widget_config_transparency">Прозрачность: %1$d%%</string>
+    <string name="widget_config_hex_code">HEX-код</string>
+    <string name="widget_config_hex_hint">Введите 6-значный HEX-код, например 3A7BD5</string>
+    <string name="widget_config_rounded_corners">Скруглённые углы</string>
+    <string name="widget_corner_none">Нет</string>
+    <string name="widget_corner_small">Малые</string>
+    <string name="widget_corner_medium">Средние</string>
+    <string name="widget_corner_large">Большие</string>
+    <string name="widget_config_image">Изображение</string>
+    <string name="widget_config_no_image">Изображение не выбрано</string>
+    <string name="widget_config_change_image">Сменить изображение</string>
+    <string name="widget_config_choose_image">Выбрать изображение</string>
+    <string name="widget_config_image_scaling">Масштабирование изображения</string>
+    <string name="widget_config_scale_contain">Вписать</string>
+    <string name="widget_config_scale_cover">Заполнить</string>
+    <string name="widget_config_blur">Размытие: %1$d%%</string>
+    <string name="widget_config_darken">Затемнение: %1$d%%</string>
+    <string name="widget_config_pan_zoom">Панорамирование и зум</string>
+    <string name="widget_config_pan_zoom_description">Медленно приближает и перемещает изображение во время показа</string>
+    <string name="widget_config_fallback_artwork">Запасное изображение</string>
+    <string name="widget_fallback_none">Нет</string>
+    <string name="widget_fallback_fan_art">Фан-арт</string>
+    <string name="widget_fallback_screenshot">Скриншот</string>
+    <string name="widget_fallback_box_cover">Обложка</string>
+    <string name="widget_config_text_size">Размер текста: %1$dsp</string>
+    <string name="widget_config_text_color">Цвет текста</string>
+    <string name="widget_config_background_color">Цвет фона</string>
+    <string name="widget_config_background_transparency">Прозрачность фона: %1$d%%</string>
+    <string name="widget_config_mode">Режим</string>
+    <string name="widget_playtime_casual">Обычный</string>
+    <string name="widget_playtime_hardcore">Хардкор</string>
+    <string name="widget_rating_hide">Скрыть виджет</string>
+    <string name="widget_rating_show_empty">Показывать пустым</string>
+    <string name="widget_rating_no_rating">Без рейтинга</string>
+    <string name="widget_rating_star_fill">Цвет заливки звёзд</string>
+    <string name="widget_rating_star_outline">Цвет контура звёзд</string>
+    <string name="widget_canvas_system">Холст системы</string>
+    <string name="widget_canvas_game">Холст игры</string>
+    <string name="widget_canvas_empty">Виджетов пока нет — откройте меню, чтобы добавить</string>
+    <string name="widget_options">Параметры виджета</string>
+    <string name="widget_move_forwards">Переместить вперёд</string>
+    <string name="widget_move_backwards">Переместить назад</string>
+    <string name="widget_remove">Удалить виджет</string>
+    <string name="widget_waiting_for_esde">Ожидание ES-DE</string>
+    <string name="widget_beat_game">Пройти игру — %1$s</string>
+    <string name="widget_completed">Пройдено</string>
+    <string name="widget_mastered">Освоено</string>
+    <string name="widget_playtime_line">%1$s — %2$s</string>
+    <string name="widget_none">нет</string>
+    <string name="widget_duration_hours_minutes">%1$d ч %2$02d мин</string>
+
+    <!-- System status -->
+    <string name="system_status_wifi_connected">Wi-Fi подключён</string>
+    <string name="system_status_bluetooth_connected">Bluetooth подключён</string>
+    <string name="system_status_battery_charging">Батарея заряжается</string>
+    <string name="system_status_battery_level">Батарея: %1$s</string>
+    <string name="battery_tier_low">Низкий</string>
+    <string name="battery_tier_medium">Средний</string>
+    <string name="battery_tier_high">Высокий</string>
+    <string name="battery_tier_full">Полный</string>
+    <string name="bluetooth_allow">Разрешить</string>
+    <string name="bluetooth_not_now">Не сейчас</string>
+    <string name="bluetooth_permission_title">Разрешить доступ к Bluetooth?</string>
+    <string name="bluetooth_permission_rationale">Доступ к Bluetooth нужен, чтобы проверять, включён ли Bluetooth, и показывать его состояние.</string>
+
+    <!-- App Drawer / Dock -->
+    <string name="drawer_new_folder">Новая папка</string>
+    <string name="drawer_create">Создать</string>
+    <string name="drawer_rename_folder">Переименовать папку</string>
+    <string name="drawer_launch_this_screen">Запускать на этом экране</string>
+    <string name="drawer_launch_other_screen">Запускать на другом экране</string>
+    <string name="drawer_app_info">О приложении</string>
+    <string name="drawer_remove_from_folder">Убрать из папки</string>
+    <string name="drawer_add_to_folder">Добавить в папку</string>
+    <string name="drawer_unhide_app">Показать приложение</string>
+    <string name="drawer_hide_app">Скрыть приложение</string>
+    <string name="drawer_folder_name">Название папки</string>
+    <string name="drawer_search_placeholder">Поиск приложений…</string>
+    <string name="drawer_clear_search">Очистить поиск</string>
+    <string name="drawer_android_settings">Настройки Android</string>
+    <string name="drawer_app_settings">Настройки приложения</string>
+    <string name="drawer_close_folder">Закрыть папку</string>
+    <string name="dock_add_app">Добавить приложение в док</string>
+    <string name="dock_move_left">Влево</string>
+    <string name="dock_move_right">Вправо</string>
+    <string name="dock_remove">Убрать из дока</string>
+
+    <!-- Main screen -->
+    <string name="music_controls_content_description">Управление музыкой</string>
+    <string name="game_manual_title">Инструкция к игре</string>
+    <string name="common_exit">Выход</string>
+
+    <!-- Game Guides viewer/library -->
+    <string name="guides_library_add">Добавить руководство</string>
+    <string name="guides_library_import">Импорт</string>
+    <string name="guides_library_guides">Руководства</string>
+    <string name="guides_library_empty">Руководств нет. Нажмите +, чтобы добавить.</string>
+    <string name="guides_library_no_manual">Для этой игры нет инструкции</string>
+    <string name="guides_library_read_percent">%1$s · %2$s · %3$d%% прочитано</string>
+    <string name="guides_viewer_table_of_contents">Содержание</string>
+    <string name="guides_viewer_no_sections">В этом руководстве не найдено разделов.</string>
+    <string name="guides_viewer_previous_page">Предыдущая страница</string>
+    <string name="guides_viewer_page_of">Страница %1$d из %2$d</string>
+    <string name="guides_viewer_next_page">Следующая страница</string>
+    <string name="guides_viewer_find_in_guide">Найти в руководстве</string>
+    <string name="guides_viewer_toc">Содержание</string>
+    <string name="guides_viewer_smaller_text">Уменьшить текст</string>
+    <string name="guides_viewer_larger_text">Увеличить текст</string>
+    <string name="guides_viewer_more_options">Ещё</string>
+    <string name="guides_viewer_reflow_text">Переформатировать текст</string>
+    <string name="guides_viewer_monospace_font">Моноширинный шрифт</string>
+    <string name="guides_viewer_match_counter">%1$d/%2$d</string>
+    <string name="guides_viewer_next_match">Следующее совпадение</string>
+    <string name="guides_browser_reload">Обновить</string>
+    <string name="guides_browser_download">Скачать</string>
+    <string name="guides_browser_downloading_guide">Загрузка руководства…</string>
+    <string name="guides_browser_downloading_page">Загрузка страницы %1$d из %2$d</string>
+    <string name="guides_browser_processing_images_page">Обработка изображений (страница %1$d из %2$d):</string>
+    <string name="guides_browser_processing_images">Обработка изображений…</string>
+
+    <!-- Updates -->
+    <string name="update_available_title">Доступно обновление — v%1$s</string>
+    <string name="update_no_release_notes">Примечания к выпуску отсутствуют.</string>
+    <string name="update_later">Позже</string>
+    <string name="update_download_install">Скачать и установить</string>
+    <string name="update_whats_new_title">Что нового в v%1$s</string>
+    <string name="update_got_it">Понятно</string>
+
+    <!-- Music -->
+    <string name="music_play">Воспроизвести</string>
+    <string name="music_pause">Пауза</string>
+    <string name="music_next_track">Следующий трек</string>
+
+    <!-- PDF viewer -->
+    <string name="pdf_page_content_description">%1$s, страница %2$d из %3$d</string>
+</resources>

@@ -10,7 +10,9 @@ import androidx.compose.material.icons.filled.SortByAlpha
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.LeaderboardSortOrder
 
 /**
@@ -30,21 +32,24 @@ internal fun LeaderboardSortRow(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SingleSelectDropdownChip(
-            title = "Sort Order",
-            options = LeaderboardSortOrder.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_sort_order),
+            options =
+                LeaderboardSortOrder.entries.map { order ->
+                    DropdownOption(order, stringResource(order.displayLabelRes()), order.icon())
+                },
             selection = sort,
         )
     }
 }
 
-private fun LeaderboardSortOrder.displayLabel(): String =
+private fun LeaderboardSortOrder.displayLabelRes(): Int =
     when (this) {
-        LeaderboardSortOrder.DisplayOrderFirst -> "Display Order (First)"
-        LeaderboardSortOrder.DisplayOrderLast -> "Display Order (Last)"
-        LeaderboardSortOrder.TitleAToZ -> "Title (A - Z)"
-        LeaderboardSortOrder.TitleZToA -> "Title (Z - A)"
-        LeaderboardSortOrder.MyRankBest -> "My Rank (Best)"
-        LeaderboardSortOrder.MyRankWorst -> "My Rank (Worst)"
+        LeaderboardSortOrder.DisplayOrderFirst -> R.string.ra_sort_display_first
+        LeaderboardSortOrder.DisplayOrderLast -> R.string.ra_sort_display_last
+        LeaderboardSortOrder.TitleAToZ -> R.string.ra_sort_title_az
+        LeaderboardSortOrder.TitleZToA -> R.string.ra_sort_title_za
+        LeaderboardSortOrder.MyRankBest -> R.string.ra_sort_my_rank_best
+        LeaderboardSortOrder.MyRankWorst -> R.string.ra_sort_my_rank_worst
     }
 
 private fun LeaderboardSortOrder.icon(): ImageVector =

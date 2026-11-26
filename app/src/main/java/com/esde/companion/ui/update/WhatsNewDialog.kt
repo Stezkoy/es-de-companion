@@ -10,7 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.ReleaseInfo
 
 /** Shown once per version bump, the first startup after that version was installed. */
@@ -23,15 +25,15 @@ fun WhatsNewDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("What's new in v${release.versionName}") },
+        title = { Text(stringResource(R.string.update_whats_new_title, release.versionName)) },
         text = {
             Column(modifier = releaseNotesModifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(release.releaseNotes.ifBlank { "No release notes provided." })
+                Text(release.releaseNotes.ifBlank { stringResource(R.string.update_no_release_notes) })
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Got it")
+                Text(stringResource(R.string.update_got_it))
             }
         },
     )

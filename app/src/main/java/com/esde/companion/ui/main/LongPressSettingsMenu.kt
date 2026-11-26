@@ -48,6 +48,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -55,6 +57,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.esde.companion.BuildConfig
+import com.esde.companion.R
 import com.esde.companion.data.retroachievements.retroAchievementsEnabled
 import com.esde.companion.data.storage.AllFilesAccessPermission
 import com.esde.companion.data.thor.ThorAccessibilityPermission
@@ -129,29 +132,6 @@ private const val ADD_GUIDE_GAMES_DEPTH = 3
 
 /** One level deeper again for [MenuPage.AddGuideMethod] - see [DOWNLOADED_GUIDES_GUIDES_DEPTH]. */
 private const val ADD_GUIDE_METHOD_DEPTH = ADD_GUIDE_GAMES_DEPTH + 1
-
-private val EasterEggMessages =
-    listOf(
-        "It's dangerous to go alone! Take this.",
-        "Hey! Listen!",
-        "Do a barrel roll!",
-        "Snake? Snake?! SNAAAAAKE!",
-        "The cake is a lie.",
-        "Stay a while and listen.",
-        "Praise the Sun!",
-        "War. War never changes.",
-        "Would you kindly...",
-        "Finish the fight.",
-        "Rip and tear!",
-        "You must construct additional pylons.",
-        "Gotta go fast!",
-        "A winner is you!",
-        "Wake up, we've got a city to burn.",
-        "The princess is in another castle.",
-        "Get over here!",
-        "There is no cow level.",
-        "Wake me. When you need me.",
-    )
 
 /**
  * The menu's single navigation state - Home (the [SettingsCategory] list), a drilled-into
@@ -355,8 +335,9 @@ fun LongPressSettingsMenu(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val easterEggMessages = stringArrayResource(R.array.easter_egg_messages)
     val onEasterEggUnlocked: () -> Unit = {
-        coroutineScope.launch { snackbarHostState.showSnackbar(EasterEggMessages.random()) }
+        coroutineScope.launch { snackbarHostState.showSnackbar(easterEggMessages.random()) }
     }
     // Result feedback for SetupSettingsContent's Backup & Restore action - same snackbar
     // the Easter egg above uses, just a different trigger.
@@ -399,17 +380,17 @@ fun LongPressSettingsMenu(
     // SettingsScreen's TopAppBar looked before it was retired.
     val title =
         when (val current = page) {
-            MenuPage.Home -> "Main Menu"
-            is MenuPage.Category -> current.category.title
-            is MenuPage.ManageApps -> "Manage Apps"
-            is MenuPage.AutoFpsTriggerApps -> "Trigger Apps"
-            is MenuPage.TaskKillerExcludedApps -> "Excluded Apps"
-            is MenuPage.GameLaunchOverrideSystems -> "Launch App on Game Start"
+            MenuPage.Home -> stringResource(R.string.settings_title_main_menu)
+            is MenuPage.Category -> stringResource(current.category.titleRes)
+            is MenuPage.ManageApps -> stringResource(R.string.settings_title_manage_apps)
+            is MenuPage.AutoFpsTriggerApps -> stringResource(R.string.settings_title_trigger_apps)
+            is MenuPage.TaskKillerExcludedApps -> stringResource(R.string.settings_title_excluded_apps)
+            is MenuPage.GameLaunchOverrideSystems -> stringResource(R.string.settings_title_launch_app_on_game_start)
             is MenuPage.GameLaunchOverrideGames -> current.systemShortName
-            is MenuPage.DownloadedGuidesSystems -> "Downloaded Guides"
+            is MenuPage.DownloadedGuidesSystems -> stringResource(R.string.settings_title_downloaded_guides)
             is MenuPage.DownloadedGuidesGames -> current.systemShortName
             is MenuPage.DownloadedGuidesGuides -> displayNameForRomPath(current.romPath)
-            is MenuPage.AddGuideSystems -> "Add Guide"
+            is MenuPage.AddGuideSystems -> stringResource(R.string.settings_title_add_guide)
             is MenuPage.AddGuideGames -> current.systemShortName
             is MenuPage.AddGuideMethod -> current.gameName
         }
@@ -825,7 +806,7 @@ private fun SettingsMenuHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onBack) {
-            Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "Back")
+            Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
         }
         Text(text = title, style = MaterialTheme.typography.titleLarge)
     }
@@ -885,32 +866,42 @@ private fun SettingsMenuHome(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // No visual tap affordance (indication = null) - same no-ripple pattern as
-        // AppDock's no-op clickable - so this reads as plain text, not an obvious
-        // button, keeping the Easter egg's presence undiscoverable short of trying it.
-        var versionTapCount by remember { mutableIntStateOf(0) }
-        val debugSuffix = if (BuildConfig.DEBUG) " (Debug)" else ""
-        Text(
-            text = "ES-DE Companion v${BuildConfig.VERSION_NAME}$debugSuffix",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = {
-                            versionTapCount++
-                            if (versionTapCount >= EASTER_EGG_TAP_THRESHOLD) {
-                                versionTapCount = 0
-                                onEasterEggUnlocked()
-                            }
-                        },
-                    ),
-        )
+        VersionLabel(onEasterEggUnlocked = onEasterEggUnlocked)
     }
+}
+
+/** The bottom-of-home version label - no visual tap affordance (indication = null), same
+ * no-ripple pattern as AppDock's no-op clickable, so this reads as plain text rather than an
+ * obvious button and keeps the Easter egg undiscoverable short of trying it. */
+@Composable
+private fun VersionLabel(onEasterEggUnlocked: () -> Unit) {
+    var versionTapCount by remember { mutableIntStateOf(0) }
+    val debugSuffix =
+        if (BuildConfig.DEBUG) {
+            " ${stringResource(R.string.settings_version_debug_suffix)}"
+        } else {
+            ""
+        }
+    Text(
+        text = stringResource(R.string.settings_version_label, BuildConfig.VERSION_NAME, debugSuffix),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {
+                        versionTapCount++
+                        if (versionTapCount >= EASTER_EGG_TAP_THRESHOLD) {
+                            versionTapCount = 0
+                            onEasterEggUnlocked()
+                        }
+                    },
+                ),
+    )
 }
 
 @Composable
@@ -920,8 +911,8 @@ private fun QuitConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Really Quit?") },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Yes") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("No") } },
+        title = { Text(stringResource(R.string.settings_quit_confirmation_title)) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.common_yes)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_no)) } },
     )
 }

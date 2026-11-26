@@ -44,11 +44,13 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.domain.model.FabAssignments
 import com.esde.companion.domain.model.FabPosition
 import com.esde.companion.domain.model.FabType
@@ -433,7 +435,10 @@ private fun MainScreenContent(
                                 opacityPercent = overlayOpacityPercent,
                                 modifier = Modifier.padding(CORNER_BUTTON_EDGE_PADDING),
                             ) {
-                                Icon(imageVector = Icons.Filled.Menu, contentDescription = "Main Menu")
+                                Icon(
+                                    imageVector = Icons.Filled.Menu,
+                                    contentDescription = stringResource(R.string.settings_title_main_menu),
+                                )
                             }
                         FabType.AppDrawer ->
                             CornerFab(
@@ -441,7 +446,10 @@ private fun MainScreenContent(
                                 opacityPercent = overlayOpacityPercent,
                                 modifier = Modifier.padding(CORNER_BUTTON_EDGE_PADDING),
                             ) {
-                                Icon(imageVector = Icons.Filled.Apps, contentDescription = "App Drawer")
+                                Icon(
+                                    imageVector = Icons.Filled.Apps,
+                                    contentDescription = stringResource(R.string.fab_type_app_drawer),
+                                )
                             }
                         FabType.Music, FabType.GameManual, FabType.CustomApp, FabType.RetroAchievements,
                         FabType.Clock, FabType.SystemStatus, FabType.ClockAndSystemStatus, FabType.GameGuides,

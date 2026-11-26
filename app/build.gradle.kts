@@ -26,8 +26,8 @@ android {
         applicationId = "com.esde.companion"
         minSdk = 29
         targetSdk = 35
-        versionCode = 38
-        versionName = "1.1.2"
+        versionCode = 39
+        versionName = "1.1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -46,7 +46,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "ES-DE Companion (Debug)")
+            resValue("string", "app_name", "ES-DE Companion RUS (Debug)")
         }
         release {
             isMinifyEnabled = true

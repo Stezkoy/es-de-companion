@@ -53,10 +53,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.esde.companion.R
 import com.esde.companion.data.apps.AppIconLoader
 import com.esde.companion.data.apps.AppLauncher
 import com.esde.companion.data.apps.SecondaryDisplayResolver
@@ -521,7 +523,7 @@ private fun EmptyDockSlot(
     ) {
         Icon(
             imageVector = Icons.Filled.Add,
-            contentDescription = "Add app to dock",
+            contentDescription = stringResource(R.string.dock_add_app),
             tint = tint,
         )
     }
@@ -567,7 +569,7 @@ private fun DockItemMenu(
         )
         if (!isAppDrawerShortcut) {
             DropdownMenuItem(
-                text = { Text("Launch on this screen") },
+                text = { Text(stringResource(R.string.drawer_launch_this_screen)) },
                 leadingIcon = { Icon(Icons.Filled.PlayArrow, contentDescription = null) },
                 trailingIcon = {
                     if (!isOtherScreenPreferred) {
@@ -580,7 +582,7 @@ private fun DockItemMenu(
                 },
             )
             DropdownMenuItem(
-                text = { Text("Launch on other screen") },
+                text = { Text(stringResource(R.string.drawer_launch_other_screen)) },
                 leadingIcon = { Icon(Icons.Filled.OpenInNew, contentDescription = null) },
                 trailingIcon = {
                     if (isOtherScreenPreferred) {
@@ -594,7 +596,7 @@ private fun DockItemMenu(
             )
             HorizontalDivider()
             DropdownMenuItem(
-                text = { Text("App Info") },
+                text = { Text(stringResource(R.string.drawer_app_info)) },
                 leadingIcon = { Icon(Icons.Filled.Info, contentDescription = null) },
                 onClick = {
                     onDismiss()
@@ -605,7 +607,7 @@ private fun DockItemMenu(
         }
         if (!isLeftmost) {
             DropdownMenuItem(
-                text = { Text("Move Left") },
+                text = { Text(stringResource(R.string.dock_move_left)) },
                 leadingIcon = { Icon(Icons.Filled.ChevronLeft, contentDescription = null) },
                 onClick = {
                     onDismiss()
@@ -615,7 +617,7 @@ private fun DockItemMenu(
         }
         if (!isRightmost) {
             DropdownMenuItem(
-                text = { Text("Move Right") },
+                text = { Text(stringResource(R.string.dock_move_right)) },
                 leadingIcon = { Icon(Icons.Filled.ChevronRight, contentDescription = null) },
                 onClick = {
                     onDismiss()
@@ -624,7 +626,7 @@ private fun DockItemMenu(
             )
         }
         DropdownMenuItem(
-            text = { Text("Remove from Dock") },
+            text = { Text(stringResource(R.string.dock_remove)) },
             leadingIcon = { Icon(Icons.Filled.Close, contentDescription = null) },
             onClick = {
                 hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -643,7 +645,7 @@ private fun AddAppDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add app to dock") },
+        title = { Text(stringResource(R.string.dock_add_app)) },
         text = {
             // fillMaxWidth on both the list and each row is required, not cosmetic -
             // without it the dialog's own width tracks whichever rows happen to be
@@ -660,7 +662,7 @@ private fun AddAppDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
         },
     )
 }

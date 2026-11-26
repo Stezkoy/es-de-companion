@@ -53,10 +53,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.esde.companion.R
 import com.esde.companion.domain.model.RetroAchievementsCandidateGame
 import com.esde.companion.domain.model.SystemGameFilters
 import com.esde.companion.ui.CORNER_BUTTON_EDGE_PADDING
@@ -251,12 +254,14 @@ private fun SystemGamesTopBar(
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
-            text = title?.let { "$it Achievements" } ?: "System Achievements",
+            text =
+                title?.let { stringResource(R.string.ra_system_title_format, it) }
+                    ?: stringResource(R.string.ra_system_achievements_title),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onExit) {
-            Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
+            Icon(imageVector = Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
         }
     }
 }
@@ -269,12 +274,15 @@ private fun SearchField(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChanged,
-        placeholder = { Text("Search games") },
+        placeholder = { Text(stringResource(R.string.ra_search_games)) },
         leadingIcon = { Icon(imageVector = Icons.Filled.Search, contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChanged("") }) {
-                    Icon(imageVector = Icons.Filled.Close, contentDescription = "Clear Search")
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = stringResource(R.string.ra_clear_search),
+                    )
                 }
             }
         },
@@ -293,14 +301,13 @@ private fun SystemGamesBody(
 ) {
     when (state) {
         SystemGamesUiState.NotSignedIn -> {
-            val message = "Sign in to RetroAchievements (Settings > RetroAchievements) to browse games."
-            RetroAchievementsMessage(message, modifier)
+            RetroAchievementsMessage(stringResource(R.string.ra_sign_in_prompt_browse), modifier)
         }
         SystemGamesUiState.NoSystem -> {
-            RetroAchievementsMessage("Browse to a system in ES-DE to see its games.", modifier)
+            RetroAchievementsMessage(stringResource(R.string.ra_browse_system_prompt), modifier)
         }
         SystemGamesUiState.UnsupportedSystem -> {
-            RetroAchievementsMessage("RetroAchievements doesn't support this system.", modifier)
+            RetroAchievementsMessage(stringResource(R.string.ra_system_unsupported), modifier)
         }
         SystemGamesUiState.Loading ->
             Box(modifier = modifier, contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -310,7 +317,12 @@ private fun SystemGamesBody(
                 // search/filter selection matched nothing" - both leave games empty, but only
                 // the former is "no achievements"; the latter just needs a different/cleared
                 // search or filter.
-                val message = if (isNarrowed) "No games found." else "This system has no achievements."
+                val message =
+                    if (isNarrowed) {
+                        stringResource(R.string.ra_no_games_found)
+                    } else {
+                        stringResource(R.string.ra_system_no_achievements)
+                    }
                 RetroAchievementsMessage(message, modifier)
             } else {
                 GameList(games, listArgs, modifier)
@@ -368,7 +380,16 @@ private fun GameTile(
         Column(modifier = Modifier.weight(1f)) {
             Text(text = game.title, style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = "${game.numAchievements} achievements - ${game.totalPoints} points",
+                text =
+                    stringResource(
+                        R.string.ra_game_stats,
+                        pluralStringResource(
+                            R.plurals.ra_achievements_count,
+                            game.numAchievements,
+                            game.numAchievements,
+                        ),
+                        pluralStringResource(R.plurals.ra_points_count, game.totalPoints, game.totalPoints),
+                    ),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
@@ -459,15 +480,22 @@ private fun GameDetailTopBar(
     ) {
         Icon(imageVector = Icons.Filled.EmojiEvents, contentDescription = null, modifier = Modifier.size(28.dp))
         Spacer(modifier = Modifier.width(12.dp))
-        Text(text = "Achievements", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(R.string.ra_title_achievements),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
         IconButton(onClick = onRefresh) {
-            Icon(imageVector = Icons.Filled.Refresh, contentDescription = "Refresh")
+            Icon(imageVector = Icons.Filled.Refresh, contentDescription = stringResource(R.string.common_refresh))
         }
         IconButton(onClick = onBack) {
-            Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.common_back),
+            )
         }
         IconButton(onClick = onExit) {
-            Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
+            Icon(imageVector = Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
         }
     }
 }

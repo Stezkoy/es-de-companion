@@ -24,12 +24,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.NoRatingBehavior
 import com.esde.companion.domain.model.PlaytimeStatsMode
 import com.esde.companion.domain.model.WidgetType
 import com.esde.companion.ui.SegmentedButtonLabel
 import kotlin.math.roundToInt
+
+private const val PERCENT_MULTIPLIER = 100
 
 @Composable
 internal fun GameDescriptionConfig(
@@ -39,7 +43,10 @@ internal fun GameDescriptionConfig(
     val hapticFeedback = LocalHapticFeedback.current
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Text Size: ${current.fontSizeSp.roundToInt()}sp", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.widget_config_text_size, current.fontSizeSp.roundToInt()),
+                style = MaterialTheme.typography.titleSmall,
+            )
             Slider(
                 value = current.fontSizeSp,
                 onValueChange = { onChange(current.copy(fontSizeSp = it)) },
@@ -47,7 +54,7 @@ internal fun GameDescriptionConfig(
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Text Color", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_config_text_color), style = MaterialTheme.typography.titleSmall)
             Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 COLOR_PRESETS.forEach { colorArgb ->
                     Box(
@@ -73,7 +80,10 @@ internal fun GameDescriptionConfig(
             HexColorInput(current = current.textColorArgb) { onChange(current.copy(textColorArgb = it)) }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Background Color", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.widget_config_background_color),
+                style = MaterialTheme.typography.titleSmall,
+            )
             Row(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 COLOR_PRESETS.forEach { colorArgb ->
                     Box(
@@ -100,7 +110,11 @@ internal fun GameDescriptionConfig(
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Background Transparency: ${(current.backgroundAlpha * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_background_transparency,
+                        (current.backgroundAlpha * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -122,7 +136,10 @@ internal fun AchievementSummaryConfig(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Text Size: ${current.fontSizeSp.roundToInt()}sp", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.widget_config_text_size, current.fontSizeSp.roundToInt()),
+                style = MaterialTheme.typography.titleSmall,
+            )
             Slider(
                 value = current.fontSizeSp,
                 onValueChange = { onChange(current.copy(fontSizeSp = it)) },
@@ -130,16 +147,20 @@ internal fun AchievementSummaryConfig(
             )
         }
         ColorSwatchPicker(
-            label = "Text Color",
+            label = stringResource(R.string.widget_config_text_color),
             current = current.textColorArgb,
         ) { onChange(current.copy(textColorArgb = it)) }
         ColorSwatchPicker(
-            label = "Background Color",
+            label = stringResource(R.string.widget_config_background_color),
             current = current.backgroundColorArgb,
         ) { onChange(current.copy(backgroundColorArgb = it)) }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Background Transparency: ${(current.backgroundAlpha * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_background_transparency,
+                        (current.backgroundAlpha * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -151,10 +172,10 @@ internal fun AchievementSummaryConfig(
     }
 }
 
-private fun PlaytimeStatsMode.displayLabel(): String =
+private fun PlaytimeStatsMode.displayLabelRes(): Int =
     when (this) {
-        PlaytimeStatsMode.Casual -> "Casual"
-        PlaytimeStatsMode.Hardcore -> "Hardcore"
+        PlaytimeStatsMode.Casual -> R.string.widget_playtime_casual
+        PlaytimeStatsMode.Hardcore -> R.string.widget_playtime_hardcore
     }
 
 /** Same Text Size slider as [GameDescriptionConfig]'s, plus [mode] picking Casual vs
@@ -166,7 +187,7 @@ internal fun PlaytimeStatsConfig(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Mode", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_config_mode), style = MaterialTheme.typography.titleSmall)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 val modeCount = PlaytimeStatsMode.entries.size
                 PlaytimeStatsMode.entries.forEachIndexed { index, mode ->
@@ -174,13 +195,16 @@ internal fun PlaytimeStatsConfig(
                         selected = mode == current.mode,
                         onClick = { onChange(current.copy(mode = mode)) },
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = modeCount),
-                        label = { SegmentedButtonLabel(mode.displayLabel()) },
+                        label = { SegmentedButtonLabel(stringResource(mode.displayLabelRes())) },
                     )
                 }
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "Text Size: ${current.fontSizeSp.roundToInt()}sp", style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.widget_config_text_size, current.fontSizeSp.roundToInt()),
+                style = MaterialTheme.typography.titleSmall,
+            )
             Slider(
                 value = current.fontSizeSp,
                 onValueChange = { onChange(current.copy(fontSizeSp = it)) },
@@ -188,16 +212,20 @@ internal fun PlaytimeStatsConfig(
             )
         }
         ColorSwatchPicker(
-            label = "Text Color",
+            label = stringResource(R.string.widget_config_text_color),
             current = current.textColorArgb,
         ) { onChange(current.copy(textColorArgb = it)) }
         ColorSwatchPicker(
-            label = "Background Color",
+            label = stringResource(R.string.widget_config_background_color),
             current = current.backgroundColorArgb,
         ) { onChange(current.copy(backgroundColorArgb = it)) }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Background Transparency: ${(current.backgroundAlpha * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_background_transparency,
+                        (current.backgroundAlpha * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(
@@ -214,10 +242,10 @@ internal fun PlaytimeStatsConfig(
  * [WidgetType.Rating.noRatingBehavior]'s kdoc for why this is distinct from a rating of
  * exactly 0.
  */
-private fun NoRatingBehavior.displayLabel(): String =
+private fun NoRatingBehavior.displayLabelRes(): Int =
     when (this) {
-        NoRatingBehavior.Hide -> "Hide Widget"
-        NoRatingBehavior.ShowEmptyStars -> "Show Empty"
+        NoRatingBehavior.Hide -> R.string.widget_rating_hide
+        NoRatingBehavior.ShowEmptyStars -> R.string.widget_rating_show_empty
     }
 
 @Composable
@@ -227,33 +255,37 @@ internal fun RatingConfig(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "No Rating Behavior", style = MaterialTheme.typography.titleSmall)
+            Text(text = stringResource(R.string.widget_rating_no_rating), style = MaterialTheme.typography.titleSmall)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 NoRatingBehavior.entries.forEachIndexed { index, behavior ->
                     SegmentedButton(
                         selected = behavior == current.noRatingBehavior,
                         onClick = { onChange(current.copy(noRatingBehavior = behavior)) },
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = NoRatingBehavior.entries.size),
-                        label = { SegmentedButtonLabel(behavior.displayLabel()) },
+                        label = { SegmentedButtonLabel(stringResource(behavior.displayLabelRes())) },
                     )
                 }
             }
         }
         ColorSwatchPicker(
-            label = "Star Fill Color",
+            label = stringResource(R.string.widget_rating_star_fill),
             current = current.filledColorArgb,
         ) { onChange(current.copy(filledColorArgb = it)) }
         ColorSwatchPicker(
-            label = "Star Outline Color",
+            label = stringResource(R.string.widget_rating_star_outline),
             current = current.outlineColorArgb,
         ) { onChange(current.copy(outlineColorArgb = it)) }
         ColorSwatchPicker(
-            label = "Background Color",
+            label = stringResource(R.string.widget_config_background_color),
             current = current.backgroundColorArgb,
         ) { onChange(current.copy(backgroundColorArgb = it)) }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Background Transparency: ${(current.backgroundAlpha * 100).roundToInt()}%",
+                text =
+                    stringResource(
+                        R.string.widget_config_background_transparency,
+                        (current.backgroundAlpha * PERCENT_MULTIPLIER).roundToInt(),
+                    ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Slider(

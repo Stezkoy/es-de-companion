@@ -34,8 +34,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.GameGuideDisplayPreferences
 
 private const val FONT_SCALE_STEP = 0.1f
@@ -136,15 +138,21 @@ private fun PageNavRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = onPreviousPage, enabled = pageNav.currentPageIndex > 0) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous page")
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = stringResource(R.string.guides_viewer_previous_page),
+            )
         }
         Text(
-            text = "Page ${pageNav.currentPageIndex + 1} of ${pageNav.totalPages}",
+            text = stringResource(R.string.guides_viewer_page_of, pageNav.currentPageIndex + 1, pageNav.totalPages),
             modifier = Modifier.weight(1f),
             textAlign = TextAlign.Center,
         )
         IconButton(onClick = onNextPage, enabled = pageNav.currentPageIndex < pageNav.totalPages - 1) {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next page")
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.guides_viewer_next_page),
+            )
         }
     }
 }
@@ -181,10 +189,13 @@ private fun GuideViewerToolbar(
             maxLines = 1,
         )
         IconButton(onClick = actions.onToggleSearch) {
-            Icon(Icons.Filled.Search, contentDescription = "Find in guide")
+            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.guides_viewer_find_in_guide))
         }
         IconButton(onClick = actions.onShowToc) {
-            Icon(Icons.AutoMirrored.Filled.FormatListBulleted, contentDescription = "Table of contents")
+            Icon(
+                Icons.AutoMirrored.Filled.FormatListBulleted,
+                contentDescription = stringResource(R.string.guides_viewer_toc),
+            )
         }
         IconButton(
             onClick = {
@@ -192,7 +203,7 @@ private fun GuideViewerToolbar(
                 actions.onDisplayPreferencesChanged(displayPreferences.copy(fontScale = scale))
             },
         ) {
-            Icon(Icons.Filled.TextDecrease, contentDescription = "Smaller text")
+            Icon(Icons.Filled.TextDecrease, contentDescription = stringResource(R.string.guides_viewer_smaller_text))
         }
         IconButton(
             onClick = {
@@ -200,13 +211,13 @@ private fun GuideViewerToolbar(
                 actions.onDisplayPreferencesChanged(displayPreferences.copy(fontScale = scale))
             },
         ) {
-            Icon(Icons.Filled.TextIncrease, contentDescription = "Larger text")
+            Icon(Icons.Filled.TextIncrease, contentDescription = stringResource(R.string.guides_viewer_larger_text))
         }
         if (!config.isHtml) {
             ReflowMenu(config, actions)
         }
         IconButton(onClick = actions.onClose) {
-            Icon(Icons.Filled.Close, contentDescription = "Close")
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
         }
     }
 }
@@ -219,11 +230,11 @@ private fun ReflowMenu(
     val displayPreferences = config.displayPreferences
     Box {
         IconButton(onClick = { actions.onShowMoreMenuChanged(true) }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = "More options")
+            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.guides_viewer_more_options))
         }
         DropdownMenu(expanded = config.showMoreMenu, onDismissRequest = { actions.onShowMoreMenuChanged(false) }) {
             DropdownMenuItem(
-                text = { Text("Reflow text") },
+                text = { Text(stringResource(R.string.guides_viewer_reflow_text)) },
                 leadingIcon = { if (displayPreferences.reflowEnabled) Icon(Icons.Filled.Check, null) },
                 onClick = {
                     val updated = displayPreferences.copy(reflowEnabled = !displayPreferences.reflowEnabled)
@@ -232,7 +243,7 @@ private fun ReflowMenu(
                 },
             )
             DropdownMenuItem(
-                text = { Text("Monospace font") },
+                text = { Text(stringResource(R.string.guides_viewer_monospace_font)) },
                 leadingIcon = { if (displayPreferences.monospaceFont) Icon(Icons.Filled.Check, null) },
                 onClick = {
                     val updated = displayPreferences.copy(monospaceFont = !displayPreferences.monospaceFont)
@@ -261,7 +272,7 @@ private fun SearchBarRow(
             onValueChange = onQueryChanged,
             modifier = Modifier.weight(1f),
             singleLine = true,
-            placeholder = { Text("Find in guide") },
+            placeholder = { Text(stringResource(R.string.guides_viewer_find_in_guide)) },
         )
         // "0/0" isn't a meaningful count before the user has typed anything - fade it in only
         // once there's a real query, same small-element-fade idiom as
@@ -272,11 +283,11 @@ private fun SearchBarRow(
                 animationSpec = tween(MATCH_COUNTER_FADE_MILLIS),
             )
         Text(
-            text = if (matchTotal > 0) "${currentMatchIndex + 1}/$matchTotal" else "0/0",
+            text = stringResource(R.string.guides_viewer_match_counter, currentMatchIndex + 1, matchTotal),
             modifier = Modifier.padding(horizontal = 8.dp).alpha(matchCounterAlpha),
         )
         IconButton(onClick = onNext, enabled = matchTotal > 0) {
-            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = "Next match")
+            Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.guides_viewer_next_match))
         }
     }
 }

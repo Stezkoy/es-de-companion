@@ -17,7 +17,9 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.AchievementDisplayField
 import com.esde.companion.domain.model.AchievementFilterOption
 import com.esde.companion.domain.model.AchievementSortOrder
@@ -45,36 +47,45 @@ internal fun AchievementSortFilterRow(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SingleSelectDropdownChip(
-            title = "Sort Order",
-            options = AchievementSortOrder.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_sort_order),
+            options =
+                AchievementSortOrder.entries.map { order ->
+                    DropdownOption(order, stringResource(order.displayLabelRes()), order.icon())
+                },
             selection = sort,
         )
         MultiSelectDropdownChip(
-            title = "Filter",
-            options = AchievementFilterOption.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_filter),
+            options =
+                AchievementFilterOption.entries.map { filterOption ->
+                    DropdownOption(filterOption, stringResource(filterOption.displayLabelRes()), filterOption.icon())
+                },
             selection = filter,
         )
         SingleSelectDropdownChip(
-            title = "Display",
-            options = AchievementDisplayField.entries.map { DropdownOption(it, it.displayLabel(), it.icon()) },
+            title = stringResource(R.string.ra_display),
+            options =
+                AchievementDisplayField.entries.map { field ->
+                    DropdownOption(field, stringResource(field.displayLabelRes()), field.icon())
+                },
             selection = display,
         )
     }
 }
 
-private fun AchievementSortOrder.displayLabel(): String =
+private fun AchievementSortOrder.displayLabelRes(): Int =
     when (this) {
-        AchievementSortOrder.UnlockedFirst -> "Unlocked First"
-        AchievementSortOrder.DisplayOrderFirst -> "Display Order (First)"
-        AchievementSortOrder.DisplayOrderLast -> "Display Order (Last)"
-        AchievementSortOrder.WonByMost -> "Won By (Most)"
-        AchievementSortOrder.WonByLeast -> "Won By (Least)"
-        AchievementSortOrder.PointsMost -> "Points (Most)"
-        AchievementSortOrder.PointsLeast -> "Points (Least)"
-        AchievementSortOrder.TitleAToZ -> "Title (A - Z)"
-        AchievementSortOrder.TitleZToA -> "Title (Z - A)"
-        AchievementSortOrder.TypeAscending -> "Type (Asc)"
-        AchievementSortOrder.TypeDescending -> "Type (Desc)"
+        AchievementSortOrder.UnlockedFirst -> R.string.ra_sort_unlocked_first
+        AchievementSortOrder.DisplayOrderFirst -> R.string.ra_sort_display_first
+        AchievementSortOrder.DisplayOrderLast -> R.string.ra_sort_display_last
+        AchievementSortOrder.WonByMost -> R.string.ra_sort_won_by_most
+        AchievementSortOrder.WonByLeast -> R.string.ra_sort_won_by_least
+        AchievementSortOrder.PointsMost -> R.string.ra_sort_points_most
+        AchievementSortOrder.PointsLeast -> R.string.ra_sort_points_least
+        AchievementSortOrder.TitleAToZ -> R.string.ra_sort_title_az
+        AchievementSortOrder.TitleZToA -> R.string.ra_sort_title_za
+        AchievementSortOrder.TypeAscending -> R.string.ra_sort_type_asc
+        AchievementSortOrder.TypeDescending -> R.string.ra_sort_type_desc
     }
 
 private fun AchievementSortOrder.icon(): ImageVector =
@@ -92,10 +103,10 @@ private fun AchievementSortOrder.icon(): ImageVector =
         AchievementSortOrder.TypeDescending -> Icons.Filled.Category
     }
 
-private fun AchievementFilterOption.displayLabel(): String =
+private fun AchievementFilterOption.displayLabelRes(): Int =
     when (this) {
-        AchievementFilterOption.MissableOnly -> "Missable Only"
-        AchievementFilterOption.LockedOnly -> "Locked Only"
+        AchievementFilterOption.MissableOnly -> R.string.ra_filter_missable_only
+        AchievementFilterOption.LockedOnly -> R.string.ra_filter_locked_only
     }
 
 private fun AchievementFilterOption.icon(): ImageVector =
@@ -104,12 +115,12 @@ private fun AchievementFilterOption.icon(): ImageVector =
         AchievementFilterOption.LockedOnly -> Icons.Filled.Lock
     }
 
-private fun AchievementDisplayField.displayLabel(): String =
+private fun AchievementDisplayField.displayLabelRes(): Int =
     when (this) {
-        AchievementDisplayField.UnlockRate -> "Unlock Rate"
-        AchievementDisplayField.Points -> "Points"
-        AchievementDisplayField.TotalUnlocks -> "Total Unlocks"
-        AchievementDisplayField.HardcoreUnlocks -> "Hardcore Unlocks"
+        AchievementDisplayField.UnlockRate -> R.string.ra_display_unlock_rate
+        AchievementDisplayField.Points -> R.string.ra_display_points
+        AchievementDisplayField.TotalUnlocks -> R.string.ra_display_total_unlocks
+        AchievementDisplayField.HardcoreUnlocks -> R.string.ra_display_hardcore_unlocks
     }
 
 private fun AchievementDisplayField.icon(): ImageVector =

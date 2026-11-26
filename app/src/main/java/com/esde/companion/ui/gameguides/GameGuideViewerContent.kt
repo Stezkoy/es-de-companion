@@ -21,7 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.gameguides.GuideTextReflow
 import com.esde.companion.domain.gameguides.PlainTextGuideTocParser
 import com.esde.companion.domain.model.GameGuideDisplayPreferences
@@ -304,10 +306,10 @@ fun TocDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Table of Contents") },
+        title = { Text(stringResource(R.string.guides_viewer_table_of_contents)) },
         text = {
             if (entries.isEmpty()) {
-                Text("No sections found in this guide.")
+                Text(stringResource(R.string.guides_viewer_no_sections))
             } else {
                 LazyColumn(modifier = Modifier.heightIn(max = TOC_DIALOG_MAX_HEIGHT_DP.dp)) {
                     items(entries) { entry ->
@@ -323,7 +325,7 @@ fun TocDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Close") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) }
         },
     )
 }

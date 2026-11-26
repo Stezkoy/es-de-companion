@@ -35,10 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.esde.companion.R
 import com.esde.companion.domain.model.MatchMethod
 import com.esde.companion.ui.CORNER_BUTTON_EDGE_PADDING
 import com.esde.companion.ui.theme.LocalIsDarkTheme
@@ -251,7 +253,11 @@ private fun RetroAchievementsTopBar(
     ) {
         Icon(imageVector = Icons.Filled.EmojiEvents, contentDescription = null, modifier = Modifier.size(28.dp))
         Spacer(modifier = Modifier.width(12.dp))
-        Text(text = "Achievements", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(R.string.ra_title_achievements),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
         // Kebab sits left of Close, but its menu still opens flush with the true screen
         // edge (see OptionsMenu's kdoc) rather than sliding left along with the icon.
         val showKebab = menuActions.canCorrect || menuActions.canShowHashSupport || menuActions.canRefresh
@@ -259,7 +265,7 @@ private fun RetroAchievementsTopBar(
             OptionsMenu(menuActions)
         }
         IconButton(onClick = onExit) {
-            Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
+            Icon(imageVector = Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
         }
     }
 }
@@ -280,7 +286,10 @@ private fun OptionsMenu(actions: OptionsMenuActions) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(imageVector = Icons.Filled.MoreVert, contentDescription = "Achievement options")
+            Icon(
+                imageVector = Icons.Filled.MoreVert,
+                contentDescription = stringResource(R.string.ra_options_content_description),
+            )
         }
         DropdownMenu(
             expanded = expanded,
@@ -290,7 +299,7 @@ private fun OptionsMenu(actions: OptionsMenuActions) {
         ) {
             if (actions.canCorrect) {
                 DropdownMenuItem(
-                    text = { Text("Change Game") },
+                    text = { Text(stringResource(R.string.ra_change_game)) },
                     leadingIcon = { Icon(imageVector = Icons.Filled.Search, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -300,7 +309,7 @@ private fun OptionsMenu(actions: OptionsMenuActions) {
             }
             if (actions.canShowHashSupport) {
                 DropdownMenuItem(
-                    text = { Text("Supported Hashes") },
+                    text = { Text(stringResource(R.string.ra_supported_hashes)) },
                     leadingIcon = { Icon(imageVector = Icons.Filled.Fingerprint, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -310,7 +319,7 @@ private fun OptionsMenu(actions: OptionsMenuActions) {
             }
             if (actions.canRefresh) {
                 DropdownMenuItem(
-                    text = { Text("Refresh") },
+                    text = { Text(stringResource(R.string.common_refresh)) },
                     leadingIcon = { Icon(imageVector = Icons.Filled.Refresh, contentDescription = null) },
                     onClick = {
                         expanded = false
@@ -343,16 +352,14 @@ private fun RetroAchievementsBody(
         modifier = modifier,
     ) { targetResolution ->
         when (targetResolution) {
-            RetroAchievementsResolutionState.NotSignedIn -> {
-                val message = "Sign in to RetroAchievements (Settings > RetroAchievements) to see achievements."
-                RetroAchievementsMessage(message, Modifier.fillMaxSize())
-            }
+            RetroAchievementsResolutionState.NotSignedIn ->
+                RetroAchievementsMessage(stringResource(R.string.ra_sign_in_prompt), Modifier.fillMaxSize())
             RetroAchievementsResolutionState.NoGame ->
-                RetroAchievementsMessage("No game is currently selected.", Modifier.fillMaxSize())
+                RetroAchievementsMessage(stringResource(R.string.ra_no_game_selected), Modifier.fillMaxSize())
             RetroAchievementsResolutionState.UnsupportedSystem ->
-                RetroAchievementsMessage("RetroAchievements doesn't support this system.", Modifier.fillMaxSize())
+                RetroAchievementsMessage(stringResource(R.string.ra_system_unsupported), Modifier.fillMaxSize())
             RetroAchievementsResolutionState.NoMatch ->
-                RetroAchievementsMessage("No RetroAchievements entry found for this game.", Modifier.fillMaxSize())
+                RetroAchievementsMessage(stringResource(R.string.ra_no_entry), Modifier.fillMaxSize())
             is RetroAchievementsResolutionState.Found -> {
                 val hashMatchIndicator =
                     if (targetResolution.method == MatchMethod.RomHash) {

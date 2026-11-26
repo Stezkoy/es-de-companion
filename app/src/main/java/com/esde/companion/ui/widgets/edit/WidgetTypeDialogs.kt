@@ -18,7 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.domain.model.MediaType
 import com.esde.companion.domain.model.WidgetType
 import com.esde.companion.domain.model.allowsFadeTransition
@@ -32,46 +34,49 @@ import com.esde.companion.domain.model.supportsImageTransition
 import com.esde.companion.domain.model.supportsPanZoom
 import com.esde.companion.domain.model.supportsPillarbox
 
+@Composable
 internal fun WidgetType.label(): String =
     when (this) {
-        is WidgetType.SystemLogo -> "System Logo"
-        is WidgetType.SystemImage -> "System Image"
+        is WidgetType.SystemLogo -> stringResource(R.string.widget_type_system_logo)
+        is WidgetType.SystemImage -> stringResource(R.string.widget_type_system_image)
         is WidgetType.SystemMedia -> mediaType.systemWidgetLabel()
         is WidgetType.GameMedia -> mediaType.gameWidgetLabel()
-        is WidgetType.CustomImage -> "Custom Image"
-        is WidgetType.ColorBackground -> "Color Background"
-        is WidgetType.GameDescription -> "Description"
-        is WidgetType.Rating -> "Rating"
-        is WidgetType.Video -> "Video"
-        is WidgetType.AchievementSummary -> "Achievements"
-        is WidgetType.PlaytimeStats -> "Time To Beat"
+        is WidgetType.CustomImage -> stringResource(R.string.widget_type_custom_image)
+        is WidgetType.ColorBackground -> stringResource(R.string.widget_type_color_background)
+        is WidgetType.GameDescription -> stringResource(R.string.widget_type_description)
+        is WidgetType.Rating -> stringResource(R.string.widget_type_rating)
+        is WidgetType.Video -> stringResource(R.string.widget_type_video)
+        is WidgetType.AchievementSummary -> stringResource(R.string.widget_type_achievements)
+        is WidgetType.PlaytimeStats -> stringResource(R.string.widget_type_time_to_beat)
     }
 
 /** Display label for a MediaType-backed System-canvas widget - only FanArt/Screenshots
  * ever appear there (see widgetCatalogFor), named for what they actually show: a random
  * game's art for the browsed system, not the system's own art. */
+@Composable
 private fun MediaType.systemWidgetLabel(): String =
     when (this) {
-        MediaType.FanArt -> "Random Game Fanart"
-        MediaType.Screenshots -> "Random Game Screenshot"
-        else -> "System: $name"
+        MediaType.FanArt -> stringResource(R.string.widget_type_random_game_fanart)
+        MediaType.Screenshots -> stringResource(R.string.widget_type_random_game_screenshot)
+        else -> stringResource(R.string.widget_type_system_fallback, name)
     }
 
 /** Display label for a MediaType-backed Game-canvas widget - plain-English names in
  * place of the raw MediaType enum constant (e.g. "Box Cover" instead of "Covers", "3D
  * Box" instead of "ThreeDBoxes"). */
+@Composable
 private fun MediaType.gameWidgetLabel(): String =
     when (this) {
-        MediaType.Marquees -> "Marquee"
-        MediaType.Covers -> "Box Cover"
-        MediaType.ThreeDBoxes -> "3D Box"
-        MediaType.MixImages -> "Mix Image"
-        MediaType.Screenshots -> "Screenshot"
-        MediaType.FanArt -> "Fan Art"
-        MediaType.TitleScreens -> "Title Screen"
-        MediaType.BackCovers -> "Box Back Cover"
-        MediaType.PhysicalMedia -> "Physical Media"
-        else -> "Game: $name"
+        MediaType.Marquees -> stringResource(R.string.widget_type_marquee)
+        MediaType.Covers -> stringResource(R.string.widget_type_box_cover)
+        MediaType.ThreeDBoxes -> stringResource(R.string.widget_type_3d_box)
+        MediaType.MixImages -> stringResource(R.string.widget_type_mix_image)
+        MediaType.Screenshots -> stringResource(R.string.widget_type_screenshot)
+        MediaType.FanArt -> stringResource(R.string.widget_type_fan_art)
+        MediaType.TitleScreens -> stringResource(R.string.widget_type_title_screen)
+        MediaType.BackCovers -> stringResource(R.string.widget_type_back_cover)
+        MediaType.PhysicalMedia -> stringResource(R.string.widget_type_physical_media)
+        else -> stringResource(R.string.widget_type_game_fallback, name)
     }
 
 /**
@@ -87,7 +92,7 @@ internal fun AddWidgetDialog(
     val hapticFeedback = LocalHapticFeedback.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Widget") },
+        title = { Text(stringResource(R.string.widget_add_title)) },
         text = {
             LazyColumn {
                 items(catalog) { widgetType ->
@@ -109,7 +114,7 @@ internal fun AddWidgetDialog(
         confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.common_cancel))
             }
         },
     )
@@ -131,7 +136,7 @@ internal fun ConfigureWidgetDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Configure Widget") },
+        title = { Text(stringResource(R.string.widget_configure_title)) },
         text = {
             Column(
                 modifier =
@@ -319,7 +324,7 @@ internal fun ConfigureWidgetDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Done")
+                Text(stringResource(R.string.common_done))
             }
         },
     )

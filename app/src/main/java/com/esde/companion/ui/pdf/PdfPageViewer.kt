@@ -51,7 +51,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.esde.companion.R
 import com.esde.companion.ui.PinchZoomBounds
 import com.esde.companion.ui.detectPinchZoomWithSnapBack
 import kotlinx.coroutines.CoroutineScope
@@ -175,6 +177,15 @@ private data class PdfPageZoomState(
     val scope: CoroutineScope,
 )
 
+@Composable
+private fun PdfPageViewerState.pageDescription(): String =
+    stringResource(
+        R.string.pdf_page_content_description,
+        contentDescriptionLabel,
+        currentPage + 1,
+        pageCount,
+    )
+
 /** The rendered page bitmap plus every gesture detector (pinch-zoom/pan, swipe-to-turn-page,
  * tap-to-reveal-controls) - pulled out of [PdfPageViewer] purely to keep that function under
  * detekt's LongMethod threshold. */
@@ -188,7 +199,7 @@ private fun PdfPageImage(
     val (scale, offset, scope) = zoom
     val hapticFeedback = LocalHapticFeedback.current
     var dragTotal = 0f
-    val pageDescription = "${state.contentDescriptionLabel}, page ${state.currentPage + 1} of ${state.pageCount}"
+    val pageDescription = state.pageDescription()
     val imageModifier =
         Modifier
             .fillMaxSize()
@@ -302,7 +313,7 @@ private fun BoxScope.PdfPageViewerOverlayControls(
             IconButton(onClick = actions.onExit) {
                 Icon(
                     imageVector = Icons.Filled.Close,
-                    contentDescription = "Exit",
+                    contentDescription = stringResource(R.string.common_exit),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

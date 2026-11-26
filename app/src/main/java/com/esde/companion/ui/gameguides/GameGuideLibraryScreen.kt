@@ -40,9 +40,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.esde.companion.R
 import com.esde.companion.domain.model.DownloadedGameGuide
 import com.esde.companion.domain.model.GameGuideFormat
 import com.esde.companion.ui.settings.SettingsLabel
@@ -125,11 +127,11 @@ private fun GuideLibraryHeader(
         )
         Box {
             IconButton(onClick = { showAddMenu = true }) {
-                Icon(Icons.Filled.Add, contentDescription = "Add a guide")
+                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.guides_library_add))
             }
             DropdownMenu(expanded = showAddMenu, onDismissRequest = { showAddMenu = false }) {
                 DropdownMenuItem(
-                    text = { Text("Import") },
+                    text = { Text(stringResource(R.string.guides_library_import)) },
                     onClick = {
                         showAddMenu = false
                         importLauncher()
@@ -145,7 +147,7 @@ private fun GuideLibraryHeader(
             }
         }
         IconButton(onClick = actions.onClose) {
-            Icon(Icons.Filled.Close, contentDescription = "Close")
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.common_close))
         }
     }
 }
@@ -159,9 +161,9 @@ private fun GuideLibraryList(
         modifier = Modifier.fillMaxSize().padding(top = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        item { SectionHeader(icon = Icons.Filled.LibraryBooks, title = "Guides") }
+        item { SectionHeader(icon = Icons.Filled.LibraryBooks, title = stringResource(R.string.guides_library_guides)) }
         if (state.guides.isEmpty()) {
-            item { GuideSectionEmptyNote("No guides, tap + to add a guide") }
+            item { GuideSectionEmptyNote(stringResource(R.string.guides_library_empty)) }
         } else {
             items(state.guides, key = { it.id }) { guide ->
                 GuideRow(
@@ -173,11 +175,16 @@ private fun GuideLibraryList(
                 )
             }
         }
-        item { SectionHeader(icon = Icons.AutoMirrored.Filled.MenuBook, title = "Game Manual") }
+        item {
+            SectionHeader(
+                icon = Icons.AutoMirrored.Filled.MenuBook,
+                title = stringResource(R.string.game_manual_title),
+            )
+        }
         if (state.manualPdfPath != null) {
             item { ManualRow(pdfPath = state.manualPdfPath, onOpen = actions.onOpenManual) }
         } else {
-            item { GuideSectionEmptyNote("No manual available for this game") }
+            item { GuideSectionEmptyNote(stringResource(R.string.guides_library_no_manual)) }
         }
     }
 }
@@ -258,7 +265,7 @@ private fun GuideRow(
                     showDeleteConfirmation = true
                 },
             ) {
-                Icon(Icons.Filled.Delete, contentDescription = "Delete")
+                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.common_delete))
             }
         }
     }
@@ -286,10 +293,10 @@ private fun DeleteGuideConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete this guide?") },
-        text = { Text("\"$guideTitle\" will be removed from offline storage. This can't be undone.") },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        title = { Text(stringResource(R.string.guides_delete_confirm_title)) },
+        text = { Text(stringResource(R.string.guides_delete_confirm_text, guideTitle)) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.common_delete)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
     )
 }
 
@@ -325,12 +332,18 @@ private fun ManualRow(
     }
 }
 
+@Composable
 private fun guideSubtitle(
     guide: DownloadedGameGuide,
     readingProgressFraction: Float,
 ): String {
     val percent = (readingProgressFraction * PERCENT_MULTIPLIER).roundToInt().coerceIn(0, PERCENT_MULTIPLIER)
-    return "${guide.format.shortLabel()} · ${formatGuideSize(guide.sizeBytes)} · $percent% read"
+    return stringResource(
+        R.string.guides_library_read_percent,
+        guide.format.shortLabel(),
+        formatGuideSize(guide.sizeBytes),
+        percent,
+    )
 }
 
 private fun GameGuideFormat.shortLabel(): String =
